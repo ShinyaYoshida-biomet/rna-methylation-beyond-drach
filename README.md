@@ -11,6 +11,7 @@ HeLa cells.
 - A locked Python/Jupyter environment
 - An executed notebook with aggregate static figures for GitHub
 - A local interactive IGV genome-browser workflow
+- A project roadmap covering validation and experiment-management decisions
 
 Downloaded references, m6A-Atlas records, derived samples, and BED tracks are
 not stored in Git. Each teammate generates them locally from the source files.
@@ -141,11 +142,19 @@ for the live IGV view. Run the notebook locally for interactive browsing.
 Open `slides/beyond_drach/index.html` in a browser. Keep the four files under
 `slides/beyond_drach/assets/` next to the HTML file.
 
+## Project decisions
+
+See [`docs/project_roadmap.md`](docs/project_roadmap.md) for the research plan,
+label definitions, validation strategy, experiment layout, and external-data
+evaluation policy.
+
 ## Repository layout
 
 ```text
 .
 ├── README.md
+├── docs/
+│   └── project_roadmap.md
 ├── environment.yml
 ├── pyproject.toml
 ├── uv.lock

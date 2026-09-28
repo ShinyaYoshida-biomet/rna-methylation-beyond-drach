@@ -1,0 +1,151 @@
+# Roadmap of CBIO7102: Aleksandr and Shinya
+
+## Q1. Who are the members of your team?
+
+- Aleksandr Matsun
+- Shinya Yoshida
+
+## Q2. What is the topic of your project and why did you choose it?
+
+Our topic is finding complex sequence grammar for RNA methylation around the DRACH motif.
+DRACH is the consensus motif for m6A methylation, but only a subset of transcriptomic DRACH sites are reported as methylated. The motif alone is therefore insufficient to explain site selection, and additional sequence context may be involved.
+Finding patterns that distinguish Atlas-supported sites from carefully matched candidate controls may help us investigate RNA-modification mechanisms relevant to cancer biology.
+RNA methylation was a shared interest of both teammates before starting this project.
+
+## Q3. What is the data that you are planning to use for this project?
+
+- For positive sequences: [m6A-Atlas](https://rnamd.org/m6a/), specifically exclusive HeLa m6A-CLIP-seq records. We treat these as Atlas-supported positive calls rather than direct measurements of methylation stoichiometry.
+- For candidate-negative sequences: genomic DRACH sites from GRCh38 that are absent from every record in the downloaded m6A-Atlas table. These are candidate controls, not assay-confirmed unmethylated sites.
+
+The current preparation contains 2,417 positive sites. Exact one-to-one matching found 1,813 positive/candidate-negative pairs (3,626 comparison rows), while 604 positives remain unmatched and are excluded from the matched comparison.
+
+## Q4. What is the research question you would like to answer with this dataset?
+
+Which surrounding nucleotide patterns within ±50 nucleotides best distinguish Atlas-supported HeLa m6A-CLIP sites from strictly matched candidate-negative DRACH sites?
+
+## Q5. What are the specific types of analysis that you want to perform in order to answer your research question?
+
+We compute contextual embeddings from the flanking sequences of mRNA DRACH motifs to predict site specific m6A methylation states. After we obtain the weights or coefficients of each base position, we visualize positional contributions and decode the functional sub-sequences governing m6A methylated states. We then validate those highlighted sub-sequences with motif enrichment analysis and check whether they match known RBP (RNA Binding Protein) motifs.
+
+## Q6. What are the specific steps that you anticipate you will have to do in order to conduct your analysis?
+
+1. Download the m6A-Atlas hg38 table and select exclusive HeLa m6A-CLIP-seq records as positive calls.
+2. Candidate-negative samples are generated from GRCh38. For every positive, we search for the closest currently available DRACH site with the same Ensembl gene, strand, genomic region class, and exact DRACH 5-mer. A candidate must be absent from every downloaded m6A-Atlas record and must not already be assigned to another positive. Matching is greedy in sorted positive-site order and guarantees unique controls, but does not claim a globally optimal assignment across all pairs.
+3. As our initial exploratory baseline, use scikit-learn's `StratifiedKFold` to preserve the positive/candidate-negative label ratio. We will measure gene and sequence overlap from the first run and compare the result with gene-grouped validation. A splitter running successfully does not establish that its estimate is free from leakage.
+4. Train / Evaluate those models
+   4-1. One-hot embedding + Logistic Regression
+   4-2. One-hot embedding + Random Forest
+   4-3. 1-d CNN based embedding + MLP Classifier
+   4-4. DNA transformer (e.g. DNABERT, Nucleotide Transformer) based embedding + MLP Classifier
+5. Visualize contribution scores (like the value of coefficients of regression result or Grad-CAM like scores) for each surrounding site of DRACH
+6. Execute motif enrichment analysis and try to find if there are specific K-mers in these highlighted regions
+7. Try to find a RBP that can bind enriched K-mers.
+
+## Q7. How will we split the samples for validation?
+
+### Current baseline decision
+
+We will begin with `StratifiedKFold`, stratifying on the binary class label:
+
+- positive: an exclusive HeLa m6A-CLIP-seq record in m6A-Atlas;
+- candidate negative: a matched DRACH site absent from every record in the downloaded m6A-Atlas table, but not experimentally confirmed to be unmethylated.
+
+This gives every fold approximately the same positive/candidate-negative ratio and provides a simple, reproducible exploratory baseline. It does not guarantee that sites from the same gene, or highly similar sequences from different genes, remain in one fold. We will treat its scores as preliminary and measure Ensembl-gene overlap and sequence similarity between the training and validation portions of every fold from the beginning.
+
+The matched table contains additional categories that should be summarized for every fold:
+
+- chromosome;
+- strand;
+- genomic region class: 5′ UTR, exon, intron, or 3′ UTR;
+- exact DRACH 5-mer;
+- Ensembl gene ID.
+
+These variables should first be used as balance and leakage diagnostics rather than concatenated indiscriminately into one stratification label. Combining all categories can create sparse strata that are difficult or impossible to distribute across all folds.
+
+`pair_id` is not a biological stratification category. It records which candidate negative was matched to each positive and is retained for traceability, paired analyses, and integrity checks.
+
+### Potential alternative strategies
+
+1. **`StratifiedGroupKFold` grouped by Ensembl gene ID — preferred leakage-safe strategy.**
+
+   Use the binary label for stratification and `gene_id` as the grouping variable. All sites from one gene remain in the same fold. Because both rows in a matched pair share the same gene, this also keeps each positive and its candidate negative together. This is currently the most appropriate alternative if ordinary `StratifiedKFold` gives optimistic or unstable results.
+
+2. **Pair-aware grouped splitting.**
+
+   Use `pair_id` as the grouping variable so that the positive and candidate-negative rows of one pair are assigned together—both to training or both to validation. The two members should not be separated across training and validation because their gene, strand, region class, and exact DRACH 5-mer are intentionally matched. Grouping only by `pair_id`, however, can still place different pairs from the same gene in different folds, so it is weaker protection against biological leakage than grouping by `gene_id`.
+
+3. **Leave-one-category-out validation.**
+
+   Hold out one biologically meaningful category at a time—for example one chromosome, region class, or exact DRACH 5-mer—and train on all remaining categories. This asks whether the learned sequence rule generalizes to a category not represented during training. It is a stricter distribution-shift test rather than a replacement for the primary cross-validation score. Each experiment must report the held-out sample count and class balance; very small held-out categories may give unreliable estimates.
+
+### Criteria for replacing or supplementing the baseline
+
+We will replace or supplement ordinary `StratifiedKFold` when one or more of the following occurs:
+
+- the same Ensembl genes occur frequently in both training and validation;
+- performance drops substantially under gene-grouped validation;
+- fold distributions of chromosome, strand, region, or DRACH 5-mer are strongly imbalanced;
+- results vary substantially across folds or random seeds;
+- the interpretation appears to depend on gene-specific sequence identity instead of a transferable methylation grammar.
+
+For fair model comparison, all candidate models must use the same saved fold assignments, evaluation metrics, and random seeds. Scaling, PCA, feature selection, learned embeddings, and other data-fitted transformations must be fitted using training data only and then applied to held-out data. A scikit-learn `Pipeline` should be used where applicable.
+
+## Q8. How will we organize and reproduce experiments?
+
+We will use Python modules for reusable computation and notebooks for explanation, quality control, visualization, and interpretation. A notebook may demonstrate or launch a procedure, but the authoritative data preparation, splitting, embedding, training, evaluation, and inference logic should be callable from Python modules.
+
+The planned layout is:
+
+```text
+configs/                    committed experiment settings
+docs/                       project decisions and roadmap
+src/
+├── data/                   data preparation and schema validation
+├── splitting/              saved fold generation and diagnostics
+├── embeddings/             one-hot, k-mer, and pretrained embeddings
+├── models/                 model definitions
+├── training/               fitting and hyperparameter search
+├── evaluation/             metrics and subgroup analysis
+└── inference/              external cell-line/tissue prediction
+notebooks/                  QC, comparisons, figures, and interpretation
+derived_data/
+├── sites/                  canonical prepared tables
+├── splits/                 saved fold assignments
+├── embeddings/             cached fixed embeddings
+└── external/               prepared external observations
+artifacts/
+└── runs/                   predictions, metrics, checkpoints, and figures
+```
+
+Large or reproducible artifacts—including downloaded data, embeddings, checkpoints, and full prediction tables—will remain outside Git. Git will contain code, configurations, manifests, split summaries, compact metrics, and selected figures. We will begin with lightweight local run manifests; MLflow or DVC can be introduced later if the number of runs and data dependencies becomes difficult to manage manually.
+
+Each run must record its configuration, dataset manifest or checksum, saved split identifier, random seed, package environment, Git commit, fold-level metrics, aggregate metrics, and output paths. All models compared in one experiment must use the same saved folds.
+
+### Stable identifiers and data schema
+
+Every genomic location needs a stable `site_id`. A separate `observation_id` should identify a measurement of that site in a particular tissue, cell line, assay, and source. `pair_id` remains metadata for tracing the matched positive and candidate control; it is not a model feature or the primary cross-validation group.
+
+This separation matters because one genomic site can have several biological or technical observations. Fold assignments, embeddings, predictions, and interpretation tables should join through stable identifiers rather than row order.
+
+### Embeddings and preprocessing
+
+Frozen, label-independent embeddings may be computed once and cached when the exact sequence preprocessing, tokenizer, checkpoint revision, pooling method, and embedding software version are recorded. One-hot and k-mer representations should record their alphabet, orientation, and window definition.
+
+Any transformation learned from our samples—including scaling, PCA, feature selection, supervised representation learning, or encoder fine-tuning—must be fitted inside each training fold. A fine-tuned encoder is part of the trained model and cannot be cached globally across validation folds.
+
+### Hyperparameter selection
+
+Hyperparameters must be selected without using the outer evaluation fold. We will start with a small, predefined search space. When tuning is performed during cross-validation, the inner training/validation procedure and outer performance-estimation procedure form nested cross-validation. If computational cost makes nested evaluation impractical, we will reserve an untouched final test set and document every decision made before opening it.
+
+Repeated inspection of an evaluation set can overfit team decisions to that set even if the model never trains directly on it. For this reason, model selection and final performance estimation must remain distinct.
+
+## Q9. How will we evaluate other tissues, cell lines, and assays?
+
+External data will use the same canonical site/observation schema and retain tissue, cell line, assay, source, genome build, and label-definition metadata. Coordinate conversion, sequence extraction, and feature generation must follow the same documented rules as the HeLa preparation.
+
+We distinguish two uses:
+
+1. **Inference:** train on HeLa and generate scores for another biological context. Without reliable external labels, these scores describe model transfer and cannot establish accuracy.
+2. **External validation:** apply the frozen HeLa-trained model to an independently labelled dataset and report discrimination, calibration, and subgroup performance without retuning on that dataset.
+
+A sequence-only model produces the same score for the same sequence regardless of tissue. Tissue-specific prediction therefore requires tissue-aware inputs or separately trained tissue-specific models. Differences between assays must also be considered because apparent tissue effects can arise from measurement technology.

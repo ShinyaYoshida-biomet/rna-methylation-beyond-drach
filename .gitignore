@@ -1,0 +1,14 @@
+# Local operating-system files
+.DS_Store
+
+# Python environments and caches
+.venv/
+__pycache__/
+*.pyc
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# Downloaded or generated datasets stay local.
+raw_data/
+m6a_atlas_human_hela_clip.tsv

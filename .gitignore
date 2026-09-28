@@ -11,4 +11,5 @@ __pycache__/
 
 # Downloaded or generated datasets stay local.
 raw_data/
+derived_data/
 m6a_atlas_human_hela_clip.tsv

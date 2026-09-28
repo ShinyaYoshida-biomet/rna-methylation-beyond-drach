@@ -1,0 +1,12 @@
+name: beyond-drach
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - ipykernel=6.31.0
+  - jupyterlab=4.6.4
+  - matplotlib=3.11.2
+  - pandas=2.3.3
+  - pip:
+      - igv-notebook==0.6.2

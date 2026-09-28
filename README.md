@@ -36,28 +36,18 @@ the sections below.
 
 ### Setup for Conda users
 
-Create a fresh, project-specific Conda environment:
+Conda users do not need to install or run uv. Create the environment directly
+from `environment.yml`:
 
 ```bash
-conda create --name beyond-drach python=3.12 -y
+conda env create --file environment.yml
 conda activate beyond-drach
 ```
 
-Install `uv` separately using its
-[official installation instructions](https://docs.astral.sh/uv/getting-started/installation/),
-then synchronize the active Conda environment from this project's lockfile:
-
-```bash
-uv sync --active --locked
-```
-
-Use a fresh Conda environment for this command: synchronization is exact and
-may remove packages that are not declared by the project. The `--active` flag
-instructs uv to use the activated environment instead of creating the usual
-project `.venv`.
-
-After synchronization, Conda users can run the same workflow without the
-`uv run` prefix:
+The environment installs Python, JupyterLab, pandas, matplotlib, and ipykernel
+from conda-forge. `igv-notebook` is installed through the environment file's
+small `pip:` subsection because it is distributed through PyPI. After the
+environment is created, run the workflow without the `uv run` prefix:
 
 ```bash
 python src/filter_m6a_atlas.py
@@ -73,6 +63,11 @@ Keep `beyond-drach` activated whenever running these commands:
 ```bash
 conda activate beyond-drach
 ```
+
+`environment.yml` pins the same direct package versions used by the current uv
+environment. Conda and uv can still resolve some low-level transitive packages
+differently, so teammates should use one setup consistently rather than mixing
+the two environments.
 
 ## Reproduce the data
 
@@ -151,6 +146,7 @@ Open `slides/beyond_drach/index.html` in a browser. Keep the four files under
 ```text
 .
 ├── README.md
+├── environment.yml
 ├── pyproject.toml
 ├── uv.lock
 ├── src/

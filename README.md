@@ -18,7 +18,11 @@ not stored in Git. Each teammate generates them locally from the source files.
 ## Setup
 
 The project uses Python 3.12 and
-[`uv`](https://docs.astral.sh/uv/). From the repository root:
+[`uv`](https://docs.astral.sh/uv/).
+
+### Standard setup with uv
+
+From the repository root:
 
 ```bash
 uv sync
@@ -26,6 +30,49 @@ uv sync
 
 `pyproject.toml` declares the direct dependencies and `uv.lock` pins the full
 environment, so a separate `requirements.txt` is unnecessary.
+
+Run project commands through the locked environment with `uv run`, as shown in
+the sections below.
+
+### Setup for Conda users
+
+Create a fresh, project-specific Conda environment:
+
+```bash
+conda create --name beyond-drach python=3.12 -y
+conda activate beyond-drach
+```
+
+Install `uv` separately using its
+[official installation instructions](https://docs.astral.sh/uv/getting-started/installation/),
+then synchronize the active Conda environment from this project's lockfile:
+
+```bash
+uv sync --active --locked
+```
+
+Use a fresh Conda environment for this command: synchronization is exact and
+may remove packages that are not declared by the project. The `--active` flag
+instructs uv to use the activated environment instead of creating the usual
+project `.venv`.
+
+After synchronization, Conda users can run the same workflow without the
+`uv run` prefix:
+
+```bash
+python src/filter_m6a_atlas.py
+python src/download_grch38_reference.py
+python src/extract_candidate_negatives.py \
+  --genome raw_data/reference/gencode_v50/GRCh38.primary_assembly.genome.fa.gz \
+  --gtf raw_data/reference/gencode_v50/gencode.v50.primary_assembly.basic.annotation.gtf.gz
+jupyter lab
+```
+
+Keep `beyond-drach` activated whenever running these commands:
+
+```bash
+conda activate beyond-drach
+```
 
 ## Reproduce the data
 

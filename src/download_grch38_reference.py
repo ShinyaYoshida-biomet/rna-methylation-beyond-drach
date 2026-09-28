@@ -3,7 +3,7 @@
 
 The script downloads the GRCh38 primary-assembly genome FASTA and the GENCODE
 v50 basic annotation restricted to that same primary assembly. Files remain
-gzip-compressed because extract_candidate_negatives.py streams gzip directly.
+gzip-compressed because src/extract_candidate_negatives.py streams gzip directly.
 
 Only the Python standard library is required (Python 3.9+).
 """

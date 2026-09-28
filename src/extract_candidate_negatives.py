@@ -18,7 +18,7 @@ first version because they cannot be assigned the same-gene control required by
 the agreed design.
 
 Inputs:
-  * m6A-Atlas hg38_CL_Tech.txt.gz (from filter_m6a_atlas.py)
+  * m6A-Atlas hg38_CL_Tech.txt.gz (from src/filter_m6a_atlas.py)
   * GRCh38 primary-assembly FASTA, plain or gzip-compressed
   * GENCODE GTF for the same GRCh38 assembly, plain or gzip-compressed
 

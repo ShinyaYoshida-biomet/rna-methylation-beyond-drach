@@ -1,0 +1,118 @@
+# Beyond DRACH
+
+Shared CBIO7102 project workspace for visualizing and comparing experimentally
+detected m6A sites with strictly matched candidate-negative DRACH sites in
+HeLa cells.
+
+## What is shared
+
+- The Beyond DRACH slide deck
+- Reproducible download and sample-construction scripts
+- A locked Python/Jupyter environment
+- An executed notebook with aggregate static figures for GitHub
+- A local interactive IGV genome-browser workflow
+
+Downloaded references, m6A-Atlas records, derived samples, and BED tracks are
+not stored in Git. Each teammate generates them locally from the source files.
+
+## Setup
+
+The project uses Python 3.12 and
+[`uv`](https://docs.astral.sh/uv/). From the repository root:
+
+```bash
+uv sync
+```
+
+`pyproject.toml` declares the direct dependencies and `uv.lock` pins the full
+environment, so a separate `requirements.txt` is unnecessary.
+
+## Reproduce the data
+
+Run all commands from the repository root.
+
+### 1. Download and inspect m6A-Atlas
+
+```bash
+uv run python src/filter_m6a_atlas.py
+```
+
+Despite its historical filename, this first script does not filter or label
+samples. It preserves the raw compressed table and creates a provenance
+manifest plus aggregate inspection summary under `raw_data/`.
+
+### 2. Download the matching GRCh38 reference
+
+```bash
+uv run python src/download_grch38_reference.py
+```
+
+This downloads the GENCODE v50 GRCh38 primary-assembly FASTA and matching
+primary-assembly basic GTF. Checksums and provenance are recorded locally.
+
+### 3. Construct matched candidate negatives
+
+```bash
+uv run python src/extract_candidate_negatives.py \
+  --genome raw_data/reference/gencode_v50/GRCh38.primary_assembly.genome.fa.gz \
+  --gtf raw_data/reference/gencode_v50/gencode.v50.primary_assembly.basic.annotation.gtf.gz
+```
+
+The extractor selects exclusive HeLa m6A-CLIP sites as positives and matches
+each to at most one candidate DRACH site with the same gene, strand, transcript
+region, and exact DRACH 5-mer. Candidate sites already recorded anywhere in
+the downloaded m6A-Atlas table are excluded. Matching uses the nearest eligible
+genomic site without candidate reuse.
+
+The word **candidate** is important: absence from m6A-Atlas does not prove that
+a site is unmethylated or sufficiently covered by the originating assay.
+Intergenic or ambiguous sites are reported as unmatched instead of weakening
+the matching rules.
+
+## Visualize the sites
+
+Start JupyterLab from the repository root:
+
+```bash
+uv run jupyter lab
+```
+
+Open:
+
+```text
+notebooks/01_positive_negative_genome_browser.ipynb
+```
+
+The notebook provides:
+
+- GitHub-renderable static summaries of chromosome distribution, transcript
+  region, and matching distance;
+- local BED tracks for positive and candidate-negative sites;
+- an interactive hg38 IGV browser;
+- `show_pair(pair_id)` for navigating to a selected matched pair.
+
+GitHub renders the embedded static figure but blocks the JavaScript required
+for the live IGV view. Run the notebook locally for interactive browsing.
+
+## Slide deck
+
+Open `slides/beyond_drach/index.html` in a browser. Keep the four files under
+`slides/beyond_drach/assets/` next to the HTML file.
+
+## Repository layout
+
+```text
+.
+├── README.md
+├── pyproject.toml
+├── uv.lock
+├── src/
+│   ├── filter_m6a_atlas.py
+│   ├── download_grch38_reference.py
+│   └── extract_candidate_negatives.py
+├── notebooks/
+│   └── 01_positive_negative_genome_browser.ipynb
+└── slides/beyond_drach/
+```
+
+The ignored `raw_data/` and `derived_data/` directories are created as needed.

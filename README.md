@@ -50,7 +50,7 @@ small `pip:` subsection because it is distributed through PyPI. After the
 environment is created, run the workflow without the `uv run` prefix:
 
 ```bash
-python src/filter_m6a_atlas.py
+python src/download_m6a_atlas.py
 python src/download_grch38_reference.py
 python src/extract_candidate_negatives.py \
   --genome raw_data/reference/gencode_v50/GRCh38.primary_assembly.genome.fa.gz \
@@ -76,12 +76,12 @@ Run all commands from the repository root.
 ### 1. Download and inspect m6A-Atlas
 
 ```bash
-uv run python src/filter_m6a_atlas.py
+uv run python src/download_m6a_atlas.py
 ```
 
-Despite its historical filename, this first script does not filter or label
-samples. It preserves the raw compressed table and creates a provenance
-manifest plus aggregate inspection summary under `raw_data/`.
+This script does not filter or label samples. It preserves the raw compressed
+table and creates a provenance manifest plus aggregate inspection summary
+under `raw_data/`.
 
 ### 2. Download the matching GRCh38 reference
 
@@ -150,7 +150,7 @@ Open `slides/beyond_drach/index.html` in a browser. Keep the four files under
 ├── pyproject.toml
 ├── uv.lock
 ├── src/
-│   ├── filter_m6a_atlas.py
+│   ├── download_m6a_atlas.py
 │   ├── download_grch38_reference.py
 │   └── extract_candidate_negatives.py
 ├── notebooks/

@@ -64,6 +64,34 @@ These variables should first be used as balance and leakage diagnostics rather t
 
 `pair_id` is not a biological stratification category. It records which candidate negative was matched to each positive and is retained for traceability, paired analyses, and integrity checks.
 
+### Why check whether matched pairs are separated?
+
+We check pair separation because the two members of a pair deliberately share biological context: Ensembl gene, chromosome, strand, genomic region class, and exact DRACH 5-mer. They are also often close in genomic position. If one member is used for training and the other for validation, the validation observation is less independent of the training data. This can encourage an apparently strong result that depends on familiar genes, locations, or local sequence context rather than a transferable methylation grammar.
+
+The opposite labels prevent a model from assigning both members correctly by memorizing only their pair identity. Nevertheless, their shared context still creates statistical dependence across the training/validation boundary, so pair separation should be measured and reported for the exploratory `StratifiedKFold` baseline.
+
+The available protections form a hierarchy:
+
+```text
+StratifiedKFold
+└── balances positive and candidate-negative labels
+    but may separate matched pairs and genes
+
+Group by pair_id
+└── keeps both members of each pair in one fold
+    but may split different pairs from the same gene
+
+StratifiedGroupKFold grouped by gene_id
+└── keeps each gene and its matched pairs in one fold
+    but similar sequences from different genes may still cross folds
+
+Group by sequence-similarity cluster
+└── separates identical or highly similar sequences
+    and provides the strongest test of transferable sequence grammar
+```
+
+For our first analysis, pair separation is a diagnostic for the agreed `StratifiedKFold` baseline. Gene-grouped and, if needed, sequence-clustered validation will show whether performance generalizes beyond familiar site and gene contexts.
+
 ### Potential alternative strategies
 
 1. **`StratifiedGroupKFold` grouped by Ensembl gene ID — preferred leakage-safe strategy.**

@@ -156,7 +156,7 @@ readable report.
 Runs are stored under a deterministic identifier such as:
 
 ```text
-artifacts/runs/onehot_logreg__skf5_seed42__74bddd64/
+artifacts/runs/onehot_logreg__skf5_seed42__282a2092/
 ```
 
 The final hash depends on the dataset, configuration, and pipeline source, so
@@ -194,6 +194,24 @@ uv run python -m src.experiments.create_folds \
   --output-dir /tmp/beyond-drach-fold-check
 ```
 
+### Inspect the baseline in notebooks
+
+After producing the explicit run above, open these executed analysis notebooks:
+
+```text
+notebooks/02_dataset_and_split_qc.ipynb
+notebooks/03_embedding_qc.ipynb
+notebooks/04_baseline_model_comparison.ipynb
+```
+
+Notebook 02 verifies saved-artifact hashes, sample coverage, category balance,
+pair separation, and shared genes. Its sequence-overlap diagnostic covers exact
+duplicates only; highly similar and overlapping windows require a later
+analysis. Notebook 03 verifies the 101×4 one-hot representation and positional
+alignment. Notebook 04 independently recomputes out-of-fold metrics and
+compares logistic regression with a constant-probability reference. These
+notebooks read saved outputs and do not retrain the model.
+
 ## Slide deck
 
 Open `slides/beyond_drach/index.html` in a browser. Keep the four files under
@@ -223,7 +241,10 @@ evaluation policy.
 │   ├── extract_candidate_negatives.py
 │   └── experiments/
 ├── notebooks/
-│   └── 01_positive_negative_genome_browser.ipynb
+│   ├── 01_positive_negative_genome_browser.ipynb
+│   ├── 02_dataset_and_split_qc.ipynb
+│   ├── 03_embedding_qc.ipynb
+│   └── 04_baseline_model_comparison.ipynb
 └── slides/beyond_drach/
 ```
 

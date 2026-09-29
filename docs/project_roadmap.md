@@ -50,7 +50,7 @@ We will begin with `StratifiedKFold`, stratifying on the binary class label:
 - positive: an exclusive HeLa m6A-CLIP-seq record in m6A-Atlas;
 - candidate negative: a matched DRACH site absent from every record in the downloaded m6A-Atlas table, but not experimentally confirmed to be unmethylated.
 
-This gives every fold approximately the same positive/candidate-negative ratio and provides a simple, reproducible exploratory baseline. It does not guarantee that sites from the same gene, or highly similar sequences from different genes, remain in one fold. We will treat its scores as preliminary and measure Ensembl-gene overlap and sequence similarity between the training and validation portions of every fold from the beginning.
+This gives every fold approximately the same positive/candidate-negative ratio and provides a simple, reproducible exploratory baseline. It does not guarantee that sites from the same gene, or highly similar sequences from different genes, remain in one fold. We will treat its scores as preliminary. The initial diagnostics measure Ensembl-gene overlap and exact duplicate sequences across each boundary; highly similar sequences, overlapping windows, and homology require a separate later analysis.
 
 The matched table contains additional categories that should be summarized for every fold:
 

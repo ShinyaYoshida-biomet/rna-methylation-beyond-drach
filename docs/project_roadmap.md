@@ -122,6 +122,18 @@ For fair model comparison, all candidate models must use the same saved fold ass
 
 We will use Python modules for reusable computation and notebooks for explanation, quality control, visualization, and interpretation. A notebook may demonstrate or launch a procedure, but the authoritative data preparation, splitting, embedding, training, evaluation, and inference logic should be callable from Python modules.
 
+The planned notebook sequence is:
+
+1. `01_positive_negative_genome_browser.ipynb` — matched-site construction and genomic inspection;
+2. `02_dataset_and_split_qc.ipynb` — dataset integrity, fold balance, and cross-boundary dependence;
+3. `03_embedding_qc.ipynb` — encoding correctness and feature-level quality control;
+4. `04_baseline_model_comparison.ipynb` — out-of-fold performance, calibration, and baseline comparison;
+5. `05_hyperparameter_analysis.ipynb` — tuning results produced without using outer evaluation folds;
+6. `06_sequence_interpretation.ipynb` — positional contributions and motif interpretation;
+7. `07_external_tissue_validation.ipynb` — transfer and independent external evaluation.
+
+Notebooks 02 onward read explicit saved run artifacts and do not silently retrain models. Executed notebooks may embed aggregate tables and static figures for GitHub, while complete predictions, sequences, and fitted checkpoints remain local.
+
 The planned layout is:
 
 ```text

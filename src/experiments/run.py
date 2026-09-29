@@ -5,6 +5,7 @@ import hashlib
 import importlib.metadata
 import shutil
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -86,54 +87,70 @@ def execute(config_path: Path, output_root: Path | None = None) -> Path:
     dataset_summary = validate_dataset(frame, config, data_path)
     run_id, source_hashes = make_run_id(config, dataset_summary["data_sha256"])
     root = output_root or resolve_from_root(config["output"]["root"])
+    root.mkdir(parents=True, exist_ok=True)
     run_dir = root / run_id
     previous = existing_hashes(run_dir)
-    run_dir.mkdir(parents=True, exist_ok=True)
-
-    folds, diagnostics, category_counts = create_folds(frame, config)
-    folds.to_csv(run_dir / "fold_assignments.tsv", sep="\t", index=False)
-    diagnostics.to_csv(run_dir / "fold_diagnostics.tsv", sep="\t", index=False)
-    category_counts.to_csv(run_dir / "fold_category_counts.tsv", sep="\t", index=False)
-
-    predictions, metrics, aggregate, coefficients = train_and_evaluate(
-        frame, folds, config, run_dir
-    )
-    predictions.to_csv(run_dir / "predictions.tsv", sep="\t", index=False)
-    metrics.to_csv(run_dir / "fold_metrics.tsv", sep="\t", index=False)
-    write_json(run_dir / "aggregate_metrics.json", aggregate)
-    coefficients.to_csv(run_dir / "coefficients.tsv", sep="\t", index=False)
-    build_report(run_dir, run_id, config, dataset_summary, diagnostics, aggregate)
-
-    shutil.copyfile(config_path, run_dir / "config.toml")
-    current = {name: sha256_file(run_dir / name) for name in CORE_OUTPUTS}
-    reproducibility = {
-        "core_output_sha256": current,
-        "matched_previous_run": previous == current if previous is not None else None,
-    }
-    if previous is not None and previous != current:
-        mismatches = sorted(name for name in current if current[name] != previous[name])
+    if run_dir.exists() and previous is None:
         raise RuntimeError(
-            "A repeated run produced different deterministic outputs: " + ", ".join(mismatches)
+            f"Run directory exists but is incomplete: {run_dir}\n"
+            "Move it aside or inspect it before running this experiment again."
         )
-    write_json(run_dir / "reproducibility.json", reproducibility)
+    staging_dir = Path(tempfile.mkdtemp(prefix=f".{run_id}.staging-", dir=root))
 
-    manifest = {
-        "run_id": run_id,
-        "command": (
-            "python -m src.experiments.run --config "
-            "configs/experiments/onehot_logistic_stratified.toml"
-        ),
-        "dataset": dataset_summary,
-        "config": config,
-        "source_sha256": source_hashes,
-        "git": git_state(),
-        "runtime": {
-            "python": sys.version.split()[0],
-            "packages": package_versions(),
-        },
-        "outputs": current,
-    }
-    write_json(run_dir / "manifest.json", manifest)
+    try:
+        folds, diagnostics, category_counts = create_folds(frame, config)
+        folds.to_csv(staging_dir / "fold_assignments.tsv", sep="\t", index=False)
+        diagnostics.to_csv(staging_dir / "fold_diagnostics.tsv", sep="\t", index=False)
+        category_counts.to_csv(staging_dir / "fold_category_counts.tsv", sep="\t", index=False)
+
+        predictions, metrics, aggregate, coefficients = train_and_evaluate(
+            frame, folds, config, staging_dir
+        )
+        predictions.to_csv(staging_dir / "predictions.tsv", sep="\t", index=False)
+        metrics.to_csv(staging_dir / "fold_metrics.tsv", sep="\t", index=False)
+        write_json(staging_dir / "aggregate_metrics.json", aggregate)
+        coefficients.to_csv(staging_dir / "coefficients.tsv", sep="\t", index=False)
+        build_report(staging_dir, run_id, config, dataset_summary, diagnostics, aggregate)
+
+        shutil.copyfile(config_path, staging_dir / "config.toml")
+        current = {name: sha256_file(staging_dir / name) for name in CORE_OUTPUTS}
+        reproducibility = {
+            "core_output_sha256": current,
+            "matched_previous_run": previous == current if previous is not None else None,
+            "scope": "Same dataset, configuration, pipeline source, and software environment",
+        }
+        if previous is not None and previous != current:
+            mismatches = sorted(name for name in current if current[name] != previous[name])
+            raise RuntimeError(
+                "A repeated run produced different deterministic outputs; the original run "
+                "was preserved. Mismatches: " + ", ".join(mismatches)
+            )
+        write_json(staging_dir / "reproducibility.json", reproducibility)
+
+        manifest = {
+            "run_id": run_id,
+            "command": (
+                "python -m src.experiments.run --config "
+                "configs/experiments/onehot_logistic_stratified.toml"
+            ),
+            "dataset": dataset_summary,
+            "config": config,
+            "source_sha256": source_hashes,
+            "git": git_state(),
+            "runtime": {
+                "python": sys.version.split()[0],
+                "packages": package_versions(),
+            },
+            "outputs": current,
+        }
+        write_json(staging_dir / "manifest.json", manifest)
+
+        if previous is None:
+            staging_dir.rename(run_dir)
+        # A successful verification preserves the original run byte-for-byte.
+    finally:
+        if staging_dir.exists():
+            shutil.rmtree(staging_dir)
 
     print_block(
         "Artifacts",

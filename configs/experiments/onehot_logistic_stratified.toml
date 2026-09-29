@@ -1,0 +1,25 @@
+[experiment]
+name = "onehot_logreg"
+splitter = "stratified_kfold"
+n_splits = 5
+seed = 42
+
+[data]
+path = "derived_data/m6a_atlas/hela_clip_matched_samples.tsv"
+sequence_column = "sequence_101nt"
+label_column = "label"
+positive_label = "positive"
+negative_label = "candidate_negative"
+expected_rows = 3626
+expected_pairs = 1813
+sequence_length = 101
+
+[model]
+classifier = "logistic_regression"
+penalty = "l2"
+C = 1.0
+solver = "liblinear"
+max_iter = 2000
+
+[output]
+root = "artifacts/runs"

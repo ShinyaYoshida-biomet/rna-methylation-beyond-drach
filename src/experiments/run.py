@@ -1,0 +1,166 @@
+from __future__ import annotations
+
+import argparse
+import hashlib
+import importlib.metadata
+import shutil
+import sys
+from pathlib import Path
+from typing import Any
+
+from .build_report import build_report
+from .common import (
+    git_state,
+    load_config,
+    load_table,
+    print_block,
+    repository_root,
+    resolve_from_root,
+    sha256_file,
+    stable_json,
+    write_json,
+)
+from .create_folds import create_folds
+from .run_onehot_logistic import train_and_evaluate
+from .validate_dataset import validate_dataset
+
+
+PIPELINE_FILES = [
+    "src/experiments/common.py",
+    "src/experiments/validate_dataset.py",
+    "src/experiments/create_folds.py",
+    "src/experiments/run_onehot_logistic.py",
+    "src/experiments/build_report.py",
+    "src/experiments/run.py",
+]
+CORE_OUTPUTS = [
+    "fold_assignments.tsv",
+    "fold_diagnostics.tsv",
+    "fold_category_counts.tsv",
+    "predictions.tsv",
+    "fold_metrics.tsv",
+    "aggregate_metrics.json",
+    "coefficients.tsv",
+]
+
+
+def make_run_id(config: dict[str, Any], data_sha256: str) -> tuple[str, dict[str, str]]:
+    root = repository_root()
+    source_hashes = {name: sha256_file(root / name) for name in PIPELINE_FILES}
+    identity = {
+        "config": config,
+        "data_sha256": data_sha256,
+        "source_hashes": source_hashes,
+    }
+    suffix = hashlib.sha256(stable_json(identity).encode("utf-8")).hexdigest()[:8]
+    experiment = config["experiment"]
+    splitter_short = "skf" if experiment["splitter"] == "stratified_kfold" else str(experiment["splitter"])
+    run_id = (
+        f"{experiment['name']}__{splitter_short}{experiment['n_splits']}"
+        f"_seed{experiment['seed']}__{suffix}"
+    )
+    return run_id, source_hashes
+
+
+def existing_hashes(run_dir: Path) -> dict[str, str] | None:
+    paths = [run_dir / name for name in CORE_OUTPUTS]
+    if not run_dir.exists() or not all(path.is_file() for path in paths):
+        return None
+    return {path.name: sha256_file(path) for path in paths}
+
+
+def package_versions() -> dict[str, str]:
+    packages = ["numpy", "pandas", "scikit-learn", "matplotlib", "joblib"]
+    versions = {}
+    for package in packages:
+        try:
+            versions[package] = importlib.metadata.version(package)
+        except importlib.metadata.PackageNotFoundError:
+            versions[package] = "not installed"
+    return versions
+
+
+def execute(config_path: Path, output_root: Path | None = None) -> Path:
+    config = load_config(config_path)
+    frame, data_path = load_table(config)
+    dataset_summary = validate_dataset(frame, config, data_path)
+    run_id, source_hashes = make_run_id(config, dataset_summary["data_sha256"])
+    root = output_root or resolve_from_root(config["output"]["root"])
+    run_dir = root / run_id
+    previous = existing_hashes(run_dir)
+    run_dir.mkdir(parents=True, exist_ok=True)
+
+    folds, diagnostics, category_counts = create_folds(frame, config)
+    folds.to_csv(run_dir / "fold_assignments.tsv", sep="\t", index=False)
+    diagnostics.to_csv(run_dir / "fold_diagnostics.tsv", sep="\t", index=False)
+    category_counts.to_csv(run_dir / "fold_category_counts.tsv", sep="\t", index=False)
+
+    predictions, metrics, aggregate, coefficients = train_and_evaluate(
+        frame, folds, config, run_dir
+    )
+    predictions.to_csv(run_dir / "predictions.tsv", sep="\t", index=False)
+    metrics.to_csv(run_dir / "fold_metrics.tsv", sep="\t", index=False)
+    write_json(run_dir / "aggregate_metrics.json", aggregate)
+    coefficients.to_csv(run_dir / "coefficients.tsv", sep="\t", index=False)
+    build_report(run_dir, run_id, config, dataset_summary, diagnostics, aggregate)
+
+    shutil.copyfile(config_path, run_dir / "config.toml")
+    current = {name: sha256_file(run_dir / name) for name in CORE_OUTPUTS}
+    reproducibility = {
+        "core_output_sha256": current,
+        "matched_previous_run": previous == current if previous is not None else None,
+    }
+    if previous is not None and previous != current:
+        mismatches = sorted(name for name in current if current[name] != previous[name])
+        raise RuntimeError(
+            "A repeated run produced different deterministic outputs: " + ", ".join(mismatches)
+        )
+    write_json(run_dir / "reproducibility.json", reproducibility)
+
+    manifest = {
+        "run_id": run_id,
+        "command": (
+            "python -m src.experiments.run --config "
+            "configs/experiments/onehot_logistic_stratified.toml"
+        ),
+        "dataset": dataset_summary,
+        "config": config,
+        "source_sha256": source_hashes,
+        "git": git_state(),
+        "runtime": {
+            "python": sys.version.split()[0],
+            "packages": package_versions(),
+        },
+        "outputs": current,
+    }
+    write_json(run_dir / "manifest.json", manifest)
+
+    print_block(
+        "Artifacts",
+        [
+            ("run ID", run_id),
+            ("directory", run_dir),
+            ("report", run_dir / "report.md"),
+            (
+                "reproducibility",
+                "matched previous run" if previous is not None else "reference hashes recorded",
+            ),
+        ],
+    )
+    return run_dir
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Run the reproducible baseline experiment")
+    parser.add_argument("--config", type=Path, required=True)
+    parser.add_argument(
+        "--output-root",
+        type=Path,
+        help="Override the configured artifact root (useful for isolated checks)",
+    )
+    args = parser.parse_args()
+    execute(args.config, args.output_root)
+
+
+if __name__ == "__main__":
+    main()

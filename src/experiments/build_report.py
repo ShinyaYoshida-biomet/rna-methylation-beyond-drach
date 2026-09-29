@@ -1,0 +1,107 @@
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+from typing import Any
+
+import pandas as pd
+
+from .common import load_config
+
+
+def build_report(
+    output_dir: Path,
+    run_id: str,
+    config: dict[str, Any],
+    dataset_summary: dict[str, Any],
+    diagnostics: pd.DataFrame,
+    aggregate: dict[str, Any],
+) -> str:
+    metrics = aggregate["out_of_fold"]
+    report = f"""# Experiment report: `{run_id}`
+
+## Dataset
+
+- Rows: {dataset_summary['rows']:,}
+- Matched pairs: {dataset_summary['pairs']:,}
+- Unique genes: {dataset_summary['unique_genes']:,}
+- Sequence length: {dataset_summary['sequence_length']} nt
+- Dataset SHA256: `{dataset_summary['data_sha256']}`
+
+## Validation
+
+- Strategy: `{config['experiment']['splitter']}`
+- Folds: {config['experiment']['n_splits']}
+- Random seed: {config['experiment']['seed']}
+- Separated pairs per fold: {diagnostics['pairs_separated_across_boundary'].min():,}–{diagnostics['pairs_separated_across_boundary'].max():,}
+- Shared genes per fold: {diagnostics['genes_shared_across_boundary'].min():,}–{diagnostics['genes_shared_across_boundary'].max():,}
+- Exact sequences shared across boundaries: {diagnostics['exact_sequences_shared_across_boundary'].sum():,} total across folds
+
+Ordinary stratification is the agreed exploratory baseline. The pair and gene overlap values above describe dependence across its training/validation boundaries and must accompany its performance estimates.
+
+## Model
+
+- Encoding: one-hot A/C/G/T over 101 positions (404 features)
+- Classifier: logistic regression
+- Penalty: `{config['model']['penalty']}`
+- C: {config['model']['C']}
+- Solver: `{config['model']['solver']}`
+
+## Out-of-fold performance
+
+| Metric | Value |
+|---|---:|
+| AUROC | {metrics['auroc']:.4f} |
+| Average precision | {metrics['average_precision']:.4f} |
+| Accuracy | {metrics['accuracy']:.4f} |
+| Balanced accuracy | {metrics['balanced_accuracy']:.4f} |
+| Precision | {metrics['precision']:.4f} |
+| Recall | {metrics['recall']:.4f} |
+| F1 | {metrics['f1']:.4f} |
+| Log loss | {metrics['log_loss']:.4f} |
+| Brier score | {metrics['brier_score']:.4f} |
+
+## Interpretation artifact
+
+![Mean positional coefficients](figures/positional_coefficients.png)
+
+Positive coefficients increase the model's positive-class log odds; negative coefficients decrease them. Coefficients are averaged across the five fitted folds. The central five positions are shaded because positive and candidate-negative sites were matched on the exact DRACH 5-mer.
+
+## Reproduction
+
+```bash
+uv run python -m src.experiments.run \\
+  --config configs/experiments/onehot_logistic_stratified.toml
+```
+"""
+    (output_dir / "report.md").write_text(report, encoding="utf-8")
+    return report
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Build a readable experiment report")
+    parser.add_argument("--run-dir", type=Path, required=True)
+    args = parser.parse_args()
+    manifest_path = args.run_dir / "manifest.json"
+    if not manifest_path.is_file():
+        raise FileNotFoundError(f"Missing run manifest: {manifest_path}")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    config = load_config(args.run_dir / "config.toml")
+    diagnostics = pd.read_csv(args.run_dir / "fold_diagnostics.tsv", sep="\t")
+    aggregate = json.loads(
+        (args.run_dir / "aggregate_metrics.json").read_text(encoding="utf-8")
+    )
+    build_report(
+        args.run_dir,
+        manifest["run_id"],
+        config,
+        manifest["dataset"],
+        diagnostics,
+        aggregate,
+    )
+    print(args.run_dir / "report.md")
+
+
+if __name__ == "__main__":
+    main()

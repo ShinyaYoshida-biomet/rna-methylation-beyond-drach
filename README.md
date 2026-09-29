@@ -137,6 +137,63 @@ The notebook provides:
 GitHub renders the embedded static figure but blocks the JavaScript required
 for the live IGV view. Run the notebook locally for interactive browsing.
 
+## Run the first modelling baseline
+
+The first experiment uses one-hot encoding of each 101-nt sequence followed by
+five-fold stratified logistic regression:
+
+```bash
+uv run python -m src.experiments.run \
+  --config configs/experiments/onehot_logistic_stratified.toml
+```
+
+For Conda, activate `beyond-drach` and run the same command without `uv run`.
+The command validates the matched table, creates deterministic folds, checks
+fold coverage and leakage diagnostics, fits all folds, produces out-of-fold
+predictions, calculates metrics, plots positional coefficients, and writes a
+readable report.
+
+Runs are stored under a deterministic identifier such as:
+
+```text
+artifacts/runs/onehot_logreg__skf5_seed42__4a04b7d1/
+```
+
+The final hash depends on the dataset, configuration, and pipeline source, so
+it changes when an input that affects the analysis changes. Repeating the same
+run recomputes the core outputs and checks their SHA256 hashes against the
+previous execution. A mismatch stops the command instead of silently replacing
+the reference result.
+
+Each ignored run directory contains:
+
+```text
+config.toml                    exact experiment settings
+manifest.json                 data, code, Git, and environment provenance
+fold_assignments.tsv          validation fold for every sample
+fold_diagnostics.tsv          pair, gene, and exact-sequence overlap checks
+fold_category_counts.tsv      chromosome, strand, region, and DRACH counts
+predictions.tsv               out-of-fold probabilities for every sample
+fold_metrics.tsv              metrics for each fold
+aggregate_metrics.json        combined and fold-summary metrics
+coefficients.tsv              position/base coefficients for every fold
+reproducibility.json          hashes checked by repeated executions
+report.md                     human-readable result summary
+figures/                      generated interpretation figures
+models/                       fitted fold checkpoints
+```
+
+Individual stages are also callable for inspection:
+
+```bash
+uv run python -m src.experiments.validate_dataset \
+  --config configs/experiments/onehot_logistic_stratified.toml
+
+uv run python -m src.experiments.create_folds \
+  --config configs/experiments/onehot_logistic_stratified.toml \
+  --output-dir /tmp/beyond-drach-fold-check
+```
+
 ## Slide deck
 
 Open `slides/beyond_drach/index.html` in a browser. Keep the four files under
@@ -153,6 +210,8 @@ evaluation policy.
 ```text
 .
 ├── README.md
+├── configs/experiments/
+│   └── onehot_logistic_stratified.toml
 ├── docs/
 │   └── project_roadmap.md
 ├── environment.yml
@@ -161,7 +220,8 @@ evaluation policy.
 ├── src/
 │   ├── download_m6a_atlas.py
 │   ├── download_grch38_reference.py
-│   └── extract_candidate_negatives.py
+│   ├── extract_candidate_negatives.py
+│   └── experiments/
 ├── notebooks/
 │   └── 01_positive_negative_genome_browser.ipynb
 └── slides/beyond_drach/

@@ -156,7 +156,7 @@ readable report.
 Runs are stored under a deterministic identifier such as:
 
 ```text
-artifacts/runs/onehot_logreg__skf5_seed42__4a04b7d1/
+artifacts/runs/onehot_logreg__skf5_seed42__74bddd64/
 ```
 
 The final hash depends on the dataset, configuration, and pipeline source, so

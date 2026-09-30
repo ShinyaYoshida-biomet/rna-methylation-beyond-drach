@@ -26,6 +26,26 @@ def build_report(
         if config["experiment"]["splitter"] == "stratified_group_kfold_gene"
         else "Ordinary stratification is the exploratory baseline; pair and gene overlap must accompany its performance estimates."
     )
+    classifier = str(config["model"]["classifier"])
+    if classifier == "logistic_regression":
+        model_lines = f"""- Classifier: logistic regression
+- Penalty: `{config['model']['penalty']}`
+- C: {config['model']['C']}
+- Solver: `{config['model']['solver']}`"""
+        interpretation = """![Mean positional coefficients](figures/positional_coefficients.png)
+
+Positive coefficients increase the model's positive-class log odds; negative coefficients decrease them. Coefficients are averaged across the five fitted folds. The central five positions are shaded because positive and candidate-negative sites were matched on the exact DRACH 5-mer."""
+    elif classifier == "random_forest":
+        model_lines = f"""- Classifier: random forest
+- Trees: {config['model']['n_estimators']}
+- Minimum samples per leaf: {config['model']['min_samples_leaf']}
+- Maximum features per split: `{config['model']['max_features']}`
+- Class weighting: `{config['model'].get('class_weight', 'none')}`"""
+        interpretation = """![Mean positional feature importance](figures/positional_feature_importance.png)
+
+The plotted impurity-based importance is descriptive, not a causal or directional effect. Importances are averaged across the five fitted folds and summed over A/C/G/T at each position."""
+    else:
+        raise ValueError(f"Unsupported classifier: {classifier}")
     report = f"""# Experiment report: `{run_id}`
 
 ## Dataset
@@ -51,10 +71,7 @@ def build_report(
 
 - Encoding: one-hot A/C/G/T over 101 positions (404 features)
 - Masked relative positions: {mask_positions or 'none'}
-- Classifier: logistic regression
-- Penalty: `{config['model']['penalty']}`
-- C: {config['model']['C']}
-- Solver: `{config['model']['solver']}`
+{model_lines}
 
 ## Out-of-fold performance
 
@@ -72,9 +89,7 @@ def build_report(
 
 ## Interpretation artifact
 
-![Mean positional coefficients](figures/positional_coefficients.png)
-
-Positive coefficients increase the model's positive-class log odds; negative coefficients decrease them. Coefficients are averaged across the five fitted folds. The central five positions are shaded because positive and candidate-negative sites were matched on the exact DRACH 5-mer.
+{interpretation}
 
 ## Reproduction
 

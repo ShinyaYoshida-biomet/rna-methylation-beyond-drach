@@ -186,6 +186,24 @@ AUROC by less than 0.002. See
 interpretation. This checkpoint does not yet test leakage through highly
 similar sequences from different genes.
 
+The next fixed baseline compares logistic regression with a Random Forest on
+the full one-hot representation. It reuses exactly the same fold assignments
+for each validation strategy:
+
+```bash
+uv run python -m src.experiments.run \
+  --config configs/experiments/onehot_random_forest_stratified.toml
+uv run python -m src.experiments.run \
+  --config configs/experiments/onehot_random_forest_group_gene.toml
+```
+
+The predefined Random Forest uses 500 trees, minimum leaf size 5, square-root
+feature sampling, balanced class weights, and seed 42. Single-process fitting
+is intentional: repeated executions produced byte-identical predictions,
+whereas parallel fitting did not. Random Forest AUROC is 0.5517 under ordinary
+folds and 0.5650 under gene-grouped folds—a small improvement of about 0.011
+over logistic regression, not reliable classification.
+
 Each ignored run directory contains:
 
 ```text
@@ -197,7 +215,8 @@ fold_category_counts.tsv      chromosome, strand, region, and DRACH counts
 predictions.tsv               out-of-fold probabilities for every sample
 fold_metrics.tsv              metrics for each fold
 aggregate_metrics.json        combined and fold-summary metrics
-coefficients.tsv              position/base coefficients for every fold
+coefficients.tsv              logistic position/base coefficients (logistic only)
+feature_importances.tsv       position/base importances (Random Forest only)
 reproducibility.json          hashes checked by repeated executions
 report.md                     human-readable result summary
 figures/                      generated interpretation figures

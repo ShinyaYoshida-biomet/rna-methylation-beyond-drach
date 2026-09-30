@@ -133,6 +133,19 @@ The gene-grouped folds contain no observed matched-pair or gene overlap between 
 
 The ordinary `StratifiedKFold` run remains the exploratory reference baseline, as agreed. The gene-grouped results are reported alongside it as the more biologically conservative estimate; neither result justifies a strong biological claim. Detailed figures and fold diagnostics are kept in `notebooks/04_baseline_model_comparison.ipynb` rather than duplicated here.
 
+### Current nonlinear-baseline checkpoint
+
+A fixed Random Forest has now been evaluated on the same full one-hot representation and exactly the same fold assignments. Before inspecting results, its settings were fixed at 500 trees, minimum leaf size 5, square-root feature sampling, balanced class weights, and seed 42. It uses single-process fitting because the reproducibility guard detected byte-level prediction differences during parallel fitting.
+
+| Model | Validation | Out-of-fold AUROC | Average precision |
+|---|---|---:|---:|
+| Logistic regression | StratifiedKFold | 0.5406 | 0.5432 |
+| Random Forest | StratifiedKFold | 0.5517 | 0.5315 |
+| Logistic regression | Gene-grouped | 0.5543 | 0.5534 |
+| Random Forest | Gene-grouped | 0.5650 | 0.5529 |
+
+The Random Forest improves AUROC by 0.0112 under ordinary folds and 0.0107 under gene-grouped folds, and improves probability-loss metrics, but does not improve average precision. The consistency across the two split strategies suggests a small nonlinear ranking benefit; an AUROC of 0.565 remains weak and does not support a claim of reliable classification. We will not tune hyperparameters against these same outer-fold results. Any later tuning must separate model selection from performance estimation as described below.
+
 ## Q8. How will we organize and reproduce experiments?
 
 We will use Python modules for reusable computation and notebooks for explanation, quality control, visualization, and interpretation. A notebook may demonstrate or launch a procedure, but the authoritative data preparation, splitting, embedding, training, evaluation, and inference logic should be callable from Python modules.

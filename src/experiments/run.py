@@ -22,7 +22,8 @@ from .common import (
     write_json,
 )
 from .create_folds import create_folds
-from .run_onehot_logistic import train_and_evaluate
+from .run_onehot_logistic import train_and_evaluate as train_logistic
+from .run_onehot_random_forest import train_and_evaluate as train_random_forest
 from .validate_dataset import validate_dataset
 
 
@@ -31,18 +32,29 @@ PIPELINE_FILES = [
     "src/experiments/validate_dataset.py",
     "src/experiments/create_folds.py",
     "src/experiments/run_onehot_logistic.py",
+    "src/experiments/run_onehot_random_forest.py",
     "src/experiments/build_report.py",
     "src/experiments/run.py",
 ]
-CORE_OUTPUTS = [
+COMMON_CORE_OUTPUTS = [
     "fold_assignments.tsv",
     "fold_diagnostics.tsv",
     "fold_category_counts.tsv",
     "predictions.tsv",
     "fold_metrics.tsv",
     "aggregate_metrics.json",
-    "coefficients.tsv",
 ]
+
+
+def core_outputs(config: dict[str, Any]) -> list[str]:
+    classifier = str(config["model"]["classifier"])
+    interpretation = {
+        "logistic_regression": "coefficients.tsv",
+        "random_forest": "feature_importances.tsv",
+    }
+    if classifier not in interpretation:
+        raise ValueError(f"Unsupported classifier: {classifier}")
+    return [*COMMON_CORE_OUTPUTS, interpretation[classifier]]
 
 
 def make_run_id(config: dict[str, Any], data_sha256: str) -> tuple[str, dict[str, str]]:
@@ -66,8 +78,8 @@ def make_run_id(config: dict[str, Any], data_sha256: str) -> tuple[str, dict[str
     return run_id, source_hashes
 
 
-def existing_hashes(run_dir: Path) -> dict[str, str] | None:
-    paths = [run_dir / name for name in CORE_OUTPUTS]
+def existing_hashes(run_dir: Path, output_names: list[str]) -> dict[str, str] | None:
+    paths = [run_dir / name for name in output_names]
     if not run_dir.exists() or not all(path.is_file() for path in paths):
         return None
     return {path.name: sha256_file(path) for path in paths}
@@ -86,6 +98,7 @@ def package_versions() -> dict[str, str]:
 
 def execute(config_path: Path, output_root: Path | None = None) -> Path:
     config = load_config(config_path)
+    output_names = core_outputs(config)
     try:
         config_display = str(config_path.resolve().relative_to(repository_root()))
     except ValueError:
@@ -96,7 +109,7 @@ def execute(config_path: Path, output_root: Path | None = None) -> Path:
     root = output_root or resolve_from_root(config["output"]["root"])
     root.mkdir(parents=True, exist_ok=True)
     run_dir = root / run_id
-    previous = existing_hashes(run_dir)
+    previous = existing_hashes(run_dir, output_names)
     if run_dir.exists() and previous is None:
         raise RuntimeError(
             f"Run directory exists but is incomplete: {run_dir}\n"
@@ -110,19 +123,23 @@ def execute(config_path: Path, output_root: Path | None = None) -> Path:
         diagnostics.to_csv(staging_dir / "fold_diagnostics.tsv", sep="\t", index=False)
         category_counts.to_csv(staging_dir / "fold_category_counts.tsv", sep="\t", index=False)
 
-        predictions, metrics, aggregate, coefficients = train_and_evaluate(
-            frame, folds, config, staging_dir
-        )
+        classifier = str(config["model"]["classifier"])
+        trainers = {
+            "logistic_regression": (train_logistic, "coefficients.tsv"),
+            "random_forest": (train_random_forest, "feature_importances.tsv"),
+        }
+        trainer, interpretation_name = trainers[classifier]
+        predictions, metrics, aggregate, interpretation = trainer(frame, folds, config, staging_dir)
         predictions.to_csv(staging_dir / "predictions.tsv", sep="\t", index=False)
         metrics.to_csv(staging_dir / "fold_metrics.tsv", sep="\t", index=False)
         write_json(staging_dir / "aggregate_metrics.json", aggregate)
-        coefficients.to_csv(staging_dir / "coefficients.tsv", sep="\t", index=False)
+        interpretation.to_csv(staging_dir / interpretation_name, sep="\t", index=False)
         build_report(
             staging_dir, run_id, config, dataset_summary, diagnostics, aggregate, config_display
         )
 
         shutil.copyfile(config_path, staging_dir / "config.toml")
-        current = {name: sha256_file(staging_dir / name) for name in CORE_OUTPUTS}
+        current = {name: sha256_file(staging_dir / name) for name in output_names}
         reproducibility = {
             "core_output_sha256": current,
             "matched_previous_run": previous == current if previous is not None else None,

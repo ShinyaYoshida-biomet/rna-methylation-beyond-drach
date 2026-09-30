@@ -17,8 +17,15 @@ def build_report(
     dataset_summary: dict[str, Any],
     diagnostics: pd.DataFrame,
     aggregate: dict[str, Any],
+    config_path: str,
 ) -> str:
     metrics = aggregate["out_of_fold"]
+    mask_positions = config.get("encoding", {}).get("mask_positions", [])
+    split_note = (
+        "Gene-grouped stratification keeps every gene and matched pair within one fold."
+        if config["experiment"]["splitter"] == "stratified_group_kfold_gene"
+        else "Ordinary stratification is the exploratory baseline; pair and gene overlap must accompany its performance estimates."
+    )
     report = f"""# Experiment report: `{run_id}`
 
 ## Dataset
@@ -38,11 +45,12 @@ def build_report(
 - Shared genes per fold: {diagnostics['genes_shared_across_boundary'].min():,}–{diagnostics['genes_shared_across_boundary'].max():,}
 - Exact sequences shared across boundaries: {diagnostics['exact_sequences_shared_across_boundary'].sum():,} total across folds
 
-Ordinary stratification is the agreed exploratory baseline. The pair and gene overlap values above describe dependence across its training/validation boundaries and must accompany its performance estimates.
+{split_note}
 
 ## Model
 
 - Encoding: one-hot A/C/G/T over 101 positions (404 features)
+- Masked relative positions: {mask_positions or 'none'}
 - Classifier: logistic regression
 - Penalty: `{config['model']['penalty']}`
 - C: {config['model']['C']}
@@ -72,7 +80,7 @@ Positive coefficients increase the model's positive-class log odds; negative coe
 
 ```bash
 uv run python -m src.experiments.run \\
-  --config configs/experiments/onehot_logistic_stratified.toml
+  --config {config_path}
 ```
 """
     (output_dir / "report.md").write_text(report, encoding="utf-8")
@@ -99,6 +107,7 @@ def main() -> None:
         manifest["dataset"],
         diagnostics,
         aggregate,
+        manifest["command"].split("--config ", 1)[1],
     )
     print(args.run_dir / "report.md")
 

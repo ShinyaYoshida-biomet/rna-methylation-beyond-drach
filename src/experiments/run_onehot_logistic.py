@@ -71,6 +71,7 @@ def train_and_evaluate(
     positive_label = str(data_config["positive_label"])
     sequence_length = int(data_config["sequence_length"])
     seed = int(experiment["seed"])
+    mask_positions = [int(value) for value in config.get("encoding", {}).get("mask_positions", [])]
 
     modelling = frame.copy()
     modelling["sample_key"] = sample_keys(modelling)
@@ -81,6 +82,12 @@ def train_and_evaluate(
         raise ValueError("Fold assignments are missing for one or more samples")
 
     features = one_hot_encode(modelling[sequence_column], sequence_length)
+    center = sequence_length // 2
+    for position in mask_positions:
+        sequence_index = center + position
+        if not 0 <= sequence_index < sequence_length:
+            raise ValueError(f"Mask position outside sequence window: {position}")
+        features[:, sequence_index * 4 : (sequence_index + 1) * 4] = 0.0
     if features.shape != (len(modelling), sequence_length * 4):
         raise RuntimeError(f"Unexpected feature shape: {features.shape}")
     if not np.isfinite(features).all():
@@ -176,6 +183,7 @@ def train_and_evaluate(
         "Model",
         [
             ("encoding", "one-hot A/C/G/T"),
+            ("masked positions", mask_positions or "none"),
             ("feature matrix", f"{features.shape[0]:,} × {features.shape[1]:,}"),
             ("classifier", "logistic regression"),
             ("penalty / C", f"{model_config['penalty']} / {model_config['C']}"),

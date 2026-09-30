@@ -55,7 +55,10 @@ def make_run_id(config: dict[str, Any], data_sha256: str) -> tuple[str, dict[str
     }
     suffix = hashlib.sha256(stable_json(identity).encode("utf-8")).hexdigest()[:8]
     experiment = config["experiment"]
-    splitter_short = "skf" if experiment["splitter"] == "stratified_kfold" else str(experiment["splitter"])
+    splitter_short = {
+        "stratified_kfold": "skf",
+        "stratified_group_kfold_gene": "sgkf_gene",
+    }.get(str(experiment["splitter"]), str(experiment["splitter"]))
     run_id = (
         f"{experiment['name']}__{splitter_short}{experiment['n_splits']}"
         f"_seed{experiment['seed']}__{suffix}"
@@ -83,6 +86,10 @@ def package_versions() -> dict[str, str]:
 
 def execute(config_path: Path, output_root: Path | None = None) -> Path:
     config = load_config(config_path)
+    try:
+        config_display = str(config_path.resolve().relative_to(repository_root()))
+    except ValueError:
+        config_display = str(config_path.resolve())
     frame, data_path = load_table(config)
     dataset_summary = validate_dataset(frame, config, data_path)
     run_id, source_hashes = make_run_id(config, dataset_summary["data_sha256"])
@@ -110,7 +117,9 @@ def execute(config_path: Path, output_root: Path | None = None) -> Path:
         metrics.to_csv(staging_dir / "fold_metrics.tsv", sep="\t", index=False)
         write_json(staging_dir / "aggregate_metrics.json", aggregate)
         coefficients.to_csv(staging_dir / "coefficients.tsv", sep="\t", index=False)
-        build_report(staging_dir, run_id, config, dataset_summary, diagnostics, aggregate)
+        build_report(
+            staging_dir, run_id, config, dataset_summary, diagnostics, aggregate, config_display
+        )
 
         shutil.copyfile(config_path, staging_dir / "config.toml")
         current = {name: sha256_file(staging_dir / name) for name in CORE_OUTPUTS}
@@ -129,10 +138,7 @@ def execute(config_path: Path, output_root: Path | None = None) -> Path:
 
         manifest = {
             "run_id": run_id,
-            "command": (
-                "python -m src.experiments.run --config "
-                "configs/experiments/onehot_logistic_stratified.toml"
-            ),
+            "command": f"python -m src.experiments.run --config {config_display}",
             "dataset": dataset_summary,
             "config": config,
             "source_sha256": source_hashes,

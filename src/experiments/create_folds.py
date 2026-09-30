@@ -6,7 +6,7 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
-from sklearn.model_selection import StratifiedKFold
+from sklearn.model_selection import StratifiedGroupKFold, StratifiedKFold
 
 from .common import load_config, load_table, print_block, sample_keys
 from .validate_dataset import validate_dataset
@@ -21,9 +21,6 @@ def create_folds(
     experiment = config["experiment"]
     data_config = config["data"]
     splitter_name = str(experiment["splitter"])
-    if splitter_name != "stratified_kfold":
-        raise ValueError(f"Unsupported baseline splitter: {splitter_name}")
-
     n_splits = int(experiment["n_splits"])
     seed = int(experiment["seed"])
     label_column = str(data_config["label_column"])
@@ -31,12 +28,19 @@ def create_folds(
     ordered = frame.assign(sample_key=keys).sort_values("sample_key").reset_index(drop=True)
     labels = ordered[label_column]
 
-    splitter = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=seed)
+    if splitter_name == "stratified_kfold":
+        splitter = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=seed)
+        split_iterator = splitter.split(ordered, labels)
+    elif splitter_name == "stratified_group_kfold_gene":
+        splitter = StratifiedGroupKFold(n_splits=n_splits, shuffle=True, random_state=seed)
+        split_iterator = splitter.split(ordered, labels, groups=ordered["gene_id"])
+    else:
+        raise ValueError(f"Unsupported splitter: {splitter_name}")
     assignments = np.full(len(ordered), -1, dtype=int)
     diagnostics: list[dict[str, Any]] = []
     category_rows: list[dict[str, Any]] = []
 
-    for fold, (train_index, validation_index) in enumerate(splitter.split(ordered, labels)):
+    for fold, (train_index, validation_index) in enumerate(split_iterator):
         assignments[validation_index] = fold
         train = ordered.iloc[train_index]
         validation = ordered.iloc[validation_index]

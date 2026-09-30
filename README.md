@@ -220,6 +220,35 @@ gene-grouped folds. It does not improve on logistic regression or the Random
 Forest, so it is retained as a reproducible negative baseline rather than
 repeatedly tuned against the outer evaluation results.
 
+## Run the frozen Nucleotide Transformer baseline
+
+The first roadmap step using a pretrained sequence model uses the public
+[`InstaDeepAI/nucleotide-transformer-v2-50m-multi-species`](https://huggingface.co/InstaDeepAI/nucleotide-transformer-v2-50m-multi-species)
+checkpoint. The exact model revision is pinned in the configuration. The model
+uses repository-defined code, loaded only from that immutable revision, and is
+licensed CC BY-NC-SA 4.0.
+
+Generate the label-independent, mean-pooled embeddings locally:
+
+```bash
+uv run python -m src.embeddings.create_nucleotide_transformer_embeddings \
+  --config configs/embeddings/nucleotide_transformer_v2_50m.toml
+```
+
+Then evaluate the first linear head:
+
+```bash
+uv run python -m src.experiments.run \
+  --config configs/experiments/nt_v2_50m_logistic_stratified.toml
+uv run python -m src.experiments.run \
+  --config configs/experiments/nt_v2_50m_logistic_group_gene.toml
+```
+
+The frozen embedding matrix has shape 3,626 × 512. The logistic head reaches
+AUROC 0.5239 under ordinary folds and 0.5498 under gene-grouped folds, so this
+mean-pooled representation does not improve the one-hot baselines. The model
+weights, cached embeddings, predictions, and fitted heads remain local.
+
 Each ignored run directory contains:
 
 ```text
@@ -231,7 +260,7 @@ fold_category_counts.tsv      chromosome, strand, region, and DRACH counts
 predictions.tsv               out-of-fold probabilities for every sample
 fold_metrics.tsv              metrics for each fold
 aggregate_metrics.json        combined and fold-summary metrics
-coefficients.tsv              logistic position/base coefficients (logistic only)
+coefficients.tsv              linear-head coefficients (logistic models only)
 feature_importances.tsv       position/base importances (Random Forest only)
 training_history.tsv          inner-fold learning curves (CNN only)
 reproducibility.json          hashes checked by repeated executions

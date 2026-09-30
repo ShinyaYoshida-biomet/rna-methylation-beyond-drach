@@ -55,6 +55,16 @@ The plotted impurity-based importance is descriptive, not a causal or directiona
         interpretation = """![CNN training history](figures/training_history.png)
 
 Training curves show optimization and checkpoint selection inside each outer-training fold. The outer validation fold is never used for early stopping. These curves diagnose fitting behavior; they do not explain individual sequence predictions."""
+    elif classifier == "embedding_logistic":
+        embedding = config["embedding"]
+        model_lines = f"""- Frozen embedding: `{embedding['model_id']}`
+- Checkpoint revision: `{embedding['revision']}`
+- Pooling: `{embedding['pooling']}`
+- Preprocessing: standardization fitted separately inside each training fold
+- Classifier: logistic regression
+- Penalty / C: `{config['model']['penalty']}` / {config['model']['C']}
+- Solver: `{config['model']['solver']}`"""
+        interpretation = """No transformer attribution is claimed in this baseline. The classifier coefficients act on pooled latent dimensions, which do not map directly to individual nucleotide positions or motifs."""
     else:
         raise ValueError(f"Unsupported classifier: {classifier}")
     report = f"""# Experiment report: `{run_id}`

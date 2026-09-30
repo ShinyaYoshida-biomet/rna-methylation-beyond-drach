@@ -24,6 +24,7 @@ from .common import (
 from .create_folds import create_folds
 from .run_onehot_logistic import train_and_evaluate as train_logistic
 from .run_onehot_cnn import train_and_evaluate as train_cnn
+from .run_embedding_logistic import train_and_evaluate as train_embedding_logistic
 from .run_onehot_random_forest import train_and_evaluate as train_random_forest
 from .validate_dataset import validate_dataset
 
@@ -34,6 +35,7 @@ PIPELINE_FILES = [
     "src/experiments/create_folds.py",
     "src/experiments/run_onehot_logistic.py",
     "src/experiments/run_onehot_cnn.py",
+    "src/experiments/run_embedding_logistic.py",
     "src/experiments/run_onehot_random_forest.py",
     "src/experiments/build_report.py",
     "src/experiments/run.py",
@@ -54,18 +56,22 @@ def core_outputs(config: dict[str, Any]) -> list[str]:
         "logistic_regression": "coefficients.tsv",
         "random_forest": "feature_importances.tsv",
         "cnn_1d": "training_history.tsv",
+        "embedding_logistic": "coefficients.tsv",
     }
     if classifier not in interpretation:
         raise ValueError(f"Unsupported classifier: {classifier}")
     return [*COMMON_CORE_OUTPUTS, interpretation[classifier]]
 
 
-def make_run_id(config: dict[str, Any], data_sha256: str) -> tuple[str, dict[str, str]]:
+def make_run_id(
+    config: dict[str, Any], data_sha256: str, input_hashes: dict[str, str]
+) -> tuple[str, dict[str, str]]:
     root = repository_root()
     source_hashes = {name: sha256_file(root / name) for name in PIPELINE_FILES}
     identity = {
         "config": config,
         "data_sha256": data_sha256,
+        "input_hashes": input_hashes,
         "source_hashes": source_hashes,
     }
     suffix = hashlib.sha256(stable_json(identity).encode("utf-8")).hexdigest()[:8]
@@ -108,7 +114,14 @@ def execute(config_path: Path, output_root: Path | None = None) -> Path:
         config_display = str(config_path.resolve())
     frame, data_path = load_table(config)
     dataset_summary = validate_dataset(frame, config, data_path)
-    run_id, source_hashes = make_run_id(config, dataset_summary["data_sha256"])
+    input_hashes: dict[str, str] = {}
+    if "embedding" in config:
+        for key in ("path", "manifest_path"):
+            path = resolve_from_root(config["embedding"][key])
+            if not path.is_file():
+                raise FileNotFoundError(f"Missing embedding input: {path}")
+            input_hashes[str(config["embedding"][key])] = sha256_file(path)
+    run_id, source_hashes = make_run_id(config, dataset_summary["data_sha256"], input_hashes)
     root = output_root or resolve_from_root(config["output"]["root"])
     root.mkdir(parents=True, exist_ok=True)
     run_dir = root / run_id
@@ -131,6 +144,7 @@ def execute(config_path: Path, output_root: Path | None = None) -> Path:
             "logistic_regression": (train_logistic, "coefficients.tsv"),
             "random_forest": (train_random_forest, "feature_importances.tsv"),
             "cnn_1d": (train_cnn, "training_history.tsv"),
+            "embedding_logistic": (train_embedding_logistic, "coefficients.tsv"),
         }
         trainer, interpretation_name = trainers[classifier]
         predictions, metrics, aggregate, interpretation = trainer(frame, folds, config, staging_dir)
@@ -161,6 +175,7 @@ def execute(config_path: Path, output_root: Path | None = None) -> Path:
             "run_id": run_id,
             "command": f"python -m src.experiments.run --config {config_display}",
             "dataset": dataset_summary,
+            "input_sha256": input_hashes,
             "config": config,
             "source_sha256": source_hashes,
             "git": git_state(),

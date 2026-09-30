@@ -148,7 +148,18 @@ A fixed Random Forest has now been evaluated on the same full one-hot representa
 
 The Random Forest improves AUROC by 0.0112 under ordinary folds and 0.0107 under gene-grouped folds, and improves probability-loss metrics, but does not improve average precision. The consistency across the two split strategies suggests a small nonlinear ranking benefit; an AUROC of 0.565 remains weak and does not support a claim of reliable classification. We will not tune hyperparameters against these same outer-fold results. Any later tuning must separate model selection from performance estimation as described below.
 
-The first compact 1D CNN is also complete. Its architecture and optimization settings were fixed in advance, and each outer fold uses a gene-grouped inner split for early stopping so that the outer validation samples never select the checkpoint. It performs below both classical baselines under both outer splitting strategies. This negative result is retained rather than used to start open-ended tuning. The next model-family step is a pretrained nucleotide/RNA sequence representation with a lightweight frozen classifier; encoder fine-tuning should occur only if the frozen representation demonstrates useful signal.
+The first compact 1D CNN is also complete. Its architecture and optimization settings were fixed in advance, and each outer fold uses a gene-grouped inner split for early stopping so that the outer validation samples never select the checkpoint. It performs below both classical baselines under both outer splitting strategies. This negative result is retained rather than used to start open-ended tuning. We therefore advanced to the pretrained nucleotide representation checkpoint below; encoder fine-tuning should occur only if a frozen representation demonstrates useful signal.
+
+### Current pretrained-embedding checkpoint
+
+Roadmap step 4-4 has begun with the 50M-parameter Nucleotide Transformer v2 multi-species checkpoint. The exact checkpoint revision is pinned, the encoder remains frozen, and its official 6-mer tokenizer converts each 101-nt sequence to 22 attended tokens. Attention-mask mean pooling produces one 512-dimensional vector per sequence. Embeddings are label-independent and cached locally with dataset, generator, package, model-revision, and content hashes.
+
+| Representation and head | Validation | Out-of-fold AUROC | Average precision |
+|---|---|---:|---:|
+| Frozen NT-v2-50M + logistic | StratifiedKFold | 0.5239 | 0.5131 |
+| Frozen NT-v2-50M + logistic | Gene-grouped | 0.5498 | 0.5389 |
+
+Standardization is fitted inside each training fold. The transformer comparison uses exactly the same outer-fold assignments as the earlier models. Mean-pooled frozen embeddings with a linear head do not improve the one-hot logistic or Random Forest baselines, and their probability losses are poor. Under our agreed gate, this does not justify tuning an MLP against the same outer folds. Token-level pooling, a position-aware head, or controlled encoder fine-tuning remain distinct future experiments rather than post-result adjustments to this checkpoint.
 
 ## Q8. How will we organize and reproduce experiments?
 

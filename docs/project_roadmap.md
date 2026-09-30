@@ -35,7 +35,7 @@ We compute contextual embeddings from the flanking sequences of mRNA DRACH motif
 4. Train / Evaluate those models
    4-1. One-hot embedding + Logistic Regression
    4-2. One-hot embedding + Random Forest
-   4-3. 1-d CNN based embedding + MLP Classifier
+   4-3. One-hot sequence + compact 1D CNN classifier
    4-4. DNA transformer (e.g. DNABERT, Nucleotide Transformer) based embedding + MLP Classifier
 5. Visualize contribution scores (like the value of coefficients of regression result or Grad-CAM like scores) for each surrounding site of DRACH
 6. Execute motif enrichment analysis and try to find if there are specific K-mers in these highlighted regions
@@ -141,10 +141,14 @@ A fixed Random Forest has now been evaluated on the same full one-hot representa
 |---|---|---:|---:|
 | Logistic regression | StratifiedKFold | 0.5406 | 0.5432 |
 | Random Forest | StratifiedKFold | 0.5517 | 0.5315 |
+| 1D CNN | StratifiedKFold | 0.5266 | 0.5166 |
 | Logistic regression | Gene-grouped | 0.5543 | 0.5534 |
 | Random Forest | Gene-grouped | 0.5650 | 0.5529 |
+| 1D CNN | Gene-grouped | 0.5305 | 0.5249 |
 
 The Random Forest improves AUROC by 0.0112 under ordinary folds and 0.0107 under gene-grouped folds, and improves probability-loss metrics, but does not improve average precision. The consistency across the two split strategies suggests a small nonlinear ranking benefit; an AUROC of 0.565 remains weak and does not support a claim of reliable classification. We will not tune hyperparameters against these same outer-fold results. Any later tuning must separate model selection from performance estimation as described below.
+
+The first compact 1D CNN is also complete. Its architecture and optimization settings were fixed in advance, and each outer fold uses a gene-grouped inner split for early stopping so that the outer validation samples never select the checkpoint. It performs below both classical baselines under both outer splitting strategies. This negative result is retained rather than used to start open-ended tuning. The next model-family step is a pretrained nucleotide/RNA sequence representation with a lightweight frozen classifier; encoder fine-tuning should occur only if the frozen representation demonstrates useful signal.
 
 ## Q8. How will we organize and reproduce experiments?
 

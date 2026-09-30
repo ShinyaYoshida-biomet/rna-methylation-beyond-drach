@@ -204,6 +204,22 @@ whereas parallel fitting did not. Random Forest AUROC is 0.5517 under ordinary
 folds and 0.5650 under gene-grouped folds—a small improvement of about 0.011
 over logistic regression, not reliable classification.
 
+The first neural baseline is a compact 1D CNN over the same 101 × 4 one-hot
+input. Its checkpoint is selected using a gene-grouped inner split contained
+entirely within each outer-training fold:
+
+```bash
+uv run python -m src.experiments.run \
+  --config configs/experiments/onehot_cnn_stratified.toml
+uv run python -m src.experiments.run \
+  --config configs/experiments/onehot_cnn_group_gene.toml
+```
+
+The fixed CNN reaches AUROC 0.5266 under ordinary folds and 0.5305 under
+gene-grouped folds. It does not improve on logistic regression or the Random
+Forest, so it is retained as a reproducible negative baseline rather than
+repeatedly tuned against the outer evaluation results.
+
 Each ignored run directory contains:
 
 ```text
@@ -217,6 +233,7 @@ fold_metrics.tsv              metrics for each fold
 aggregate_metrics.json        combined and fold-summary metrics
 coefficients.tsv              logistic position/base coefficients (logistic only)
 feature_importances.tsv       position/base importances (Random Forest only)
+training_history.tsv          inner-fold learning curves (CNN only)
 reproducibility.json          hashes checked by repeated executions
 report.md                     human-readable result summary
 figures/                      generated interpretation figures

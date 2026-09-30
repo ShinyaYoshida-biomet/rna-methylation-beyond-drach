@@ -44,6 +44,17 @@ Positive coefficients increase the model's positive-class log odds; negative coe
         interpretation = """![Mean positional feature importance](figures/positional_feature_importance.png)
 
 The plotted impurity-based importance is descriptive, not a causal or directional effect. Importances are averaged across the five fitted folds and summed over A/C/G/T at each position."""
+    elif classifier == "cnn_1d":
+        model_lines = f"""- Classifier: 1D convolutional neural network
+- Channels: {config['model']['channels']} then {2 * int(config['model']['channels'])}
+- Convolution kernels: {config['model']['kernel_size']} and 5
+- Dropout: {config['model']['dropout']}
+- Optimizer: AdamW, learning rate {config['model']['learning_rate']}
+- Maximum epochs / patience: {config['model']['max_epochs']} / {config['model']['patience']}
+- Checkpoint selection: AUROC on an inner gene-grouped split of each outer-training fold"""
+        interpretation = """![CNN training history](figures/training_history.png)
+
+Training curves show optimization and checkpoint selection inside each outer-training fold. The outer validation fold is never used for early stopping. These curves diagnose fitting behavior; they do not explain individual sequence predictions."""
     else:
         raise ValueError(f"Unsupported classifier: {classifier}")
     report = f"""# Experiment report: `{run_id}`

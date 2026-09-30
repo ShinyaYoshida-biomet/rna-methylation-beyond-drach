@@ -156,7 +156,7 @@ readable report.
 Runs are stored under a deterministic identifier such as:
 
 ```text
-artifacts/runs/onehot_logreg__skf5_seed42__282a2092/
+artifacts/runs/onehot_logreg__skf5_seed42__d13fad67/
 ```
 
 The final hash depends on the dataset, configuration, and pipeline source, so
@@ -164,6 +164,27 @@ it changes when an input that affects the analysis changes. Repeating the same
 run recomputes the core outputs and checks their SHA256 hashes against the
 previous execution. A mismatch stops the command instead of silently replacing
 the reference result.
+
+The first validation checkpoint compares the full and central-DRACH-masked
+one-hot representations under ordinary label-stratified and gene-grouped
+five-fold validation. Run its other three configurations with:
+
+```bash
+uv run python -m src.experiments.run \
+  --config configs/experiments/onehot_logistic_group_gene.toml
+uv run python -m src.experiments.run \
+  --config configs/experiments/onehot_logistic_stratified_masked.toml
+uv run python -m src.experiments.run \
+  --config configs/experiments/onehot_logistic_group_gene_masked.toml
+```
+
+Across these four runs, out-of-fold AUROC remains weak (0.541--0.554).
+Gene grouping removes observed pair and gene overlap without causing a
+performance collapse, while masking the five central DRACH positions changes
+AUROC by less than 0.002. See
+`notebooks/04_baseline_model_comparison.ipynb` for the comparison figures and
+interpretation. This checkpoint does not yet test leakage through highly
+similar sequences from different genes.
 
 Each ignored run directory contains:
 

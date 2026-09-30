@@ -31,7 +31,7 @@ We compute contextual embeddings from the flanking sequences of mRNA DRACH motif
 
 1. Download the m6A-Atlas hg38 table and select exclusive HeLa m6A-CLIP-seq records as positive calls.
 2. Candidate-negative samples are generated from GRCh38. For every positive, we search for the closest currently available DRACH site with the same Ensembl gene, strand, genomic region class, and exact DRACH 5-mer. A candidate must be absent from every downloaded m6A-Atlas record and must not already be assigned to another positive. Matching is greedy in sorted positive-site order and guarantees unique controls, but does not claim a globally optimal assignment across all pairs.
-3. As our initial exploratory baseline, use scikit-learn's `StratifiedKFold` to preserve the positive/candidate-negative label ratio. We will measure gene and sequence overlap from the first run and compare the result with gene-grouped validation. A splitter running successfully does not establish that its estimate is free from leakage.
+3. As our initial exploratory baseline, use scikit-learn's `StratifiedKFold` to preserve the positive/candidate-negative label ratio. Measure gene and sequence overlap and compare the result with gene-grouped validation. This first comparison is now complete, but a splitter running successfully does not establish that its estimate is free from leakage.
 4. Train / Evaluate those models
    4-1. One-hot embedding + Logistic Regression
    4-2. One-hot embedding + Random Forest
@@ -90,7 +90,7 @@ Group by sequence-similarity cluster
     and provides the strongest test of transferable sequence grammar
 ```
 
-For our first analysis, pair separation is a diagnostic for the agreed `StratifiedKFold` baseline. Gene-grouped and, if needed, sequence-clustered validation will show whether performance generalizes beyond familiar site and gene contexts.
+For our first analysis, pair separation is a diagnostic for the agreed `StratifiedKFold` baseline. The completed gene-grouped comparison tests generalization beyond familiar genes; if needed, future sequence-clustered validation can test generalization beyond highly similar sequence contexts.
 
 ### Potential alternative strategies
 
@@ -117,6 +117,21 @@ We will replace or supplement ordinary `StratifiedKFold` when one or more of the
 - the interpretation appears to depend on gene-specific sequence identity instead of a transferable methylation grammar.
 
 For fair model comparison, all candidate models must use the same saved fold assignments, evaluation metrics, and random seeds. Scaling, PCA, feature selection, learned embeddings, and other data-fitted transformations must be fitted using training data only and then applied to held-out data. A scikit-learn `Pipeline` should be used where applicable.
+
+### Current validation checkpoint
+
+The initial one-hot logistic-regression gate is complete. We compared the full 101-nt encoding with an encoding that masks the central five DRACH positions, using both ordinary five-fold `StratifiedKFold` and five-fold `StratifiedGroupKFold` grouped by `gene_id`.
+
+| Encoding | Validation | Out-of-fold AUROC | Average precision |
+|---|---|---:|---:|
+| Full sequence | StratifiedKFold | 0.5406 | 0.5432 |
+| Full sequence | Gene-grouped | 0.5543 | 0.5534 |
+| Central DRACH masked | StratifiedKFold | 0.5424 | 0.5441 |
+| Central DRACH masked | Gene-grouped | 0.5542 | 0.5530 |
+
+The gene-grouped folds contain no observed matched-pair or gene overlap between training and validation. Performance does not collapse under this stronger split, and masking the central motif has negligible effect. Therefore, the current model shows only a slight improvement over chance and does not appear to obtain that improvement merely from the central DRACH identity. This does not rule out leakage through highly similar sequences across different genes; sequence-similarity clustering remains a possible stricter check.
+
+The ordinary `StratifiedKFold` run remains the exploratory reference baseline, as agreed. The gene-grouped results are reported alongside it as the more biologically conservative estimate; neither result justifies a strong biological claim. Detailed figures and fold diagnostics are kept in `notebooks/04_baseline_model_comparison.ipynb` rather than duplicated here.
 
 ## Q8. How will we organize and reproduce experiments?
 

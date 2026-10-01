@@ -65,6 +65,19 @@ Training curves show optimization and checkpoint selection inside each outer-tra
 - Penalty / C: `{config['model']['penalty']}` / {config['model']['C']}
 - Solver: `{config['model']['solver']}`"""
         interpretation = """No transformer attribution is claimed in this baseline. The classifier coefficients act on pooled latent dimensions, which do not map directly to individual nucleotide positions or motifs."""
+    elif classifier == "embedding_attention_mlp":
+        embedding = config["embedding"]
+        model_lines = f"""- Frozen token embedding: `{embedding['model_id']}`
+- Checkpoint revision: `{embedding['revision']}`
+- Pooling: learned position-aware token attention
+- Classifier: two-layer MLP
+- Hidden size / dropout: {config['model']['hidden_size']} / {config['model']['dropout']}
+- Optimizer: AdamW, learning rate {config['model']['learning_rate']}
+- Maximum epochs / patience: {config['model']['max_epochs']} / {config['model']['patience']}
+- Checkpoint selection: AUROC on an inner gene-grouped split of each outer-training fold"""
+        interpretation = """![Token-head training history](figures/training_history.png)
+
+Training curves show checkpoint selection inside each outer-training fold. The outer validation fold is never used for early stopping. Token attention weights are not treated as biological attribution."""
     else:
         raise ValueError(f"Unsupported classifier: {classifier}")
     report = f"""# Experiment report: `{run_id}`
@@ -90,11 +103,11 @@ Training curves show optimization and checkpoint selection inside each outer-tra
 
 ## Model
 
-- Encoding: one-hot A/C/G/T over 101 positions (404 features)
+- Encoding: {('frozen transformer token embeddings' if classifier.startswith('embedding_') else 'one-hot A/C/G/T over 101 positions (404 features)')}
 - Masked relative positions: {mask_positions or 'none'}
 {model_lines}
 
-## Out-of-fold performance
+## Pooled out-of-fold performance
 
 | Metric | Value |
 |---|---:|
@@ -107,6 +120,13 @@ Training curves show optimization and checkpoint selection inside each outer-tra
 | F1 | {metrics['f1']:.4f} |
 | Log loss | {metrics['log_loss']:.4f} |
 | Brier score | {metrics['brier_score']:.4f} |
+
+## Fold-level ranking performance
+
+| Metric | Mean | Standard deviation |
+|---|---:|---:|
+| AUROC | {aggregate['fold_mean']['auroc']:.4f} | {aggregate['fold_std']['auroc']:.4f} |
+| Average precision | {aggregate['fold_mean']['average_precision']:.4f} | {aggregate['fold_std']['average_precision']:.4f} |
 
 ## Interpretation artifact
 

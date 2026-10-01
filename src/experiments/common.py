@@ -20,6 +20,7 @@ REQUIRED_COLUMNS = {
     "region_class",
     "drach_5mer",
     "sequence_101nt",
+    "distance_to_paired_positive",
 }
 
 

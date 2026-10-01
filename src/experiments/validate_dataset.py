@@ -65,6 +65,13 @@ def validate_dataset(
     valid_bases = sequences.str.fullmatch(r"[ACGT]+")
     if not valid_bases.all():
         raise ValueError(f"Found {(~valid_bases).sum():,} sequences outside A/C/G/T")
+    center = sequence_length // 2
+    central_motifs = sequences.str.slice(center - 2, center + 3)
+    if not central_motifs.eq(frame["drach_5mer"]).all():
+        raise ValueError("At least one sequence disagrees with its central DRACH 5-mer")
+
+    if frame[["chrom", "position", "strand"]].duplicated().any():
+        raise ValueError("Genomic locations must be unique across modelling rows")
 
     keys = sample_keys(frame)
     if keys.duplicated().any():
@@ -74,6 +81,17 @@ def validate_dataset(
     pair_integrity = frame.groupby("pair_id")[matched_fields].nunique(dropna=False)
     if not pair_integrity.le(1).all().all():
         raise ValueError("At least one pair disagrees on a required matching field")
+
+    paired_positions = frame.pivot(index="pair_id", columns=label_column, values="position")
+    expected_distances = (
+        paired_positions[negative_label] - paired_positions[positive_label]
+    ).abs()
+    positive_distances = frame.loc[frame[label_column] == positive_label, "distance_to_paired_positive"]
+    negative_distances = frame.loc[
+        frame[label_column] == negative_label, ["pair_id", "distance_to_paired_positive"]
+    ].set_index("pair_id")["distance_to_paired_positive"].reindex(expected_distances.index)
+    if not positive_distances.eq(0).all() or not negative_distances.eq(expected_distances).all():
+        raise ValueError("Recorded pair distances disagree with genomic coordinates")
 
     label_counts = frame[label_column].value_counts().sort_index().to_dict()
     summary = {

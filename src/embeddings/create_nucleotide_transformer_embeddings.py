@@ -60,6 +60,7 @@ def create_embeddings(config_path: Path) -> Path:
     batch_size = int(model_config["batch_size"])
     max_length = int(model_config["max_token_length"])
     embedding_batches: list[np.ndarray] = []
+    attention_batches: list[np.ndarray] = []
     token_lengths: list[int] = []
     with torch.inference_mode():
         for start in range(0, len(sequences), batch_size):
@@ -80,12 +81,18 @@ def create_embeddings(config_path: Path) -> Path:
                 output_hidden_states=True,
             )
             hidden = outputs.hidden_states[-1]
-            mask = attention_mask.unsqueeze(-1)
-            pooled = (hidden * mask).sum(dim=1) / mask.sum(dim=1)
-            embedding_batches.append(pooled.cpu().numpy().astype(np.float32, copy=False))
+            if model_config["pooling"] == "attention_mask_mean":
+                mask = attention_mask.unsqueeze(-1)
+                hidden = (hidden * mask).sum(dim=1) / mask.sum(dim=1)
+            elif model_config["pooling"] == "token_level":
+                attention_batches.append(attention_mask.cpu().numpy())
+            else:
+                raise ValueError(f"Unsupported pooling mode: {model_config['pooling']}")
+            embedding_batches.append(hidden.cpu().numpy().astype(np.float32, copy=False))
 
     embeddings = np.concatenate(embedding_batches, axis=0)
-    if embeddings.shape[0] != len(ordered) or embeddings.ndim != 2:
+    expected_dimensions = 3 if model_config["pooling"] == "token_level" else 2
+    if embeddings.shape[0] != len(ordered) or embeddings.ndim != expected_dimensions:
         raise RuntimeError(f"Unexpected embedding shape: {embeddings.shape}")
     if not np.isfinite(embeddings).all():
         raise ValueError("Embedding matrix contains non-finite values")
@@ -94,11 +101,13 @@ def create_embeddings(config_path: Path) -> Path:
 
     output_path = resolve_from_root(config["output"]["path"])
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(
-        output_path,
-        sample_keys=ordered["sample_key"].to_numpy(dtype=str),
-        embeddings=embeddings,
-    )
+    output_arrays = {
+        "sample_keys": ordered["sample_key"].to_numpy(dtype=str),
+        "embeddings": embeddings,
+    }
+    if attention_batches:
+        output_arrays["attention_mask"] = np.concatenate(attention_batches, axis=0)
+    np.savez_compressed(output_path, **output_arrays)
     manifest = {
         "dataset": dataset_summary,
         "embedding_sha256": sha256_file(output_path),
@@ -108,7 +117,7 @@ def create_embeddings(config_path: Path) -> Path:
         "pooling": str(model_config["pooling"]),
         "includes_special_tokens_in_mean": True,
         "rows": len(ordered),
-        "dimensions": int(embeddings.shape[1]),
+        "dimensions": list(embeddings.shape[1:]),
         "token_length_min": min(token_lengths),
         "token_length_max": max(token_lengths),
         "dtype": str(embeddings.dtype),
@@ -129,7 +138,7 @@ def create_embeddings(config_path: Path) -> Path:
             ("model", model_id),
             ("revision", revision),
             ("pooling", model_config["pooling"]),
-            ("matrix", f"{embeddings.shape[0]:,} × {embeddings.shape[1]:,}"),
+            ("matrix", " × ".join(f"{value:,}" for value in embeddings.shape)),
             ("token length", f"{min(token_lengths)}–{max(token_lengths)}"),
             ("output", output_path),
             ("manifest", manifest_path),

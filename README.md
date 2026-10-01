@@ -156,7 +156,7 @@ readable report.
 Runs are stored under a deterministic identifier such as:
 
 ```text
-artifacts/runs/onehot_logreg__skf5_seed42__d13fad67/
+artifacts/runs/onehot_logreg__skf5_seed42__420cbc3e/
 ```
 
 The final hash depends on the dataset, configuration, and pipeline source, so
@@ -178,7 +178,7 @@ uv run python -m src.experiments.run \
   --config configs/experiments/onehot_logistic_group_gene_masked.toml
 ```
 
-Across these four runs, out-of-fold AUROC remains weak (0.541--0.554).
+Across these four runs, pooled out-of-fold AUROC remains weak (0.546--0.565).
 Gene grouping removes observed pair and gene overlap without causing a
 performance collapse, while masking the five central DRACH positions changes
 AUROC by less than 0.002. See
@@ -200,8 +200,8 @@ uv run python -m src.experiments.run \
 The predefined Random Forest uses 500 trees, minimum leaf size 5, square-root
 feature sampling, balanced class weights, and seed 42. Single-process fitting
 is intentional: repeated executions produced byte-identical predictions,
-whereas parallel fitting did not. Random Forest AUROC is 0.5517 under ordinary
-folds and 0.5650 under gene-grouped folds—a small improvement of about 0.011
+whereas parallel fitting did not. Random Forest pooled AUROC is 0.5535 under ordinary
+folds and 0.5678 under gene-grouped folds—a small improvement of 0.0074 and 0.0033
 over logistic regression, not reliable classification.
 
 The first neural baseline is a compact 1D CNN over the same 101 × 4 one-hot
@@ -215,10 +215,10 @@ uv run python -m src.experiments.run \
   --config configs/experiments/onehot_cnn_group_gene.toml
 ```
 
-The fixed CNN reaches AUROC 0.5266 under ordinary folds and 0.5305 under
-gene-grouped folds. It does not improve on logistic regression or the Random
-Forest, so it is retained as a reproducible negative baseline rather than
-repeatedly tuned against the outer evaluation results.
+The fixed CNN reaches pooled AUROC 0.5444 under ordinary folds and 0.5557 under
+gene-grouped folds. Its gene-grouped mean fold AUROC is 0.5694, versus 0.5673
+for the Random Forest; this small aggregation-dependent difference does not
+establish a clear winner.
 
 ## Run the frozen Nucleotide Transformer baseline
 
@@ -244,10 +244,26 @@ uv run python -m src.experiments.run \
   --config configs/experiments/nt_v2_50m_logistic_group_gene.toml
 ```
 
-The frozen embedding matrix has shape 3,626 × 512. The logistic head reaches
-AUROC 0.5239 under ordinary folds and 0.5498 under gene-grouped folds, so this
+The frozen embedding matrix has shape 3,834 × 512. The logistic head reaches
+pooled AUROC 0.5371 under ordinary folds and 0.5504 under gene-grouped folds, so this
 mean-pooled representation does not improve the one-hot baselines. The model
 weights, cached embeddings, predictions, and fitted heads remain local.
+
+The position-aware neural comparison retains the full 22 × 512 token matrix:
+
+```bash
+uv run python -m src.embeddings.create_nucleotide_transformer_embeddings \
+  --config configs/embeddings/nucleotide_transformer_v2_50m_tokens.toml
+uv run python -m src.experiments.run \
+  --config configs/experiments/nt_v2_50m_attention_mlp_stratified.toml
+uv run python -m src.experiments.run \
+  --config configs/experiments/nt_v2_50m_attention_mlp_group_gene.toml
+```
+
+The frozen token encoder plus attention-and-MLP head reaches pooled AUROC
+0.5501 under ordinary folds and 0.5734 under gene-grouped folds. The latter is
+0.0056 above the Random Forest, but average precision is lower and the ordinary
+split does not improve; the gain is therefore preliminary.
 
 Each ignored run directory contains:
 

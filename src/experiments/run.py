@@ -25,6 +25,7 @@ from .create_folds import create_folds
 from .run_onehot_logistic import train_and_evaluate as train_logistic
 from .run_onehot_cnn import train_and_evaluate as train_cnn
 from .run_embedding_logistic import train_and_evaluate as train_embedding_logistic
+from .run_embedding_attention_mlp import train_and_evaluate as train_embedding_attention_mlp
 from .run_onehot_random_forest import train_and_evaluate as train_random_forest
 from .validate_dataset import validate_dataset
 
@@ -36,6 +37,7 @@ PIPELINE_FILES = [
     "src/experiments/run_onehot_logistic.py",
     "src/experiments/run_onehot_cnn.py",
     "src/experiments/run_embedding_logistic.py",
+    "src/experiments/run_embedding_attention_mlp.py",
     "src/experiments/run_onehot_random_forest.py",
     "src/experiments/build_report.py",
     "src/experiments/run.py",
@@ -57,6 +59,7 @@ def core_outputs(config: dict[str, Any]) -> list[str]:
         "random_forest": "feature_importances.tsv",
         "cnn_1d": "training_history.tsv",
         "embedding_logistic": "coefficients.tsv",
+        "embedding_attention_mlp": "training_history.tsv",
     }
     if classifier not in interpretation:
         raise ValueError(f"Unsupported classifier: {classifier}")
@@ -145,6 +148,7 @@ def execute(config_path: Path, output_root: Path | None = None) -> Path:
             "random_forest": (train_random_forest, "feature_importances.tsv"),
             "cnn_1d": (train_cnn, "training_history.tsv"),
             "embedding_logistic": (train_embedding_logistic, "coefficients.tsv"),
+            "embedding_attention_mlp": (train_embedding_attention_mlp, "training_history.tsv"),
         }
         trainer, interpretation_name = trainers[classifier]
         predictions, metrics, aggregate, interpretation = trainer(frame, folds, config, staging_dir)

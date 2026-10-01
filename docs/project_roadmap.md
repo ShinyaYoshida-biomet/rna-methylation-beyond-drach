@@ -17,7 +17,7 @@ RNA methylation was a shared interest of both teammates before starting this pro
 - For positive sequences: [m6A-Atlas](https://rnamd.org/m6a/), specifically exclusive HeLa m6A-CLIP-seq records. We treat these as Atlas-supported positive calls rather than direct measurements of methylation stoichiometry.
 - For candidate-negative sequences: genomic DRACH sites from GRCh38 that are absent from every record in the downloaded m6A-Atlas table. These are candidate controls, not assay-confirmed unmethylated sites.
 
-The current preparation contains 2,417 positive sites. Exact one-to-one matching found 1,813 positive/candidate-negative pairs (3,626 comparison rows), while 604 positives remain unmatched and are excluded from the matched comparison.
+The current preparation contains 2,417 positive sites. Exact one-to-one matching found 1,917 positive/candidate-negative pairs (3,834 comparison rows), while 500 positives remain unmatched and are excluded from the matched comparison.
 
 ## Q4. What is the research question you would like to answer with this dataset?
 
@@ -30,7 +30,7 @@ We compute contextual embeddings from the flanking sequences of mRNA DRACH motif
 ## Q6. What are the specific steps that you anticipate you will have to do in order to conduct your analysis?
 
 1. Download the m6A-Atlas hg38 table and select exclusive HeLa m6A-CLIP-seq records as positive calls.
-2. Candidate-negative samples are generated from GRCh38. For every positive, we search for the closest currently available DRACH site with the same Ensembl gene, strand, genomic region class, and exact DRACH 5-mer. A candidate must be absent from every downloaded m6A-Atlas record and must not already be assigned to another positive. Matching is greedy in sorted positive-site order and guarantees unique controls, but does not claim a globally optimal assignment across all pairs.
+2. Candidate-negative samples are generated from GRCh38. Positive and candidate sites are assigned a unique region class from the same GENCODE annotation. For every positive, we search for the closest currently available DRACH site with the same Ensembl gene, strand, genomic region class, and exact DRACH 5-mer. A candidate must be absent from every downloaded m6A-Atlas record and must not already be assigned to another positive. Matching is greedy in sorted positive-site order and guarantees unique controls, but does not claim a globally optimal assignment across all pairs.
 3. As our initial exploratory baseline, use scikit-learn's `StratifiedKFold` to preserve the positive/candidate-negative label ratio. Measure gene and sequence overlap and compare the result with gene-grouped validation. This first comparison is now complete, but a splitter running successfully does not establish that its estimate is free from leakage.
 4. Train / Evaluate those models
    4-1. One-hot embedding + Logistic Regression
@@ -70,7 +70,7 @@ We check pair separation because the two members of a pair deliberately share bi
 
 The opposite labels prevent a model from assigning both members correctly by memorizing only their pair identity. Nevertheless, their shared context still creates statistical dependence across the training/validation boundary, so pair separation should be measured and reported for the exploratory `StratifiedKFold` baseline.
 
-The available protections form a hierarchy:
+The available strategies test different dependencies:
 
 ```text
 StratifiedKFold
@@ -87,7 +87,7 @@ StratifiedGroupKFold grouped by gene_id
 
 Group by sequence-similarity cluster
 └── separates identical or highly similar sequences
-    and provides the strongest test of transferable sequence grammar
+    and tests transfer beyond familiar sequence contexts
 ```
 
 For our first analysis, pair separation is a diagnostic for the agreed `StratifiedKFold` baseline. The completed gene-grouped comparison tests generalization beyond familiar genes; if needed, future sequence-clustered validation can test generalization beyond highly similar sequence contexts.
@@ -124,10 +124,10 @@ The initial one-hot logistic-regression gate is complete. We compared the full 1
 
 | Encoding | Validation | Out-of-fold AUROC | Average precision |
 |---|---|---:|---:|
-| Full sequence | StratifiedKFold | 0.5406 | 0.5432 |
-| Full sequence | Gene-grouped | 0.5543 | 0.5534 |
-| Central DRACH masked | StratifiedKFold | 0.5424 | 0.5441 |
-| Central DRACH masked | Gene-grouped | 0.5542 | 0.5530 |
+| Full sequence | StratifiedKFold | 0.5461 | 0.5405 |
+| Full sequence | Gene-grouped | 0.5645 | 0.5566 |
+| Central DRACH masked | StratifiedKFold | 0.5502 | 0.5444 |
+| Central DRACH masked | Gene-grouped | 0.5647 | 0.5565 |
 
 The gene-grouped folds contain no observed matched-pair or gene overlap between training and validation. Performance does not collapse under this stronger split, and masking the central motif has negligible effect. Therefore, the current model shows only a slight improvement over chance and does not appear to obtain that improvement merely from the central DRACH identity. This does not rule out leakage through highly similar sequences across different genes; sequence-similarity clustering remains a possible stricter check.
 
@@ -139,16 +139,16 @@ A fixed Random Forest has now been evaluated on the same full one-hot representa
 
 | Model | Validation | Out-of-fold AUROC | Average precision |
 |---|---|---:|---:|
-| Logistic regression | StratifiedKFold | 0.5406 | 0.5432 |
-| Random Forest | StratifiedKFold | 0.5517 | 0.5315 |
-| 1D CNN | StratifiedKFold | 0.5266 | 0.5166 |
-| Logistic regression | Gene-grouped | 0.5543 | 0.5534 |
-| Random Forest | Gene-grouped | 0.5650 | 0.5529 |
-| 1D CNN | Gene-grouped | 0.5305 | 0.5249 |
+| Logistic regression | StratifiedKFold | 0.5461 | 0.5405 |
+| Random Forest | StratifiedKFold | 0.5535 | 0.5385 |
+| 1D CNN | StratifiedKFold | 0.5444 | 0.5309 |
+| Logistic regression | Gene-grouped | 0.5645 | 0.5566 |
+| Random Forest | Gene-grouped | 0.5678 | 0.5588 |
+| 1D CNN | Gene-grouped | 0.5557 | 0.5411 |
 
-The Random Forest improves AUROC by 0.0112 under ordinary folds and 0.0107 under gene-grouped folds, and improves probability-loss metrics, but does not improve average precision. The consistency across the two split strategies suggests a small nonlinear ranking benefit; an AUROC of 0.565 remains weak and does not support a claim of reliable classification. We will not tune hyperparameters against these same outer-fold results. Any later tuning must separate model selection from performance estimation as described below.
+The Random Forest improves pooled out-of-fold AUROC by 0.0074 under ordinary folds and 0.0033 under gene-grouped folds. The gains are small, and an AUROC of 0.568 remains weak. We will not tune hyperparameters against these same outer-fold results. Any later tuning must separate model selection from performance estimation as described below.
 
-The first compact 1D CNN is also complete. Its architecture and optimization settings were fixed in advance, and each outer fold uses a gene-grouped inner split for early stopping so that the outer validation samples never select the checkpoint. It performs below both classical baselines under both outer splitting strategies. This negative result is retained rather than used to start open-ended tuning. We therefore advanced to the pretrained nucleotide representation checkpoint below; encoder fine-tuning should occur only if a frozen representation demonstrates useful signal.
+The first compact 1D CNN is also complete. Its architecture and optimization settings were fixed in advance, and each outer fold uses a gene-grouped inner split for early stopping so that the outer validation samples never select the checkpoint. Under gene grouping, its pooled AUROC is 0.5557 and its mean fold AUROC is 0.5694; the corresponding Random Forest values are 0.5678 and 0.5673. The ranking changes with aggregation and the differences are small, so neither model is a clear winner.
 
 ### Current pretrained-embedding checkpoint
 
@@ -156,10 +156,12 @@ Roadmap step 4-4 has begun with the 50M-parameter Nucleotide Transformer v2 mult
 
 | Representation and head | Validation | Out-of-fold AUROC | Average precision |
 |---|---|---:|---:|
-| Frozen NT-v2-50M + logistic | StratifiedKFold | 0.5239 | 0.5131 |
-| Frozen NT-v2-50M + logistic | Gene-grouped | 0.5498 | 0.5389 |
+| Frozen NT-v2-50M + logistic | StratifiedKFold | 0.5371 | 0.5241 |
+| Frozen NT-v2-50M + logistic | Gene-grouped | 0.5504 | 0.5369 |
+| Frozen NT-v2-50M + attention MLP | StratifiedKFold | 0.5501 | 0.5369 |
+| Frozen NT-v2-50M + attention MLP | Gene-grouped | 0.5734 | 0.5523 |
 
-Standardization is fitted inside each training fold. The transformer comparison uses exactly the same outer-fold assignments as the earlier models. Mean-pooled frozen embeddings with a linear head do not improve the one-hot logistic or Random Forest baselines, and their probability losses are poor. Under our agreed gate, this does not justify tuning an MLP against the same outer folds. Token-level pooling, a position-aware head, or controlled encoder fine-tuning remain distinct future experiments rather than post-result adjustments to this checkpoint.
+The transformer comparisons use exactly the same outer-fold assignments as the earlier models. Mean-pooled frozen embeddings with a linear head do not improve the one-hot baselines. Retaining token-level information raises gene-grouped pooled AUROC 0.0056 above the Random Forest, but lowers average precision and does not win under ordinary folds. This is preliminary evidence for a position-aware head, not a basis for tuning against the outer folds.
 
 ## Q8. How will we organize and reproduce experiments?
 

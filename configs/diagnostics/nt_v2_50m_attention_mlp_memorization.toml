@@ -1,0 +1,24 @@
+[experiment]
+seed = 42
+pair_count = 64
+max_epochs = 300
+target_auroc = 0.99
+target_accuracy = 0.95
+
+[data]
+path = "derived_data/m6a_atlas/hela_clip_matched_samples.tsv"
+label_column = "label"
+positive_label = "positive"
+
+[embedding]
+path = "derived_data/embeddings/nt_v2_50m_tokens_hela_clip.npz"
+
+[model]
+hidden_size = 128
+dropout = 0.2
+batch_size = 32
+learning_rate = 0.001
+weight_decay = 0.0001
+
+[output]
+directory = "artifacts/diagnostics/nt_v2_50m_attention_mlp_memorization"

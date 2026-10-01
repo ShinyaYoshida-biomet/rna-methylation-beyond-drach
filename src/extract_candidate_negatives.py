@@ -268,6 +268,43 @@ def load_gene_regions(
     return genes
 
 
+def region_classes_at_position(record: dict[str, object], position: int) -> list[str]:
+    """Return GENCODE region classes containing a 1-based genomic position."""
+    classes = []
+    for region_class in ("five_prime_utr", "three_prime_utr", "exon", "intron"):
+        if any(start <= position <= end for start, end in record[region_class]):
+            classes.append(region_class)
+    return classes
+
+
+def assign_gencode_regions(
+    positives: list[Positive],
+    gene_regions: dict[tuple[str, str], dict[str, object]],
+) -> list[Positive]:
+    """Assign positives using the same GENCODE regions used for candidates."""
+    assigned = []
+    for positive in positives:
+        record = gene_regions.get((positive.gene_id, positive.strand))
+        classes = [] if record is None or record["chrom"] != positive.chrom else (
+            region_classes_at_position(record, positive.position)
+        )
+        assigned.append(
+            Positive(
+                atlas_id=positive.atlas_id,
+                chrom=positive.chrom,
+                position=positive.position,
+                strand=positive.strand,
+                gene_id=positive.gene_id,
+                gene_name=positive.gene_name,
+                atlas_annotation=positive.atlas_annotation,
+                region_class=classes[0] if len(classes) == 1 else None,
+                motif=positive.motif,
+                sequence=positive.sequence,
+            )
+        )
+    return assigned
+
+
 def fasta_records(path: Path) -> Iterator[tuple[str, str]]:
     with open_text(path) as handle:
         name: str | None = None
@@ -305,7 +342,7 @@ def enumerate_candidates(
     candidates: dict[tuple[str, str, str], list[Candidate]] = defaultdict(list)
     for chrom, chrom_sequence in fasta_records(genome_path):
         for gene_id, strand, record in by_chrom.get(chrom, []):
-            seen: set[tuple[int, str]] = set()
+            seen: set[int] = set()
             for region_class in ("five_prime_utr", "three_prime_utr", "exon", "intron"):
                 for start, end in record[region_class]:
                     genomic = chrom_sequence[start - 1 : end]
@@ -314,7 +351,12 @@ def enumerate_candidates(
                         offset = match.start()
                         position = start + offset + 2 if strand == "+" else end - offset - 2
                         site_key = (chrom, position, strand)
-                        if site_key in all_known_sites or (position, region_class) in seen:
+                        classes = region_classes_at_position(record, position)
+                        if (
+                            site_key in all_known_sites
+                            or position in seen
+                            or classes != [region_class]
+                        ):
                             continue
                         window = sequence_window(chrom_sequence, position, strand)
                         if window is None:
@@ -322,7 +364,7 @@ def enumerate_candidates(
                         motif = central_drach(window)
                         if motif is None:
                             continue
-                        seen.add((position, region_class))
+                        seen.add(position)
                         candidate = Candidate(
                             chrom=chrom,
                             position=position,
@@ -346,7 +388,7 @@ def match_candidates(
 
     for positive in sorted(positives, key=lambda item: (item.gene_id, item.position)):
         if positive.region_class is None:
-            unmatched.append((positive, "unsupported_or_ambiguous_annotation"))
+            unmatched.append((positive, "no_unique_gencode_region"))
             continue
         if positive.motif is None:
             unmatched.append((positive, "central_sequence_is_not_DRACH"))
@@ -390,11 +432,8 @@ def write_outputs(
             pair_id = f"pair_{index:06d}"
             common = {
                 "pair_id": pair_id,
-                "gene_id": positive.gene_id,
                 "gene_name": positive.gene_name,
                 "atlas_annotation": positive.atlas_annotation,
-                "region_class": positive.region_class,
-                "drach_5mer": positive.motif,
             }
             writer.writerow(
                 {
@@ -405,6 +444,9 @@ def write_outputs(
                     "chrom": positive.chrom,
                     "position": positive.position,
                     "strand": positive.strand,
+                    "gene_id": positive.gene_id,
+                    "region_class": positive.region_class,
+                    "drach_5mer": positive.motif,
                     "sequence_101nt": positive.sequence,
                     "distance_to_paired_positive": 0,
                 }
@@ -418,6 +460,9 @@ def write_outputs(
                     "chrom": candidate.chrom,
                     "position": candidate.position,
                     "strand": candidate.strand,
+                    "gene_id": candidate.gene_id,
+                    "region_class": candidate.region_class,
+                    "drach_5mer": candidate.motif,
                     "sequence_101nt": candidate.sequence,
                     "distance_to_paired_positive": abs(candidate.position - positive.position),
                 }
@@ -456,6 +501,7 @@ def main() -> int:
         positives, all_known_sites = load_atlas(args.atlas)
         wanted_genes = {positive.gene_id for positive in positives if positive.gene_id}
         gene_regions = load_gene_regions(args.gtf, wanted_genes)
+        positives = assign_gencode_regions(positives, gene_regions)
         candidates = enumerate_candidates(args.genome, gene_regions, all_known_sites)
         matched, unmatched = match_candidates(positives, candidates)
         write_outputs(args.output, args.unmatched_output, matched, unmatched)

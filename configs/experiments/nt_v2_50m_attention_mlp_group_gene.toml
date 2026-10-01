@@ -1,0 +1,36 @@
+[experiment]
+name = "nt_v2_50m_attention_mlp"
+splitter = "stratified_group_kfold_gene"
+n_splits = 5
+seed = 42
+
+[data]
+path = "derived_data/m6a_atlas/hela_clip_matched_samples.tsv"
+sequence_column = "sequence_101nt"
+label_column = "label"
+positive_label = "positive"
+negative_label = "candidate_negative"
+expected_rows = 3834
+expected_pairs = 1917
+sequence_length = 101
+
+[embedding]
+path = "derived_data/embeddings/nt_v2_50m_tokens_hela_clip.npz"
+manifest_path = "derived_data/embeddings/nt_v2_50m_tokens_hela_clip.manifest.json"
+model_id = "InstaDeepAI/nucleotide-transformer-v2-50m-multi-species"
+revision = "81b29e5786726d891dbf929404ef20adca5b36f1"
+pooling = "token_level"
+
+[model]
+classifier = "embedding_attention_mlp"
+hidden_size = 128
+dropout = 0.2
+batch_size = 64
+learning_rate = 0.0003
+weight_decay = 0.0001
+max_epochs = 30
+patience = 5
+minimum_delta = 0.0001
+
+[output]
+root = "artifacts/runs"

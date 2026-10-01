@@ -10,8 +10,8 @@ sequence_column = "sequence_101nt"
 label_column = "label"
 positive_label = "positive"
 negative_label = "candidate_negative"
-expected_rows = 3626
-expected_pairs = 1813
+expected_rows = 3834
+expected_pairs = 1917
 sequence_length = 101
 
 [embedding]

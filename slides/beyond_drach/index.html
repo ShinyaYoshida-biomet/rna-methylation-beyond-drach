@@ -221,22 +221,29 @@
   <div class="stage"><section class="midterm" aria-label="Reader-dependent examples of m6A effects on RNA lifetime">
 <h2 style="left:128px;top:96px;width:1664px;font-size:96px;line-height:1.1">What happens after m6A?</h2>
 <svg viewBox="0 0 1920 1080" role="img" aria-label="An m6A mark on DRACH can be recognized by different reader proteins. One example promotes RNA persistence; another promotes RNA breakdown. Protein output may change, depending on reader and cellular context. This is biological background, not an experimental result." style="position:absolute;inset:0;width:1920px;height:1080px">
-<g fill="none" stroke="#f3f1ea" stroke-width="5">
-<path d="M420 390 H1500"/>
-<path d="M960 445 L500 555 M525 530 L500 555 L535 562"/>
-<path d="M960 445 L1420 555 M1385 562 L1420 555 L1395 530"/>
-<path d="M500 675 V745 M480 725 L500 745 L520 725 M1420 675 V745 M1400 725 L1420 745 L1440 725"/>
-<path d="M240 800 H760 M1160 800 H1260 M1320 800 H1420 M1480 800 H1580 M1640 800 H1680"/>
+<defs>
+<marker id="s-reader-outcomes-arrow" markerWidth="26" markerHeight="26" refX="23" refY="13" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L26 13 L0 26 Z" fill="#98a2b8"/></marker>
+<marker id="reader-teal-arrow" markerWidth="26" markerHeight="26" refX="23" refY="13" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L26 13 L0 26 Z" fill="#2bb3a3"/></marker>
+<marker id="reader-coral-arrow" markerWidth="26" markerHeight="26" refX="23" refY="13" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L26 13 L0 26 Z" fill="#ff5a4e"/></marker>
+</defs>
+<path d="M420 390 H1500" fill="none" stroke="#f3f1ea" stroke-width="5"/>
+<g fill="none" stroke-width="6" stroke-linecap="round">
+<path d="M960 445 L500 540" stroke="#2bb3a3" marker-end="url(#reader-teal-arrow)"/>
+<path d="M960 445 L1420 540" stroke="#ff5a4e" marker-end="url(#reader-coral-arrow)"/>
+<path d="M500 690 V760" stroke="#2bb3a3" marker-end="url(#reader-teal-arrow)"/>
+<path d="M1420 690 V760" stroke="#ff5a4e" marker-end="url(#reader-coral-arrow)"/>
+<path d="M240 800 H760" stroke="#2bb3a3"/>
+<path d="M1160 800 H1260 M1320 800 H1420 M1480 800 H1580 M1640 800 H1680" stroke="#ff5a4e"/>
 </g>
 <rect x="745" y="335" width="430" height="100" fill="#10172a"/>
 <text x="960" y="410" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="80" fill="#f3f1ea">DRACH</text>
 <path d="M960 310 V345" stroke="#ff5a4e" stroke-width="6"/>
 <circle cx="960" cy="275" r="39" fill="#ff5a4e"/>
 <text x="960" y="287" text-anchor="middle" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="29" font-weight="600" fill="#10172a">m6A</text>
-<g fill="#27314b" stroke="#f3f1ea" stroke-width="4"><ellipse cx="500" cy="615" rx="220" ry="60"/><ellipse cx="1420" cy="615" rx="220" ry="60"/></g>
+<ellipse cx="500" cy="615" rx="220" ry="60" fill="#2bb3a3"/><ellipse cx="1420" cy="615" rx="220" ry="60" fill="#ff5a4e"/>
 <g font-family="'IBM Plex Sans',Arial,sans-serif" text-anchor="middle" fill="#f3f1ea">
-<text x="500" y="628" font-size="40">Reader 1</text><text x="1420" y="628" font-size="40">Reader 2</text>
-<text x="500" y="890" font-size="56">RNA persists</text><text x="1420" y="890" font-size="56">RNA breaks down</text>
+<text x="500" y="628" font-size="40" font-weight="600" fill="#10172a">Reader 1</text><text x="1420" y="628" font-size="40" font-weight="600" fill="#10172a">Reader 2</text>
+<text x="500" y="890" font-size="56" fill="#2bb3a3">RNA persists</text><text x="1420" y="890" font-size="56" fill="#ff5a4e">RNA breaks down</text>
 <text x="500" y="945" font-size="30" fill="#98a2b8">Potentially more protein</text><text x="1420" y="945" font-size="30" fill="#98a2b8">Potentially less protein</text>
 </g>
 </svg>
@@ -249,16 +256,18 @@
   <div class="stage"><section class="midterm" aria-label="The same METTL3 and METTL14 writer complex has functions in both healthy and tumor cells. Arrows indicate shared biological roles, not movement of one enzyme between cells.">
 <h2 style="left:128px;top:96px;width:1664px;font-size:96px;line-height:1.1">One writer. Both cell types.</h2>
 <svg viewBox="0 0 1920 1080" role="img" aria-label="The same METTL3 and METTL14 writer complex has functions in both healthy and tumor cells. Arrows indicate shared biological roles, not movement of one enzyme between cells. Healthy and tumor cells are distinguished by a legend, not outcome claims." style="position:absolute;inset:0;width:1920px;height:1080px">
-<g fill="#27314b" stroke="#f3f1ea" stroke-width="5">
-<ellipse cx="850" cy="355" rx="145" ry="78"/><ellipse cx="1070" cy="355" rx="145" ry="78"/>
-</g>
-<g font-family="'IBM Plex Sans',Arial,sans-serif" text-anchor="middle" font-size="36" font-weight="600" fill="#f3f1ea"><text x="850" y="368">METTL3</text><text x="1070" y="368">METTL14</text></g><g font-family="'IBM Plex Sans',Arial,sans-serif" font-size="26" fill="#98a2b8">
+<defs>
+<marker id="s-shared-writer-arrow" markerWidth="26" markerHeight="26" refX="23" refY="13" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L26 13 L0 26 Z" fill="#98a2b8"/></marker>
+
+</defs>
+<circle cx="880" cy="355" r="100" fill="#ff5a4e"/><circle cx="1040" cy="355" r="100" fill="#ff5a4e" opacity=".85"/>
+<g font-family="'IBM Plex Sans',Arial,sans-serif" text-anchor="middle" font-size="32" font-weight="600" fill="#10172a"><text x="880" y="368">METTL3</text><text x="1040" y="368">METTL14</text></g><g font-family="'IBM Plex Sans',Arial,sans-serif" font-size="26" fill="#98a2b8">
 <circle cx="1390" cy="260" r="13" fill="#10172a" stroke="#f3f1ea" stroke-width="3"/><text x="1415" y="269">Healthy</text>
 <circle cx="1625" cy="260" r="13" fill="#39445c" stroke="#f3f1ea" stroke-width="3"/><text x="1650" y="269">Tumor</text>
 </g><g fill="none" stroke="#98a2b8" stroke-width="5">
-<path d="M810 428 L440 642 M445 614 L440 642 L468 642"/>
-<path d="M1110 428 L1480 642 M1452 642 L1480 642 L1475 614"/>
-</g><path d="M960 433 V642 M940 622 L960 642 L980 622" fill="none" stroke="#98a2b8" stroke-width="5"/><ellipse cx="440" cy="800" rx="220" ry="140" fill="#10172a" stroke="#f3f1ea" stroke-width="5"/>
+<path d="M810 428 L440 638" marker-end="url(#s-shared-writer-arrow)"/>
+<path d="M1110 428 L1480 638" marker-end="url(#s-shared-writer-arrow)"/>
+</g><path d="M960 415 V638" fill="none" stroke="#98a2b8" stroke-width="5" marker-end="url(#s-shared-writer-arrow)"/><ellipse cx="440" cy="800" rx="220" ry="140" fill="#10172a" stroke="#f3f1ea" stroke-width="5"/>
 <path d="M265 800 H615" stroke="#f3f1ea" stroke-width="4"/>
 <rect x="350" y="772" width="180" height="56" rx="8" fill="#10172a"/>
 <text x="440" y="814" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="37" fill="#f3f1ea">DRACH</text>
@@ -276,30 +285,32 @@
   <details class="notes"><summary>Speaker notes</summary><div>The METTL3/14 writer complex functions in both healthy and tumor cells. Its role is not restricted to cancer.</div></details>
 </section>
 <section id="s-blocked-writer" class="slidewrap">
-  <div class="stage"><section class="midterm" aria-label="The same healthy and tumor cells remain visible. A cross overlays the METTL3 and METTL14 complex. The cells are not shown as dead; the drawing illustrates potential broad effects, not proven toxicity.">
+  <div class="stage"><section class="midterm" aria-label="The same healthy and tumor cells remain visible. A cross overlays the METTL3 and METTL14 complex. Amber outlines and tint indicate possible impact on healthy cells, not demonstrated damage. The cells are not shown as dead; the drawing illustrates potential broad effects, not proven toxicity.">
 <h2 style="left:128px;top:96px;width:1664px;font-size:96px;line-height:1.1">Blocking it may affect both.</h2>
 <svg viewBox="0 0 1920 1080" role="img" aria-label="The same healthy and tumor cells remain visible. A cross overlays the METTL3 and METTL14 complex. The cells are not shown as dead; the drawing illustrates potential broad effects, not proven toxicity. Healthy and tumor cells are distinguished by a legend, not outcome claims." style="position:absolute;inset:0;width:1920px;height:1080px">
-<g fill="#27314b" stroke="#f3f1ea" stroke-width="5">
-<ellipse cx="850" cy="355" rx="145" ry="78"/><ellipse cx="1070" cy="355" rx="145" ry="78"/>
-</g>
-<g font-family="'IBM Plex Sans',Arial,sans-serif" text-anchor="middle" font-size="36" font-weight="600" fill="#f3f1ea"><text x="850" y="368">METTL3</text><text x="1070" y="368">METTL14</text></g><g font-family="'IBM Plex Sans',Arial,sans-serif" font-size="26" fill="#98a2b8">
-<circle cx="1390" cy="260" r="13" fill="#10172a" stroke="#f3f1ea" stroke-width="3"/><text x="1415" y="269">Healthy</text>
+<defs>
+<marker id="s-blocked-writer-arrow" markerWidth="26" markerHeight="26" refX="23" refY="13" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L26 13 L0 26 Z" fill="#98a2b8"/></marker>
+
+</defs>
+<circle cx="880" cy="355" r="100" fill="#ff5a4e"/><circle cx="1040" cy="355" r="100" fill="#ff5a4e" opacity=".85"/>
+<g font-family="'IBM Plex Sans',Arial,sans-serif" text-anchor="middle" font-size="32" font-weight="600" fill="#10172a"><text x="880" y="368">METTL3</text><text x="1040" y="368">METTL14</text></g><g font-family="'IBM Plex Sans',Arial,sans-serif" font-size="26" fill="#98a2b8">
+<circle cx="1390" cy="260" r="13" fill="#2b292b" stroke="#f2b134" stroke-width="3"/><text x="1415" y="269">Healthy</text>
 <circle cx="1625" cy="260" r="13" fill="#39445c" stroke="#f3f1ea" stroke-width="3"/><text x="1650" y="269">Tumor</text>
 </g><g fill="none" stroke="#98a2b8" stroke-width="5">
-<path d="M810 428 L440 642 M445 614 L440 642 L468 642"/>
-<path d="M1110 428 L1480 642 M1452 642 L1480 642 L1475 614"/>
-</g><path d="M960 433 V642 M940 622 L960 642 L980 622" fill="none" stroke="#98a2b8" stroke-width="5"/><ellipse cx="440" cy="800" rx="220" ry="140" fill="#10172a" stroke="#f3f1ea" stroke-width="5"/>
+<path d="M810 428 L440 638" marker-end="url(#s-blocked-writer-arrow)"/>
+<path d="M1110 428 L1480 638" marker-end="url(#s-blocked-writer-arrow)"/>
+</g><path d="M960 415 V638" fill="none" stroke="#98a2b8" stroke-width="5" marker-end="url(#s-blocked-writer-arrow)"/><ellipse cx="440" cy="800" rx="220" ry="140" fill="#2b292b" stroke="#f2b134" stroke-width="6"/>
 <path d="M265 800 H615" stroke="#f3f1ea" stroke-width="4"/>
-<rect x="350" y="772" width="180" height="56" rx="8" fill="#10172a"/>
+<rect x="350" y="772" width="180" height="56" rx="8" fill="#2b292b"/>
 <text x="440" y="814" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="37" fill="#f3f1ea">DRACH</text>
 <ellipse cx="960" cy="800" rx="220" ry="140" fill="#39445c" stroke="#f3f1ea" stroke-width="5"/>
 <path d="M785 800 H1135" stroke="#f3f1ea" stroke-width="4"/>
 <rect x="870" y="772" width="180" height="56" rx="8" fill="#39445c"/>
 <text x="960" y="814" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="37" fill="#f3f1ea">DRACH</text>
-<ellipse cx="1480" cy="800" rx="220" ry="140" fill="#10172a" stroke="#f3f1ea" stroke-width="5"/>
+<ellipse cx="1480" cy="800" rx="220" ry="140" fill="#2b292b" stroke="#f2b134" stroke-width="6"/>
 <path d="M1305 800 H1655" stroke="#f3f1ea" stroke-width="4"/>
-<rect x="1390" y="772" width="180" height="56" rx="8" fill="#10172a"/>
-<text x="1480" y="814" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="37" fill="#f3f1ea">DRACH</text><path d="M770 290 L1150 420 M1150 290 L770 420" fill="none" stroke="#ff5a4e" stroke-width="16" stroke-linecap="round"/>
+<rect x="1390" y="772" width="180" height="56" rx="8" fill="#2b292b"/>
+<text x="1480" y="814" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="37" fill="#f3f1ea">DRACH</text><path d="M770 290 L1150 420 M1150 290 L770 420" fill="none" stroke="#10172a" stroke-width="16" stroke-linecap="round"/>
 </svg>
 </section></div>
   <div class="hud">Slide 8 / 21 &middot; <code>blocked-writer</code></div>
@@ -309,15 +320,17 @@
   <div class="stage"><section class="midterm" aria-label="Proposed site-directed blockade of an RBM15 and RNA interaction, with METTL3 and METTL14 still present. This is a hypothesis, not a mechanism found by the model, proven cancer specificity, or a claim of safety.">
 <h2 style="left:128px;top:96px;width:1664px;font-size:90px;line-height:1.1">Can we target recruitment instead?</h2>
 <svg viewBox="0 0 1920 1080" role="img" aria-label="Proposed site-directed blockade of an RBM15 and RNA interaction, with METTL3 and METTL14 still present. This is a hypothesis, not a mechanism found by the model, proven cancer specificity, or a claim of safety. Healthy and tumor cells are distinguished by a legend, not outcome claims." style="position:absolute;inset:0;width:1920px;height:1080px">
-<g fill="#27314b" stroke="#f3f1ea" stroke-width="5">
-<ellipse cx="850" cy="355" rx="145" ry="78"/><ellipse cx="1070" cy="355" rx="145" ry="78"/>
-</g>
-<g font-family="'IBM Plex Sans',Arial,sans-serif" text-anchor="middle" font-size="36" font-weight="600" fill="#f3f1ea"><text x="850" y="368">METTL3</text><text x="1070" y="368">METTL14</text></g><g font-family="'IBM Plex Sans',Arial,sans-serif" font-size="26" fill="#98a2b8">
+<defs>
+<marker id="s-local-recruitment-arrow" markerWidth="26" markerHeight="26" refX="23" refY="13" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L26 13 L0 26 Z" fill="#98a2b8"/></marker>
+
+</defs>
+<circle cx="880" cy="355" r="100" fill="#ff5a4e"/><circle cx="1040" cy="355" r="100" fill="#ff5a4e" opacity=".85"/>
+<g font-family="'IBM Plex Sans',Arial,sans-serif" text-anchor="middle" font-size="32" font-weight="600" fill="#10172a"><text x="880" y="368">METTL3</text><text x="1040" y="368">METTL14</text></g><g font-family="'IBM Plex Sans',Arial,sans-serif" font-size="26" fill="#98a2b8">
 <circle cx="1390" cy="260" r="13" fill="#10172a" stroke="#f3f1ea" stroke-width="3"/><text x="1415" y="269">Healthy</text>
 <circle cx="1625" cy="260" r="13" fill="#39445c" stroke="#f3f1ea" stroke-width="3"/><text x="1650" y="269">Tumor</text>
 </g><g fill="none" stroke="#98a2b8" stroke-width="5">
-<path d="M810 428 L440 642 M445 614 L440 642 L468 642"/>
-<path d="M1110 428 L1480 642 M1452 642 L1480 642 L1475 614"/>
+<path d="M810 428 L440 638" marker-end="url(#s-local-recruitment-arrow)"/>
+<path d="M1110 428 L1480 638" marker-end="url(#s-local-recruitment-arrow)"/>
 </g><ellipse cx="440" cy="800" rx="220" ry="140" fill="#10172a" stroke="#f3f1ea" stroke-width="5"/>
 <path d="M265 800 H615" stroke="#f3f1ea" stroke-width="4"/>
 <rect x="440" y="772" width="180" height="56" rx="8" fill="#10172a"/>
@@ -332,9 +345,9 @@
 <rect x="1480" y="772" width="180" height="56" rx="8" fill="#10172a"/>
 <text x="1570" y="814" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="37" fill="#f3f1ea">DRACH</text>
 <rect x="1315" y="775" width="130" height="50" rx="10" fill="#10172a" stroke="#f3f1ea" stroke-width="3"/>
-<path d="M960 433 V480 M960 590 L865 770" stroke="#98a2b8" stroke-width="5" fill="none"/>
-<rect x="835" y="480" width="250" height="110" rx="55" fill="#27314b" stroke="#f3f1ea" stroke-width="5"/>
-<text x="960" y="549" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="40" font-weight="600" text-anchor="middle" fill="#f3f1ea">RBM15</text>
+<path d="M960 415 V480 M960 590 L865 770" stroke="#98a2b8" stroke-width="5" fill="none"/>
+<ellipse cx="960" cy="535" rx="125" ry="55" fill="#2bb3a3"/>
+<text x="960" y="549" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="40" font-weight="600" text-anchor="middle" fill="#10172a">RBM15</text>
 <rect x="795" y="775" width="130" height="50" rx="10" fill="#39445c" stroke="#f3f1ea" stroke-width="3"/>
 <path d="M890 640 L950 700 M950 640 L890 700" stroke="#ff5a4e" stroke-width="12" stroke-linecap="round"/>
 <path d="M1100 610 H1035 L970 650" stroke="#ff5a4e" stroke-width="3" fill="none"/>

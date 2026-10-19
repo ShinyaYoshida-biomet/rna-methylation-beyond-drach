@@ -26,7 +26,7 @@
 - License: public domain, released by the author; see the source page.
 - Retrieved: 2026-10-19.
 - The downloaded SVG is retained unchanged. The presentation displays it with a CSS grayscale filter on white to reserve accent color for chemical modifications. It is a source illustration, not an original drawing by this project.
-- This diagram illustrates translation, not m6A-dependent changes or experimental results. The tagged RNA above it is a separate schematic.
+- This diagram illustrates translation, not m6A-dependent changes or experimental results. The extra tagged-RNA schematic and arrow have been removed. Both source illustrations have visible, linked author/title/public-domain credits on slide 2.
 
 ## Sequence context on the m6A slide
 

@@ -56,12 +56,36 @@
   }
   details.notes summary { cursor:pointer; color:#98a2b8; font-weight:600; }
   details.notes div { margin-top:8px; }
+.midterm { width:1920px; height:1080px; position:relative; overflow:hidden; transform-origin:top left; transform:scale(calc(var(--slide-w) / 1920px)); background:#10172a; color:#f3f1ea; font:36px/1.3 'IBM Plex Sans',Arial,sans-serif; }
+  section.slidewrap .midterm h2 { position:absolute; left:128px; top:142px; width:1664px; font:700 84px/1.1 'Space Grotesk',Arial,sans-serif; }
+  section.slidewrap .midterm .eyebrow { position:absolute; left:128px; top:80px; color:#2bb3a3; font:28px/1.2 'JetBrains Mono',monospace; }
+  section.slidewrap .midterm .foot { position:absolute; left:128px; bottom:62px; width:1664px; color:#98a2b8; font-size:25px; }
+  .midterm .metrics { position:absolute; left:128px; top:295px; width:1664px; display:flex; gap:36px; }
+  .midterm .metrics div { flex:1; padding:26px; border-top:3px solid #2bb3a3; background:#182238; }
+  .midterm .metrics strong { display:block; color:#ff5a4e; font:700 86px/1.15 'Space Grotesk',Arial,sans-serif; }
+  .midterm .metrics span { display:block; margin-top:14px; font-size:30px; }
+  .midterm .panels { position:absolute; left:128px; top:560px; width:1664px; display:flex; gap:64px; }
+  .midterm .panels>div { flex:1; }
+  .midterm h3 { font:700 40px/1.2 'Space Grotesk',Arial,sans-serif; color:#2bb3a3; }
+  section.slidewrap .midterm .panels p { margin-top:22px; font-size:33px; }
+  .midterm .results { position:absolute; left:128px; top:290px; width:1664px; border-collapse:collapse; font-size:33px; text-align:left; }
+  section.slidewrap .midterm .results th, section.slidewrap .midterm .results td { padding:18px 20px; border-bottom:1px solid #34405a; }
+  .midterm .results th { color:#98a2b8; font-size:29px; }
+  .midterm .results td:not(:first-child) { font-family:'JetBrains Mono',monospace; }
+  .midterm .accent { color:#2bb3a3; font-weight:700; }
+  .midterm .takeaway { position:absolute; left:128px; top:790px; width:1664px; border-left:6px solid #ff5a4e; padding-left:28px; }
+  .midterm .takeaway p { font-size:30px; margin-top:12px; color:#cbd3e6; }
+  .midterm .nextrows { position:absolute; left:128px; top:295px; width:1664px; }
+  .midterm .nextrows>div { display:flex; gap:35px; padding:27px 0; border-bottom:1px solid #34405a; }
+  .midterm .nextrows b { color:#ff5a4e; font:700 62px/1.2 'JetBrains Mono',monospace; }
+  .midterm .nextrows section { flex:1; }
+  .midterm .nextrows p { font-size:34px; margin-top:14px; }
 </style>
 </head>
 <body>
 <div id="topbar">
   <strong>Beyond DRACH</strong>
-  <span><a href="#s-cover">1</a> &nbsp;·&nbsp; <a href="#s-drach">2</a> &nbsp;·&nbsp; <a href="#s-tagged">3</a> &nbsp;·&nbsp; <a href="#s-fate">4</a> &nbsp;·&nbsp; <a href="#s-cancerq">5</a> &nbsp;·&nbsp; <a href="#s-cancer">6</a> &nbsp;·&nbsp; <a href="#s-data">7</a> &nbsp;·&nbsp; <a href="#s-posneg">8</a> &nbsp;·&nbsp; <a href="#s-model">9</a> &nbsp;·&nbsp; <a href="#s-gradcam1">10</a> &nbsp;·&nbsp; <a href="#s-gradcam2">11</a> &nbsp;·&nbsp; <a href="#s-onrna">12</a> &nbsp;·&nbsp; <a href="#s-rbp">13</a> &nbsp;·&nbsp; <a href="#s-roadmap">14</a> &nbsp;·&nbsp; <a href="#s-appendix">15</a></span>
+  <span><a href="#s-cover">1</a> &nbsp;·&nbsp; <a href="#s-drach">2</a> &nbsp;·&nbsp; <a href="#s-tagged">3</a> &nbsp;·&nbsp; <a href="#s-fate">4</a> &nbsp;·&nbsp; <a href="#s-cancerq">5</a> &nbsp;·&nbsp; <a href="#s-cancer">6</a> &nbsp;·&nbsp; <a href="#s-data">7</a> &nbsp;·&nbsp; <a href="#s-posneg">8</a> &nbsp;·&nbsp; <a href="#s-model">9</a> &nbsp;·&nbsp; <a href="#s-gradcam1">10</a> &nbsp;·&nbsp; <a href="#s-gradcam2">11</a> &nbsp;·&nbsp; <a href="#s-onrna">12</a> &nbsp;·&nbsp; <a href="#s-rbp">13</a> &nbsp;·&nbsp; <a href="#s-roadmap">14</a> &nbsp;·&nbsp; <a href="#s-progress">15 · Metrics</a> &nbsp;·&nbsp; <a href="#s-results">16 · Context</a> &nbsp;·&nbsp; <a href="#s-next">17 · Structure</a> &nbsp;·&nbsp; <a href="#s-appendix">18 · Appendix</a> &nbsp;·&nbsp; <a href="#s-split">19 · Splits</a></span>
 </div>
 <div id="deck">
 <section id="s-cover" class="slidewrap">
@@ -77,8 +101,8 @@
   
 </section>
 </div>
-  <div class="hud">Slide 1 / 15 &middot; <code>cover</code></div>
-  <details class="notes"><summary>Speaker notes</summary><div>Hello, everyone.&nbsp;<br>Beyond DRACH, we will find which sequence context decides N6-methyladenosine, or m6A, on RNA.<br>I'm Shinya Yoshida, and Aleksandr Matsun will take over in a few minutes.<br>So, let's get started.</div></details>
+  <div class="hud">Slide 1 / 19 &middot; <code>cover</code></div>
+  <details class="notes"><summary>Speaker notes</summary><div>Hello, everyone. We are Shinya and Aleksandr. Our project is Beyond DRACH. We want to understand whether the sequence around a site helps explain where RNA methylation happens.</div></details>
 </section>
 <section id="s-drach" class="slidewrap">
   <div class="stage"><section id="drach" data-transition="fade" style="width:1920px;height:1080px;position:relative;overflow:hidden;transform-origin:top left;transform:scale(calc(var(--slide-w) / 1920px));background:#10172a">
@@ -103,8 +127,8 @@
   
 </section>
 </div>
-  <div class="hud">Slide 2 / 15 &middot; <code>drach</code></div>
-  <details class="notes"><summary>Speaker notes</summary><div>What is a DRACH?<br>DRACH is a wildcard, in other words, an ambiguity code, not a difficult technical term.<br><br><br>D means A, G or U; R is A or G; H is A, C or U.&nbsp;<br>So DRACH stands for 18 different patterns of 5-mers.&nbsp;</div></details>
+  <div class="hud">Slide 2 / 19 &middot; <code>drach</code></div>
+  <details class="notes"><summary>Speaker notes</summary><div>First, what is DRACH? It is a five-base pattern. D, R, and H each allow several bases. So DRACH represents eighteen possible sequences.</div></details>
 </section>
 <section id="s-tagged" class="slidewrap">
   <div class="stage"><section id="tagged" data-transition="fade" style="width:1920px;height:1080px;position:relative;overflow:hidden;transform-origin:top left;transform:scale(calc(var(--slide-w) / 1920px));background:#10172a">
@@ -144,8 +168,8 @@
   
 </section>
 </div>
-  <div class="hud">Slide 3 / 15 &middot; <code>tagged</code></div>
-  <details class="notes"><summary>Speaker notes</summary><div>So why does DRACH matter?<br>It's because m6A is known to happen on this motif.&nbsp;<br>The process is like this.&nbsp;<br>RBM15 binds U-rich RNA and recruits another protein (WTAP/ZC3H13), which in turn recruit the writer, METTL3 and METTL14.&nbsp;<br>That writer puts a methyl group on the A of a DRACH motif (D=A/G/U, R=A/G, H=A/C/U).</div></details>
+  <div class="hud">Slide 3 / 19 &middot; <code>tagged</code></div>
+  <details class="notes"><summary>Speaker notes</summary><div>This pattern matters because it often appears around m six A sites. Proteins bring the methylation machinery to RNA, and the writer adds a methyl group to an adenosine.</div></details>
 </section>
 <section id="s-fate" class="slidewrap">
   <div class="stage"><section id="fate" data-transition="fade" style="width:1920px;height:1080px;position:relative;overflow:hidden;transform-origin:top left;transform:scale(calc(var(--slide-w) / 1920px));background:#10172a">
@@ -184,8 +208,8 @@
   
 </section>
 </div>
-  <div class="hud">Slide 4 / 15 &middot; <code>fate</code></div>
-  <details class="notes"><summary>Speaker notes</summary><div>However, some motifs have methyladenosine while some others don't.&nbsp;<br>So the DRACH motif alone does not decide.&nbsp;<br>Our hypothesis is that the surrounding sequence — for example the U-rich stretch where the reader binds — carries a hidden grammar.</div></details>
+  <div class="hud">Slide 4 / 19 &middot; <code>fate</code></div>
+  <details class="notes"><summary>Speaker notes</summary><div>But the same motif can have different outcomes. Some sites are reported as methylated, while others are not. Our question is: can the surrounding sequence help us tell them apart?</div></details>
 </section>
 <section id="s-cancerq" class="slidewrap">
   <div class="stage"><section id="cancerq" data-transition="fade" style="width:1920px;height:1080px;position:relative;overflow:hidden;transform-origin:top left;transform:scale(calc(var(--slide-w) / 1920px));background:#10172a">
@@ -196,8 +220,8 @@
   
 </section>
 </div>
-  <div class="hud">Slide 5 / 15 &middot; <code>cancerq</code></div>
-  <details class="notes"><summary>Speaker notes</summary><div>Before going deeper into the approach, let me share why we want to know this grammar, and why it matters medically.</div></details>
+  <div class="hud">Slide 5 / 19 &middot; <code>cancerq</code></div>
+  <details class="notes"><summary>Speaker notes</summary><div>Before explaining our approach, why do we care about this?</div></details>
 </section>
 <section id="s-cancer" class="slidewrap">
   <div class="stage"><section id="cancer" data-transition="fade" style="width:1920px;height:1080px;position:relative;overflow:hidden;transform-origin:top left;transform:scale(calc(var(--slide-w) / 1920px));background:#10172a">
@@ -250,8 +274,8 @@
   
 </section>
 </div>
-  <div class="hud">Slide 6 / 15 &middot; <code>cancer</code></div>
-  <details class="notes"><summary>Speaker notes</summary><div>In leukemia cells, METTL3 is known to be overactive.&nbsp;<br>So there is more m6A on the mRNAs of growth genes.<br>Reader proteins push those mRNAs into translation, so the cell makes more growth protein.<br>That is how the leukemia cells keep dividing.</div></details>
+  <div class="hud">Slide 6 / 19 &middot; <code>cancer</code></div>
+  <details class="notes"><summary>Speaker notes</summary><div>RNA methylation can affect how cells use their RNA. It is also involved in cancer. Understanding how sites are selected could help us understand these processes.</div></details>
 </section>
 <section id="s-data" class="slidewrap">
   <div class="stage"><section id="data" data-transition="fade" style="width:1920px;height:1080px;position:relative;overflow:hidden;transform-origin:top left;transform:scale(calc(var(--slide-w) / 1920px));background:#10172a">
@@ -268,8 +292,8 @@
   
 </section>
 </div>
-  <div class="hud">Slide 7 / 15 &middot; <code>data</code></div>
-  <details class="notes"><summary>Speaker notes</summary><div>Dataset looks like this. We use m6A atlas because it contains more than 2400 methylated sites of RNA adenosine. Each has 101 base pairs including methylated adenosine and surrounding 100 bases.&nbsp;<br>We confirmed all of them are actually centered on a target DRACH.</div></details>
+  <div class="hud">Slide 7 / 19 &middot; <code>data</code></div>
+  <details class="notes"><summary>Speaker notes</summary><div>We use m six A Atlas. We selected two thousand four hundred and seventeen reported sites from HeLa cells, measured by m six A CLIP. Each site has a sequence of one hundred and one nucleotides.</div></details>
 </section>
 <section id="s-posneg" class="slidewrap">
   <div class="stage"><section id="posneg" data-transition="fade" style="width:1920px;height:1080px;position:relative;overflow:hidden;transform-origin:top left;transform:scale(calc(var(--slide-w) / 1920px));background:#10172a">
@@ -282,14 +306,14 @@
   <svg xmlns="http://www.w3.org/2000/svg" aria-label="Two RNA strands: the positive one carries m6A on its DRACH motif, the negative one has the same motif without m6A" viewBox="0 0 1372 320" style="position:absolute; top:620px; left:420px; width:1372px; height:320px"><path d="M20 150 L1352 150" stroke="#F3F1EA" stroke-width="5" fill="none" opacity="0.9"/><path d="M30 150 L30 168 M70 150 L70 168 M110 150 L110 168 M150 150 L150 168 M190 150 L190 168 M230 150 L230 168 M270 150 L270 168 M310 150 L310 168 M350 150 L350 168 M390 150 L390 168 M430 150 L430 168 M470 150 L470 168 M510 150 L510 168 M550 150 L550 168 M590 150 L590 168 M790 150 L790 168 M830 150 L830 168 M870 150 L870 168 M910 150 L910 168 M950 150 L950 168 M990 150 L990 168 M1030 150 L1030 168 M1070 150 L1070 168 M1110 150 L1110 168 M1150 150 L1150 168 M1190 150 L1190 168 M1230 150 L1230 168 M1270 150 L1270 168 M1310 150 L1310 168" stroke="#F3F1EA" stroke-width="3" fill="none" opacity="0.5"/><rect x="631" y="124" width="140" height="52" rx="10" fill="#10172A" stroke="#FF5A4E" stroke-width="5"/><text x="701" y="160" text-anchor="middle" font-family="monospace" font-size="30" font-weight="700" fill="#FF5A4E">DRACH</text><path d="M701 68 L701 120" stroke="#FF5A4E" stroke-width="5"/><circle cx="701" cy="44" r="28" fill="#FF5A4E"/><text x="701" y="54" text-anchor="middle" font-family="monospace" font-size="28" font-weight="700" fill="#10172A">m</text><path d="M20 285 L1352 285" stroke="#F3F1EA" stroke-width="5" fill="none" opacity="0.9"/><path d="M30 285 L30 303 M70 285 L70 303 M110 285 L110 303 M150 285 L150 303 M190 285 L190 303 M230 285 L230 303 M270 285 L270 303 M310 285 L310 303 M350 285 L350 303 M390 285 L390 303 M430 285 L430 303 M470 285 L470 303 M510 285 L510 303 M550 285 L550 303 M590 285 L590 303 M790 285 L790 303 M830 285 L830 303 M870 285 L870 303 M910 285 L910 303 M950 285 L950 303 M990 285 L990 303 M1030 285 L1030 303 M1070 285 L1070 303 M1110 285 L1110 303 M1150 285 L1150 303 M1190 285 L1190 303 M1230 285 L1230 303 M1270 285 L1270 303 M1310 285 L1310 303" stroke="#F3F1EA" stroke-width="3" fill="none" opacity="0.5"/><rect x="631" y="259" width="140" height="52" rx="10" fill="#10172A" stroke="#98A2B8" stroke-width="5"/><text x="701" y="295" text-anchor="middle" font-family="monospace" font-size="30" font-weight="700" fill="#98A2B8">DRACH</text><path d="M681 209 L721 249 M721 209 L681 249" stroke="#98A2B8" stroke-width="7"/></svg>
   <p style="position:absolute; top:725px; left:128px; width:300px; font-family:'Space Grotesk', Arial, sans-serif; font-size:44px; font-weight:700; line-height:1.25; color:#ff5a4e">Positive</p>
   <p style="position:absolute; top:779px; left:128px; width:300px; font-family:'IBM Plex Sans', Arial, sans-serif; font-size:28px; line-height:1.25; color:#98a2b8">m6A here</p>
-  <p style="position:absolute; top:860px; left:128px; width:300px; font-family:'Space Grotesk', Arial, sans-serif; font-size:44px; font-weight:700; line-height:1.25; color:#98a2b8">Negative</p>
-  <p style="position:absolute; top:914px; left:128px; width:300px; font-family:'IBM Plex Sans', Arial, sans-serif; font-size:28px; line-height:1.25; color:#98a2b8">no m6A</p>
-  <p style="position:absolute; top:952px; left:128px; width:1664px; font-family:'IBM Plex Sans', Arial, sans-serif; font-size:24px; line-height:1.25; color:#98a2b8">Same motif, same region type (e.g. 3′UTR), same 101-nt window — only the methylation differs</p>
+  <p style="position:absolute; top:860px; left:128px; width:300px; font-family:'Space Grotesk', Arial, sans-serif; font-size:40px; font-weight:700; line-height:1.25; color:#98a2b8">Candidate control</p>
+  <p style="position:absolute; top:914px; left:128px; width:300px; font-family:'IBM Plex Sans', Arial, sans-serif; font-size:28px; line-height:1.25; color:#98a2b8">not recorded in Atlas</p>
+  <p style="position:absolute; top:972px; left:128px; width:1664px; font-family:'IBM Plex Sans', Arial, sans-serif; font-size:24px; line-height:1.25; color:#98a2b8">Same gene, strand, region class, and exact DRACH motif; each site has its own 101-nt context. Control methylation is unknown.</p>
   
 </section>
 </div>
-  <div class="hud">Slide 8 / 15 &middot; <code>posneg</code></div>
-  <details class="notes"><summary>Speaker notes</summary><div>But the dataset contains only positive samples.<br>Positive sample in this context means the actually methylated DRACH.<br>So we will systematically search non-methylated DRACH sites on the reference genome, making sure we sample from the same region type, such as 3′UTR.</div></details>
+  <div class="hud">Slide 8 / 19 &middot; <code>posneg</code></div>
+  <details class="notes"><summary>Speaker notes</summary><div>We also need controls. We chose nearby DRACH sites from the same gene, strand, and region, with the same exact motif. These controls are missing from the downloaded Atlas table. That does not prove they are unmethylated.</div></details>
 </section>
 <section id="s-model" class="slidewrap">
   <div class="stage"><section id="model" data-transition="fade" style="width:1920px;height:1080px;position:relative;overflow:hidden;transform-origin:top left;transform:scale(calc(var(--slide-w) / 1920px));background:#10172A; color:#F3F1EA; font-family:'IBM Plex Sans', Arial, sans-serif; padding:128px 128px 160px; display:flex; flex-direction:column">
@@ -316,8 +340,8 @@
 
 </section>
 </div>
-  <div class="hud">Slide 9 / 15 &middot; <code>model</code></div>
-  <details class="notes"><summary>Speaker notes</summary><div>Step 1: turn each base into numbers. One-hot: A, C, G, U become four 0/1 slots, so a 101-nt window is a 101 x 4 matrix. A CNN or DNABERT can learn a richer vector instead. Step 2: a function f of all positions outputs y-hat, the probability that the central A is methylated.</div></details>
+  <div class="hud">Slide 9 / 19 &middot; <code>model</code></div>
+  <details class="notes"><summary>Speaker notes</summary><div>Next, we turn sequences into numbers. We started with one-hot encoding, then tried a CNN and a pretrained Nucleotide Transformer. Each model predicts whether a site belongs to our positive group.</div></details>
 </section>
 <section id="s-gradcam1" class="slidewrap">
   <div class="stage"><section id="gradcam1" data-transition="fade" style="width:1920px;height:1080px;position:relative;overflow:hidden;transform-origin:top left;transform:scale(calc(var(--slide-w) / 1920px));background:#10172A; color:#F3F1EA; font-family:'IBM Plex Sans', Arial, sans-serif; padding:128px 128px 160px; display:flex; flex-direction:column">
@@ -332,8 +356,8 @@
 
 </section>
 </div>
-  <div class="hud">Slide 10 / 15 &middot; <code>gradcam1</code></div>
-  <details class="notes"><summary>Speaker notes</summary><div>Start with images. A CNN says 'Giraffe!!!'. But why?</div></details>
+  <div class="hud">Slide 10 / 19 &middot; <code>gradcam1</code></div>
+  <details class="notes"><summary>Speaker notes</summary><div>After prediction, we want to understand what the model looks at. Here is an example with a giraffe.</div></details>
 </section>
 <section id="s-gradcam2" class="slidewrap">
   <div class="stage"><section id="gradcam2" data-transition="fade" style="width:1920px;height:1080px;position:relative;overflow:hidden;transform-origin:top left;transform:scale(calc(var(--slide-w) / 1920px));background:#10172A; color:#F3F1EA; font-family:'IBM Plex Sans', Arial, sans-serif; padding:128px 128px 160px; display:flex; flex-direction:column">
@@ -351,8 +375,8 @@
 
 </section>
 </div>
-  <div class="hud">Slide 11 / 15 &middot; <code>gradcam2</code></div>
-  <details class="notes"><summary>Speaker notes</summary><div>Grad-CAM paints the pixels that drove the decision. The model looks at the giraffe's neck and body, not the background. We want the same kind of map, but for RNA bases.</div></details>
+  <div class="hud">Slide 11 / 19 &middot; <code>gradcam2</code></div>
+  <details class="notes"><summary>Speaker notes</summary><div>A highlight map can show which image regions affect the model's prediction. We want to ask a similar question about RNA.</div></details>
 </section>
 <section id="s-onrna" class="slidewrap">
   <div class="stage"><section id="onrna" data-transition="fade" style="width:1920px;height:1080px;position:relative;overflow:hidden;transform-origin:top left;transform:scale(calc(var(--slide-w) / 1920px));background:#10172A; color:#F3F1EA; font-family:'IBM Plex Sans', Arial, sans-serif; padding:128px 128px 160px; display:flex; flex-direction:column">
@@ -372,8 +396,8 @@
 
 </section>
 </div>
-  <div class="hud">Slide 12 / 15 &middot; <code>onrna</code></div>
-  <details class="notes"><summary>Speaker notes</summary><div>Same trick on sequence: a contribution score per base (regression coefficients, or Grad-CAM-like scores from the CNN). Here the colors are a mock-up to show the idea. The hope: besides the DRACH itself, some flanking stretch lights up.</div></details>
+  <div class="hud">Slide 12 / 19 &middot; <code>onrna</code></div>
+  <details class="notes"><summary>Speaker notes</summary><div>For sequences, we can look for positions that affect the prediction. These colors are an illustration, not our result. We still need to test whether the surrounding regions carry useful information.</div></details>
 </section>
 <section id="s-rbp" class="slidewrap">
   <div class="stage"><section id="rbp" data-transition="fade" style="width:1920px;height:1080px;position:relative;overflow:hidden;transform-origin:top left;transform:scale(calc(var(--slide-w) / 1920px));background:#10172A; color:#F3F1EA; font-family:'IBM Plex Sans', Arial, sans-serif; padding:128px 128px 160px; display:flex; flex-direction:column">
@@ -398,8 +422,8 @@
 
 </section>
 </div>
-  <div class="hud">Slide 13 / 15 &middot; <code>rbp</code></div>
-  <details class="notes"><summary>Speaker notes</summary><div>Last step: take the high-scoring stretches, count enriched k-mers, and match them to known RNA-binding-protein motifs. If a U-rich stretch lights up, RBM15 is the obvious candidate, as in the first mechanism slide. This is a hypothesis to test; our pilot has not yet reproduced the published U-rich signal.</div></details>
+  <div class="hud">Slide 13 / 19 &middot; <code>rbp</code></div>
+  <details class="notes"><summary>Speaker notes</summary><div>Then we can check short patterns in those regions and compare them with known RNA-binding protein motifs. A match would give us a hypothesis to test.</div></details>
 </section>
 <section id="s-roadmap" class="slidewrap">
   <div class="stage"><section id="roadmap" data-transition="fade" style="width:1920px;height:1080px;position:relative;overflow:hidden;transform-origin:top left;transform:scale(calc(var(--slide-w) / 1920px));background:#10172A; color:#F3F1EA; font-family:'IBM Plex Sans', Arial, sans-serif; padding:128px 128px 160px; display:flex; flex-direction:column">
@@ -427,8 +451,44 @@
 
 </section>
 </div>
-  <div class="hud">Slide 14 / 15 &middot; <code>roadmap</code></div>
-  <details class="notes"><summary>Speaker notes</summary><div>Rough plan: data first, then simple baselines, then learned embeddings, then interpretation and motif analysis, finishing with the final presentation in week 14.</div></details>
+  <div class="hud">Slide 14 / 19 &middot; <code>roadmap</code></div>
+  <details class="notes"><summary>Speaker notes</summary><div>This is our overall plan: prepare the data, compare models, then study sequence contributions and possible binding motifs. Now, let me show our progress.</div></details>
+</section>
+<section id="s-progress" class="slidewrap">
+  <div class="stage"><section class="midterm" aria-label="Model comparison on held-out genes">
+<h2 style="font-size:90px">Best ranking score: <span style="color:#ff5a4e">0.573</span></h2>
+<p style="position:absolute;left:128px;top:275px;color:#98a2b8;font-size:30px">Five-fold validation · held-out genes · pooled predictions</p>
+<table class="results" style="top:345px;font-size:31px"><thead><tr><th style="width:47%">Model</th><th>Ranking<br>score ↑</th><th>Average<br>precision ↑</th><th>Balanced<br>accuracy ↑</th></tr></thead><tbody>
+<tr><td>One-hot + logistic regression</td><td>0.5645</td><td>0.5566</td><td>0.5415</td></tr>
+<tr><td>One-hot + Random Forest</td><td>0.5678</td><td>0.5588</td><td>0.5488</td></tr>
+<tr><td>One-hot + convolutional neural network</td><td>0.5557</td><td>0.5411</td><td>0.5355</td></tr>
+<tr><td>Nucleotide Transformer<br><span style="font-size:26px;color:#98a2b8">Mean pooling + logistic regression</span></td><td>0.5504</td><td>0.5369</td><td>0.5381</td></tr>
+<tr><td>Nucleotide Transformer<br><span style="font-size:26px;color:#98a2b8">Token attention + multilayer perceptron</span></td><td style="color:#ff5a4e">0.5734</td><td>0.5523</td><td>0.5545</td></tr>
+</tbody></table>
+<p class="foot">Ranking score: area under the receiver operating characteristic curve. Chance = 0.50.</p>
+</section></div>
+  <div class="hud">Slide 15 / 19 &middot; <code>progress</code></div>
+  <details class="notes"><summary>Speaker notes</summary><div>We compared five models using the same held-out genes. The ranking score is the area under the receiver operating characteristic curve. Random ranking gives zero point five; our best score is about zero point five seven. The Nucleotide Transformer keeps its pretrained weights unchanged, while we train the classifier. Random Forest has higher average precision, so there is no clear winner.</div></details>
+</section>
+<section id="s-results" class="slidewrap">
+  <div class="stage"><section class="midterm" aria-label="Original positional coefficient map and signed coefficient logo">
+<h2 style="font-size:100px">Beyond the <span style="color:#ff5a4e">five bases?</span></h2>
+<img src="assets/positional_coefficients_notebook04.png" alt="Original notebook figure: mean logistic coefficients for A C G T across positions minus 50 to plus 50, with the central motif shaded." style="position:absolute;left:110px;top:280px;width:1700px;height:420px;object-fit:contain">
+<img src="assets/positional_coefficient_logo.png" alt="Signed coefficient logo at positions minus 10 to plus 10. Positive letters above zero and negative letters below. Central DRACH is a reference label, not inferred heights. U represents T." style="position:absolute;left:110px;top:725px;width:1700px;height:270px;object-fit:contain">
+</section></div>
+  <div class="hud">Slide 16 / 19 &middot; <code>results</code></div>
+  <details class="notes"><summary>Speaker notes</summary><div>This is the original coefficient map. Red weights push toward a reported positive; blue weights push toward a control. Below, letter heights show the same model weights near the motif. Letters above zero have positive weights; letters below have negative weights. The central DRACH label is just a reference. Nearby bases may matter, but this is not yet a confirmed longer motif.</div></details>
+</section>
+<section id="s-next" class="slidewrap">
+  <div class="stage"><section class="midterm" aria-label="Illustrative RNA structure and proposed features">
+<h2 style="font-size:100px">Next: add <span style="color:#ff5a4e">RNA structure.</span></h2>
+<img src="assets/rna_structure_illustration.jpg" alt="User-provided illustration of a three-dimensional RNA structure; not a predicted structure for a study sample." style="position:absolute;left:128px;top:330px;width:1050px;height:525px;object-fit:contain">
+<p style="position:absolute;left:1270px;top:410px;width:500px;font-size:65px;font-family:'Space Grotesk',Arial,sans-serif">Paired<br>or exposed?</p>
+<p style="position:absolute;left:1270px;top:650px;width:500px;color:#98a2b8;font-size:33px">Sequence<br>+ predicted structure</p>
+<p class="foot">Illustration · Proposed tools: RNAfold; RNAComposer for three-dimensional examples.</p>
+</section></div>
+  <div class="hud">Slide 17 / 19 &middot; <code>next</code></div>
+  <details class="notes"><summary>Speaker notes</summary><div>Next, we want to add predicted RNA structure. This image is an illustration. RNAfold can estimate whether bases are paired or exposed. We can compare sequence alone with sequence plus these features using the same folds. RNAComposer could help us explore three-dimensional examples later. Predicted structure comes from sequence; it is not new experimental evidence. Thank you.</div></details>
 </section>
 <section id="s-appendix" class="slidewrap">
   <div class="stage"><section id="appendix" data-transition="fade" style="width:1920px;height:1080px;position:relative;overflow:hidden;transform-origin:top left;transform:scale(calc(var(--slide-w) / 1920px));background:#10172A; color:#F3F1EA; font-family:'IBM Plex Sans', Arial, sans-serif; padding:128px 128px 160px; display:flex; flex-direction:column">
@@ -436,10 +496,46 @@
 
 </section>
 </div>
-  <div class="hud">Slide 15 / 15 &middot; <code>appendix</code></div>
+  <div class="hud">Slide 18 / 19 &middot; <code>appendix</code></div>
   <details class="notes"><summary>Speaker notes</summary><div>Backup slides.</div></details>
+</section>
+<section id="s-split" class="slidewrap">
+  <div class="stage"><section class="midterm" aria-label="Appendix: ordinary and gene-grouped validation">
+<h2 style="font-size:95px">How do we split the data?</h2>
+<div style="position:absolute;left:128px;top:300px;width:780px">
+<h3 style="color:#f3f1ea">Ordinary stratified validation</h3>
+<p style="margin-top:30px;font-size:37px">Balance positive and control labels.</p>
+<p style="margin-top:24px;font-size:37px">The same gene may cross folds.</p>
+</div>
+<div style="position:absolute;left:1030px;top:300px;width:740px">
+<h3 style="color:#f3f1ea">Gene-grouped validation</h3>
+<p style="margin-top:30px;font-size:37px">Balance labels; keep each gene together.</p>
+<p style="margin-top:24px;font-size:37px;color:#ff5a4e">No gene crosses the boundary.</p>
+</div>
+<svg viewBox="0 0 1664 250" role="img" aria-label="Illustration: ordinary folds split one gene across training and validation; grouped folds keep the gene together" style="position:absolute;left:128px;top:590px;width:1664px;height:250px">
+<g fill="none" stroke="#98a2b8" stroke-width="3"><rect x="10" y="60" width="360" height="130" rx="8"/><rect x="410" y="60" width="360" height="130" rx="8"/><rect x="910" y="60" width="360" height="130" rx="8"/><rect x="1310" y="60" width="340" height="130" rx="8"/></g>
+<g font-family="IBM Plex Sans,Arial,sans-serif" font-size="32" text-anchor="middle" fill="#f3f1ea">
+<text x="190" y="35">Training</text><text x="590" y="35">Validation</text><text x="1090" y="35">Training</text><text x="1480" y="35">Validation</text>
+<text x="190" y="140" fill="#ff5a4e">Gene A · site 1</text><text x="590" y="140" fill="#ff5a4e">Gene A · site 2</text>
+<text x="1090" y="115" fill="#ff5a4e">Gene A · site 1</text><text x="1090" y="160" fill="#ff5a4e">Gene A · site 2</text><text x="1480" y="140">Gene B</text>
+</g></svg>
+<p class="foot">Region is a balance check, not a stratification target. Equal gene counts are not enforced. Illustration only.</p>
+</section></div>
+  <div class="hud">Slide 19 / 19 &middot; <code>split</code></div>
+  <details class="notes"><summary>Speaker notes</summary><div>Both methods balance positive and candidate-negative labels. Ordinary stratified validation may put sites from the same gene into training and validation. Gene-grouped validation keeps each gene and its pairs together. Region is checked afterward, not used for stratification. Gene counts are not forced to be equal.</div></details>
 </section>
 
 </div>
+<script>
+  function showLinkedSlide() {
+    const target = document.getElementById(location.hash.slice(1));
+    const deck = document.getElementById('deck');
+    if (target && target.classList.contains('slidewrap')) {
+      deck.scrollTo({left: target.offsetLeft - deck.offsetLeft, behavior: 'instant'});
+    }
+  }
+  window.addEventListener('load', showLinkedSlide);
+  window.addEventListener('hashchange', showLinkedSlide);
+</script>
 </body>
 </html>

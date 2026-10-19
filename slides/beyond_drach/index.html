@@ -85,14 +85,14 @@
 <body>
 <div id="topbar">
   <strong>Beyond DRACH</strong>
-  <span><a href="#s-cover">1</a> &nbsp;·&nbsp; <a href="#s-drach">2</a> &nbsp;·&nbsp; <a href="#s-tagged">3</a> &nbsp;·&nbsp; <a href="#s-fate">4</a> &nbsp;·&nbsp; <a href="#s-cancerq">5</a> &nbsp;·&nbsp; <a href="#s-cancer">6</a> &nbsp;·&nbsp; <a href="#s-data">7</a> &nbsp;·&nbsp; <a href="#s-posneg">8</a> &nbsp;·&nbsp; <a href="#s-model">9</a> &nbsp;·&nbsp; <a href="#s-gradcam1">10</a> &nbsp;·&nbsp; <a href="#s-gradcam2">11</a> &nbsp;·&nbsp; <a href="#s-onrna">12</a> &nbsp;·&nbsp; <a href="#s-rbp">13</a> &nbsp;·&nbsp; <a href="#s-progress">14 · Metrics</a> &nbsp;·&nbsp; <a href="#s-results">15 · Context</a> &nbsp;·&nbsp; <a href="#s-next">16 · Structure</a> &nbsp;·&nbsp; <a href="#s-appendix">17 · Appendix</a> &nbsp;·&nbsp; <a href="#s-split">18 · Splits</a></span>
+  <span><a href="#s-cover">1</a> &nbsp;·&nbsp; <a href="#s-tagged">2</a> &nbsp;·&nbsp; <a href="#s-m6a">3</a> &nbsp;·&nbsp; <a href="#s-methylation">4</a> &nbsp;·&nbsp; <a href="#s-drach">5</a> &nbsp;·&nbsp; <a href="#s-fate">6</a> &nbsp;·&nbsp; <a href="#s-cancerq">7</a> &nbsp;·&nbsp; <a href="#s-cancer">8</a> &nbsp;·&nbsp; <a href="#s-data">9</a> &nbsp;·&nbsp; <a href="#s-posneg">10</a> &nbsp;·&nbsp; <a href="#s-model">11</a> &nbsp;·&nbsp; <a href="#s-gradcam1">12</a> &nbsp;·&nbsp; <a href="#s-gradcam2">13</a> &nbsp;·&nbsp; <a href="#s-onrna">14</a> &nbsp;·&nbsp; <a href="#s-rbp">15</a> &nbsp;·&nbsp; <a href="#s-progress">16</a> &nbsp;·&nbsp; <a href="#s-results">17</a> &nbsp;·&nbsp; <a href="#s-next">18</a> &nbsp;·&nbsp; <a href="#s-target">19</a> &nbsp;·&nbsp; <a href="#s-appendix">20</a> &nbsp;·&nbsp; <a href="#s-split">21</a></span>
 </div>
 <div id="deck">
 <section id="s-cover" class="slidewrap">
   <div class="stage"><section id="cover" data-transition="fade" style="width:1920px;height:1080px;position:relative;overflow:hidden;transform-origin:top left;transform:scale(calc(var(--slide-w) / 1920px));background:#10172a">
   <p style="position:absolute; top:250px; left:128px; width:1664px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:32px; line-height:1.25; letter-spacing:4px; white-space:nowrap; color:#98a2b8">UCUUCCCUGAACGUUUUCUUCUUUCCCU<span style="color:#ff5a4e">GGACA</span>GGCAGCCUCCUUUGUGUGUAUUCAGAGG</p>
   <h1 style="position:absolute; top:380px; left:128px; width:1664px; font-family:'Space Grotesk', Arial, sans-serif; font-size:160px; font-weight:700; line-height:1.05; color:#f3f1ea">Beyond <span style="color:#ff5a4e">DRACH</span></h1>
-  <p style="position:absolute; top:580px; left:128px; width:1664px; font-family:'IBM Plex Sans', Arial, sans-serif; font-size:48px; line-height:1.25; color:#f3f1ea">Which sequence context decides m6A on RNA?</p>
+  <p style="position:absolute; top:580px; left:128px; width:1000px; font-family:'IBM Plex Sans', Arial, sans-serif; font-size:48px; line-height:1.25; color:#f3f1ea">Which surrounding bases help explain m6A site selection?</p>
   <svg xmlns="http://www.w3.org/2000/svg" aria-label="Skeletal formula of adenine with a methyl group on its N6 nitrogen, attached to the RNA backbone" viewBox="0 0 460 340" style="position:absolute; top:330px; left:1300px; width:460px; height:340px"><path d="M252 170 L252 230 L200 260 L148 230 L148 170 L200 140 Z" fill="none" stroke="#98A2B8" stroke-width="4"/><path d="M252 170 L310 152 L346 200 L310 248 L252 230" fill="none" stroke="#98A2B8" stroke-width="4"/><path d="M160 180 L160 220 M208 246 L242 226 M262 176 L296 160" stroke="#98A2B8" stroke-width="3"/><path d="M200 140 L200 86" stroke="#98A2B8" stroke-width="4"/><path d="M200 86 L262 52" stroke="#FF5A4E" stroke-width="6"/><path d="M310 248 L358 292" stroke="#98A2B8" stroke-width="4"/><circle cx="148" cy="170" r="17" fill="#10172A"/><text x="148" y="180" text-anchor="middle" font-family="sans-serif" font-size="28" fill="#98A2B8">N</text><circle cx="200" cy="260" r="17" fill="#10172A"/><text x="200" y="270" text-anchor="middle" font-family="sans-serif" font-size="28" fill="#98A2B8">N</text><circle cx="310" cy="152" r="17" fill="#10172A"/><text x="310" y="162" text-anchor="middle" font-family="sans-serif" font-size="28" fill="#98A2B8">N</text><circle cx="310" cy="248" r="17" fill="#10172A"/><text x="310" y="258" text-anchor="middle" font-family="sans-serif" font-size="28" fill="#98A2B8">N</text><circle cx="200" cy="86" r="17" fill="#10172A"/><text x="200" y="96" text-anchor="middle" font-family="sans-serif" font-size="28" fill="#FF5A4E">N</text><circle cx="290" cy="40" r="34" fill="#FF5A4E"/><text x="290" y="52" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="700" fill="#10172A">CH3</text><text x="372" y="306" font-family="sans-serif" font-size="26" fill="#98A2B8">RNA</text></svg>
   <p style="position:absolute; top:690px; left:1180px; width:612px; font-family:'IBM Plex Sans', Arial, sans-serif; font-size:30px; font-weight:600; line-height:1.25; text-align:center; color:#f3f1ea">m6A = N6-methyladenosine</p>
   <p style="position:absolute; top:734px; left:1180px; width:612px; font-family:'IBM Plex Sans', Arial, sans-serif; font-size:24px; line-height:1.25; text-align:center; color:#98a2b8">adenine, with a methyl group on the N6 nitrogen</p>
@@ -101,38 +101,84 @@
   
 </section>
 </div>
-  <div class="hud">Slide 1 / 18 &middot; <code>cover</code></div>
+  <div class="hud">Slide 1 / 21 &middot; <code>cover</code></div>
   <details class="notes"><summary>Speaker notes</summary><div>Hello, everyone. We are Shinya and Aleksandr. Our project is Beyond DRACH. We want to understand whether the sequence around a site helps explain where RNA methylation happens.</div></details>
 </section>
-<section id="s-drach" class="slidewrap">
-  <div class="stage"><section id="drach" data-transition="fade" style="width:1920px;height:1080px;position:relative;overflow:hidden;transform-origin:top left;transform:scale(calc(var(--slide-w) / 1920px));background:#10172a">
-  <h2 style="position:absolute; top:96px; left:128px; width:1664px; font-family:'Space Grotesk', Arial, sans-serif; font-size:96px; font-weight:700; line-height:1.1; color:#f3f1ea">DRACH is a wildcard, not a word.</h2>
-  <p style="position:absolute; top:260px; left:128px; width:184px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:150px; font-weight:700; line-height:1.1; text-align:center; color:#ff5a4e">D</p>
-  <p style="position:absolute; top:480px; left:128px; width:184px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:56px; font-weight:700; line-height:1.2; text-align:center; color:#2bb3a3">A<br>G<br>U</p>
-  <p style="position:absolute; top:260px; left:312px; width:184px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:150px; font-weight:700; line-height:1.1; text-align:center; color:#ff5a4e">R</p>
-  <p style="position:absolute; top:480px; left:312px; width:184px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:56px; font-weight:700; line-height:1.2; text-align:center; color:#2bb3a3">A<br>G</p>
-  <p style="position:absolute; top:260px; left:496px; width:184px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:150px; font-weight:700; line-height:1.1; text-align:center; color:#ff5a4e">A</p>
-  <p style="position:absolute; top:480px; left:496px; width:184px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:56px; font-weight:700; line-height:1.2; text-align:center; color:#98a2b8">A</p>
-  <p style="position:absolute; top:260px; left:680px; width:184px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:150px; font-weight:700; line-height:1.1; text-align:center; color:#ff5a4e">C</p>
-  <p style="position:absolute; top:480px; left:680px; width:184px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:56px; font-weight:700; line-height:1.2; text-align:center; color:#98a2b8">C</p>
-  <p style="position:absolute; top:260px; left:864px; width:184px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:150px; font-weight:700; line-height:1.1; text-align:center; color:#ff5a4e">H</p>
-  <p style="position:absolute; top:480px; left:864px; width:184px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:56px; font-weight:700; line-height:1.2; text-align:center; color:#2bb3a3">A<br>C<br>U</p>
-  <x-shape kind="line" style="position:absolute; top:456px; left:128px; width:920px; height:1px; border:3px solid #98a2b8"></x-shape>
-  <p style="position:absolute; top:730px; left:128px; width:920px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:40px; line-height:1.25; text-align:center; color:#98a2b8">GGACU · AAACA · UGACC · …</p>
-  <p style="position:absolute; top:290px; left:1120px; width:672px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:56px; font-weight:700; line-height:1.25; color:#f3f1ea">3 × 2 × 1 × 1 × 3</p>
-  <p style="position:absolute; top:370px; left:1120px; width:672px; font-family:'Space Grotesk', Arial, sans-serif; font-size:56px; font-weight:700; line-height:1.25; color:#ff5a4e">= 18 possible motifs</p>
-  <p style="position:absolute; top:460px; left:1120px; width:672px; font-family:'IBM Plex Sans', Arial, sans-serif; font-size:28px; line-height:1.25; color:#98a2b8">D = not C · R = A/G · H = not G</p>
-  <p style="position:absolute; top:560px; left:1120px; width:672px; font-family:'IBM Plex Sans', Arial, sans-serif; font-size:40px; font-weight:600; line-height:1.25; color:#f3f1ea">Every DRACH is a candidate.<br>Only a small fraction carries m6A.</p>
-  <p style="position:absolute; top:952px; left:128px; width:1664px; font-family:'IBM Plex Sans', Arial, sans-serif; font-size:24px; line-height:1.25; color:#98a2b8">DRACH is written in the IUPAC ambiguity code: one letter, several possible bases.</p>
-  
-</section>
-</div>
-  <div class="hud">Slide 2 / 18 &middot; <code>drach</code></div>
-  <details class="notes"><summary>Speaker notes</summary><div>First, what is DRACH? It is a five-base pattern. D, R, and H each allow several bases. So DRACH represents eighteen possible sequences.</div></details>
-</section>
 <section id="s-tagged" class="slidewrap">
-  <div class="stage"><section id="tagged" data-transition="fade" style="width:1920px;height:1080px;position:relative;overflow:hidden;transform-origin:top left;transform:scale(calc(var(--slide-w) / 1920px));background:#10172a">
-  <h2 style="position:absolute; top:96px; left:128px; width:1664px; font-family:'Space Grotesk', Arial, sans-serif; font-size:96px; font-weight:700; line-height:1.1; color:#f3f1ea">RNA gets tagged.</h2>
+  <div class="stage"><section class="midterm" aria-label="Chemical modifications on chromatin and RNA">
+<h2 style="left:100px;top:112px;width:780px;text-align:center;font-size:80px">Epigenetics</h2>
+<h2 style="left:1010px;top:112px;width:810px;text-align:center;font-size:74px">Epitranscriptomics</h2>
+<svg viewBox="0 0 1920 1080" role="img" aria-label="DNA wrapped around histones on the left; chemically tagged RNA and variable protein output on the right. Dotted separator. Schematic, not experimental results." style="position:absolute;inset:0;width:1920px;height:1080px">
+<path d="M960 135 V960" stroke="#98a2b8" stroke-width="4" stroke-dasharray="2 20" stroke-linecap="round" opacity=".65"/>
+<g fill="none" stroke="#f3f1ea" stroke-width="8">
+<path d="M125 620 C200 620 235 570 280 545"/>
+<path d="M290 460 V625 C290 715 670 715 670 625 V460" fill="#27314b"/>
+<ellipse cx="480" cy="460" rx="190" ry="68" fill="#27314b"/>
+<path d="M280 495 C300 580 660 580 680 495 M280 560 C300 645 660 645 680 560 M280 625 C300 710 660 710 680 625"/>
+<path d="M670 625 C740 625 750 680 830 680 M425 400 Q405 340 350 320 M600 410 Q660 350 680 305"/>
+<path d="M1075 465 Q1130 420 1185 465 T1295 465 T1405 465 T1515 465 T1625 465 T1735 465"/>
+</g>
+<g fill="#ff5a4e" stroke="#ff5a4e" stroke-width="6">
+<path d="M350 320 V275 M680 305 V260 M758 656 V600 M1185 465 V390 M1625 465 V390"/>
+<circle cx="350" cy="250" r="25"/><circle cx="680" cy="235" r="25"/><circle cx="758" cy="575" r="25"/>
+<circle cx="1185" cy="365" r="25"/><circle cx="1625" cy="365" r="25"/>
+</g>
+<g stroke="#98a2b8" stroke-width="6" fill="#27314b">
+<ellipse cx="1405" cy="440" rx="95" ry="70"/><ellipse cx="1405" cy="505" rx="80" ry="30"/>
+<path d="M1410 535 C1410 565 1455 565 1455 595 S1500 625 1500 655 M1405 695 V750 M1385 730 L1405 750 L1425 730" fill="none"/>
+</g>
+<g fill="#f3f1ea">
+<circle cx="1205" cy="830" r="20"/><circle cx="1245" cy="830" r="20"/>
+<circle cx="1525" cy="800" r="20"/><circle cx="1565" cy="800" r="20"/><circle cx="1605" cy="800" r="20"/>
+<circle cx="1525" cy="850" r="20"/><circle cx="1565" cy="850" r="20"/><circle cx="1605" cy="850" r="20"/>
+</g>
+<g font-family="Arial,sans-serif" text-anchor="middle" fill="#f3f1ea">
+<text x="480" y="815" font-size="44">DNA + histones</text>
+<text x="1405" y="290" font-size="44">RNA</text>
+<text x="1405" y="842" font-size="46" fill="#98a2b8">↔</text>
+</g></svg>
+</section></div>
+  <div class="hud">Slide 2 / 21 &middot; <code>tagged</code></div>
+  <details class="notes"><summary>Speaker notes</summary><div>You’re familiar with epigenetics from Professor Aziz’s course. RNA has chemical tags too: epitranscriptomics. They can affect RNA lifetime and protein production.</div></details>
+</section>
+<section id="s-m6a" class="slidewrap">
+  <div class="stage"><section class="midterm" aria-label="N6-methyladenosine within an RNA strand">
+<h2 style="left:1100px;top:320px;width:700px;font-size:120px">What is<br>m6A?</h2>
+<svg viewBox="0 0 1000 850" role="img" aria-label="Schematic of N6-methyladenosine. The highlighted methyl group attaches to the exocyclic N6 nitrogen. Adenine connects to a ribose sugar within the RNA backbone. Not a complete stereochemical structure." style="position:absolute;left:80px;top:165px;width:1000px;height:850px">
+<g stroke="#f3f1ea" stroke-width="6" fill="none" stroke-linejoin="round">
+<path d="M350 250 L350 340 L272 385 L194 340 L194 250 L272 205 Z M350 250 L437 223 L491 295 L437 367 L350 340"/>
+<path d="M212 264 V326 M284 363 L332 336 M365 262 L416 246 M272 205 V125 M437 367 L455 455"/>
+<path d="M455 455 L535 510 L505 605 L405 605 L375 510 Z"/>
+<path d="M100 635 H315 L405 605 M505 605 L550 650 H880 M535 510 L580 555"/>
+<path d="M855 625 L880 650 L855 675"/>
+</g>
+<path d="M272 125 L365 75" stroke="#ff5a4e" stroke-width="9"/>
+<ellipse cx="410" cy="52" rx="78" ry="43" fill="#ff5a4e"/>
+<g font-family="Arial,sans-serif" text-anchor="middle" fill="#f3f1ea" font-size="42">
+<circle cx="194" cy="250" r="24" fill="#10172a"/><text x="194" y="265">N</text>
+<circle cx="272" cy="385" r="24" fill="#10172a"/><text x="272" y="400">N</text>
+<circle cx="437" cy="223" r="24" fill="#10172a"/><text x="437" y="238">N</text>
+<circle cx="437" cy="367" r="24" fill="#10172a"/><text x="437" y="382">N</text>
+<circle cx="272" cy="125" r="30" fill="#10172a"/><text x="272" y="140">NH</text>
+<circle cx="375" cy="510" r="26" fill="#10172a"/><text x="375" y="525">O</text>
+<text x="610" y="580" font-size="32">OH</text>
+<circle cx="240" cy="635" r="24" fill="#10172a"/><text x="240" y="650">O</text>
+<circle cx="160" cy="635" r="24" fill="#10172a"/><text x="160" y="650">P</text>
+<circle cx="550" cy="650" r="24" fill="#10172a"/><text x="550" y="665">O</text>
+<circle cx="640" cy="650" r="24" fill="#10172a"/><text x="640" y="665">P</text>
+<circle cx="730" cy="650" r="24" fill="#10172a"/><text x="730" y="665">O</text>
+<text x="410" y="66" fill="#10172a" font-weight="700">CH₃</text>
+<text x="240" y="80" font-size="26" fill="#98a2b8">N6</text>
+<text x="100" y="780" font-size="36">5′</text><text x="880" y="780" font-size="36">3′</text>
+<text x="680" y="780" font-size="44">RNA</text><text x="680" y="535" font-size="32" fill="#98a2b8">Ribose</text>
+</g></svg>
+</section></div>
+  <div class="hud">Slide 3 / 21 &middot; <code>m6a</code></div>
+  <details class="notes"><summary>Speaker notes</summary><div>One example is m6A (m-six A): a methyl group on adenosine’s N6 nitrogen.</div></details>
+</section>
+<section id="s-methylation" class="slidewrap">
+  <div class="stage"><section id="methylation" data-transition="fade" style="width:1920px;height:1080px;position:relative;overflow:hidden;transform-origin:top left;transform:scale(calc(var(--slide-w) / 1920px));background:#10172a">
+  <h2 style="position:absolute; top:96px; left:128px; width:1664px; font-family:'Space Grotesk', Arial, sans-serif; font-size:96px; font-weight:700; line-height:1.1; color:#f3f1ea">How does mRNA get methylated?</h2>
   <svg xmlns="http://www.w3.org/2000/svg" aria-label="RNA strand with a U-rich region bound by RBM15, which recruits WTAP/ZC3H13 and METTL3/14 to methylate a DRACH site" viewBox="0 0 1920 1080" style="position:absolute; top:0; left:0; width:1920px; height:1080px">
 <path d="M110 760 L1810 760" stroke="#F3F1EA" stroke-width="6" fill="none"/>
 <path d="M130 760 L130 786 M162 760 L162 786 M194 760 L194 786 M226 760 L226 786 M258 760 L258 786 M290 760 L290 786 M322 760 L322 786 M354 760 L354 786 M386 760 L386 786 M418 760 L418 786 M834 760 L834 786 M866 760 L866 786 M898 760 L898 786 M930 760 L930 786 M962 760 L962 786 M994 760 L994 786 M1026 760 L1026 786 M1058 760 L1058 786 M1090 760 L1090 786 M1122 760 L1122 786 M1154 760 L1154 786 M1186 760 L1186 786 M1218 760 L1218 786 M1250 760 L1250 786 M1282 760 L1282 786 M1314 760 L1314 786 M1346 760 L1346 786 M1378 760 L1378 786 M1410 760 L1410 786 M1442 760 L1442 786 M1474 760 L1474 786 M1506 760 L1506 786 M1538 760 L1538 786 M1570 760 L1570 786 M1602 760 L1602 786 M1634 760 L1634 786 M1666 760 L1666 786 M1698 760 L1698 786 M1730 760 L1730 786 M1762 760 L1762 786 M1794 760 L1794 786" stroke="#F3F1EA" stroke-width="4" fill="none" opacity="0.6"/>
@@ -165,11 +211,37 @@
   <div style="position:absolute; left:1420.00px; top:550.00px; width:69.86px; height:4.00px; background:#ff5a4e; transform-origin:0 50%; transform:rotate(76.759deg);"></div><div style="position:absolute; left:1419.36px; top:609.60px; width:0; height:0; border-top:10.40px solid transparent; border-bottom:10.40px solid transparent; border-left:16.64px solid #ff5a4e; transform-origin:100% 50%; transform:rotate(76.759deg);"></div>
   <p style="position:absolute; top:574px; left:1470px; width:260px; font-family:'IBM Plex Sans', Arial, sans-serif; font-size:28px; line-height:1.25; color:#ff5a4e">methylates</p>
   <p style="position:absolute; top:880px; left:128px; width:1664px; font-family:'IBM Plex Sans', Arial, sans-serif; font-size:40px; line-height:1.25; color:#f3f1ea">A binding protein finds the RNA → the writer tags the A.</p>
+
+</section>
+</div>
+  <div class="hud">Slide 4 / 21 &middot; <code>tagged</code></div>
+  <details class="notes"><summary>Speaker notes</summary><div>RNA-binding proteins such as RBM15 can help recruit the writer complex. METTL3 adds the methyl group. This is one possible route to site selection, not a mechanism established by our model.</div></details>
+</section>
+<section id="s-drach" class="slidewrap">
+  <div class="stage"><section id="drach" data-transition="fade" style="width:1920px;height:1080px;position:relative;overflow:hidden;transform-origin:top left;transform:scale(calc(var(--slide-w) / 1920px));background:#10172a">
+  <h2 style="position:absolute; top:96px; left:128px; width:1664px; font-family:'Space Grotesk', Arial, sans-serif; font-size:96px; font-weight:700; line-height:1.1; color:#f3f1ea">DRACH is a wildcard, not a word.</h2>
+  <p style="position:absolute; top:260px; left:128px; width:184px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:150px; font-weight:700; line-height:1.1; text-align:center; color:#ff5a4e">D</p>
+  <p style="position:absolute; top:480px; left:128px; width:184px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:56px; font-weight:700; line-height:1.2; text-align:center; color:#2bb3a3">A<br>G<br>U</p>
+  <p style="position:absolute; top:260px; left:312px; width:184px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:150px; font-weight:700; line-height:1.1; text-align:center; color:#ff5a4e">R</p>
+  <p style="position:absolute; top:480px; left:312px; width:184px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:56px; font-weight:700; line-height:1.2; text-align:center; color:#2bb3a3">A<br>G</p>
+  <p style="position:absolute; top:260px; left:496px; width:184px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:150px; font-weight:700; line-height:1.1; text-align:center; color:#ff5a4e">A</p>
+  <p style="position:absolute; top:480px; left:496px; width:184px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:56px; font-weight:700; line-height:1.2; text-align:center; color:#98a2b8">A</p>
+  <p style="position:absolute; top:260px; left:680px; width:184px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:150px; font-weight:700; line-height:1.1; text-align:center; color:#ff5a4e">C</p>
+  <p style="position:absolute; top:480px; left:680px; width:184px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:56px; font-weight:700; line-height:1.2; text-align:center; color:#98a2b8">C</p>
+  <p style="position:absolute; top:260px; left:864px; width:184px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:150px; font-weight:700; line-height:1.1; text-align:center; color:#ff5a4e">H</p>
+  <p style="position:absolute; top:480px; left:864px; width:184px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:56px; font-weight:700; line-height:1.2; text-align:center; color:#2bb3a3">A<br>C<br>U</p>
+  <x-shape kind="line" style="position:absolute; top:456px; left:128px; width:920px; height:1px; border:3px solid #98a2b8"></x-shape>
+  <p style="position:absolute; top:730px; left:128px; width:920px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:40px; line-height:1.25; text-align:center; color:#98a2b8">GGACU · AAACA · UGACC · …</p>
+  <p style="position:absolute; top:290px; left:1120px; width:672px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:56px; font-weight:700; line-height:1.25; color:#f3f1ea">3 × 2 × 1 × 1 × 3</p>
+  <p style="position:absolute; top:370px; left:1120px; width:672px; font-family:'Space Grotesk', Arial, sans-serif; font-size:56px; font-weight:700; line-height:1.25; color:#ff5a4e">= 18 possible motifs</p>
+  <p style="position:absolute; top:460px; left:1120px; width:672px; font-family:'IBM Plex Sans', Arial, sans-serif; font-size:28px; line-height:1.25; color:#98a2b8">D = not C · R = A/G · H = not G</p>
+  <p style="position:absolute; top:560px; left:1120px; width:672px; font-family:'IBM Plex Sans', Arial, sans-serif; font-size:40px; font-weight:600; line-height:1.25; color:#f3f1ea">Every DRACH is a candidate.<br>Only a small fraction carries m6A.</p>
+  <p style="position:absolute; top:952px; left:128px; width:1664px; font-family:'IBM Plex Sans', Arial, sans-serif; font-size:24px; line-height:1.25; color:#98a2b8">DRACH is written in the IUPAC ambiguity code: one letter, several possible bases.</p>
   
 </section>
 </div>
-  <div class="hud">Slide 3 / 18 &middot; <code>tagged</code></div>
-  <details class="notes"><summary>Speaker notes</summary><div>Messenger RNA carries instructions for making proteins. RNA methylation adds a small chemical tag to one base. Here, we study m6A (m-six A), a tag on adenosine. RNA-binding proteins can help bring the writer enzyme to RNA. This is one way the surrounding sequence may help select a site.</div></details>
+  <div class="hud">Slide 5 / 21 &middot; <code>drach</code></div>
+  <details class="notes"><summary>Speaker notes</summary><div>First, what is DRACH? It is a five-base pattern. D, R, and H each allow several bases. So DRACH represents eighteen possible sequences.</div></details>
 </section>
 <section id="s-fate" class="slidewrap">
   <div class="stage"><section id="fate" data-transition="fade" style="width:1920px;height:1080px;position:relative;overflow:hidden;transform-origin:top left;transform:scale(calc(var(--slide-w) / 1920px));background:#10172a">
@@ -208,7 +280,7 @@
   
 </section>
 </div>
-  <div class="hud">Slide 4 / 18 &middot; <code>fate</code></div>
+  <div class="hud">Slide 6 / 21 &middot; <code>fate</code></div>
   <details class="notes"><summary>Speaker notes</summary><div>But the same motif can have different outcomes. Some sites are reported as methylated, while others are not. Our question is: can the surrounding sequence help us tell them apart?</div></details>
 </section>
 <section id="s-cancerq" class="slidewrap">
@@ -220,7 +292,7 @@
   
 </section>
 </div>
-  <div class="hud">Slide 5 / 18 &middot; <code>cancerq</code></div>
+  <div class="hud">Slide 7 / 21 &middot; <code>cancerq</code></div>
   <details class="notes"><summary>Speaker notes</summary><div>Before explaining our approach, why do we care about this?</div></details>
 </section>
 <section id="s-cancer" class="slidewrap">
@@ -274,7 +346,7 @@
   
 </section>
 </div>
-  <div class="hud">Slide 6 / 18 &middot; <code>cancer</code></div>
+  <div class="hud">Slide 8 / 21 &middot; <code>cancer</code></div>
   <details class="notes"><summary>Speaker notes</summary><div>These tags can change how long RNA lasts or how much protein it produces. In some cancers, altered methylation helps cells grow. We use HeLa, a cervical cancer cell line, but this project does not directly test cancer growth.</div></details>
 </section>
 <section id="s-data" class="slidewrap">
@@ -292,7 +364,7 @@
   
 </section>
 </div>
-  <div class="hud">Slide 7 / 18 &middot; <code>data</code></div>
+  <div class="hud">Slide 9 / 21 &middot; <code>data</code></div>
   <details class="notes"><summary>Speaker notes</summary><div>We use m6A (m-six A) Atlas. We selected two thousand four hundred and seventeen reported sites from HeLa cells, measured by m6A (m-six A) CLIP. Each site has a sequence of one hundred and one nucleotides.</div></details>
 </section>
 <section id="s-posneg" class="slidewrap">
@@ -312,36 +384,44 @@
   
 </section>
 </div>
-  <div class="hud">Slide 8 / 18 &middot; <code>posneg</code></div>
+  <div class="hud">Slide 10 / 21 &middot; <code>posneg</code></div>
   <details class="notes"><summary>Speaker notes</summary><div>We also need controls. We chose nearby sites with the same gene, strand, region, and exact motif. These sites are absent from the downloaded Atlas table, but may still be methylated. We obtained one thousand nine hundred and seventeen matched pairs.</div></details>
 </section>
 <section id="s-model" class="slidewrap">
   <div class="stage"><section id="model" data-transition="fade" style="width:1920px;height:1080px;position:relative;overflow:hidden;transform-origin:top left;transform:scale(calc(var(--slide-w) / 1920px));background:#10172A; color:#F3F1EA; font-family:'IBM Plex Sans', Arial, sans-serif; padding:128px 128px 160px; display:flex; flex-direction:column">
-<h2 style="position:absolute; left:128px; top:96px; width:1664px; font-family:'Space Grotesk', Arial, sans-serif; font-size:96px; font-weight:700; line-height:1.1; color:#F3F1EA">Read the context.</h2>
-<p style="position:absolute; left:128px; top:280px; width:1664px; font-size:30px; color:#F3F1EA; line-height:1.25; font-family:'JetBrains Mono', 'Courier New', monospace; text-align:center; white-space:nowrap">UCUUCCCUGAACG<span style="color:#2BB3A3">U</span><span style="color:#2BB3A3">U</span><span style="color:#2BB3A3">U</span><span style="color:#2BB3A3">U</span><span style="color:#2BB3A3">C</span><span style="color:#2BB3A3">U</span><span style="color:#2BB3A3">U</span><span style="color:#2BB3A3">C</span><span style="color:#2BB3A3">U</span><span style="color:#2BB3A3">U</span><span style="color:#2BB3A3">U</span><span style="color:#2BB3A3">C</span>CCU<span style="color:#FF5A4E">G</span><span style="color:#FF5A4E">G</span><span style="color:#FF5A4E">A</span><span style="color:#FF5A4E">C</span><span style="color:#FF5A4E">A</span>GGCAGCCUCCUUUGUGUGUAUUCAGAGG</p>
-<p style="position:absolute; left:128px; top:336px; width:1664px; font-size:24px; color:#98A2B8; line-height:1.25; text-align:center">±50 nt around each DRACH (61 nt shown)</p>
-<div style="position:absolute; left:428.00px; top:374.00px; width:36.00px; height:4.00px; background:#98A2B8; transform-origin:0 50%; transform:rotate(90.000deg);"></div><div style="position:absolute; left:411.36px; top:401.60px; width:0; height:0; border-top:10.40px solid transparent; border-bottom:10.40px solid transparent; border-left:16.64px solid #98A2B8; transform-origin:100% 50%; transform:rotate(90.000deg);"></div>
-<div style="position:absolute; left:128px; top:420px; width:600px; height:500px; background:#1B2440; border-top:8px solid #2BB3A3; border-radius:20px"></div>
-<div style="position:absolute; left:800px; top:420px; width:560px; height:500px; background:#1B2440; border-top:8px solid #F2B134; border-radius:20px"></div>
-<div style="position:absolute; left:1432px; top:420px; width:360px; height:500px; background:#FF5A4E; border-radius:20px"></div>
-<div style="position:absolute; left:736.00px; top:668.00px; width:56.00px; height:4.00px; background:#F3F1EA; transform-origin:0 50%; transform:rotate(0.000deg);"></div><div style="position:absolute; left:775.36px; top:659.60px; width:0; height:0; border-top:10.40px solid transparent; border-bottom:10.40px solid transparent; border-left:16.64px solid #F3F1EA; transform-origin:100% 50%; transform:rotate(0.000deg);"></div>
-<div style="position:absolute; left:1368.00px; top:668.00px; width:56.00px; height:4.00px; background:#F3F1EA; transform-origin:0 50%; transform:rotate(0.000deg);"></div><div style="position:absolute; left:1407.36px; top:659.60px; width:0; height:0; border-top:10.40px solid transparent; border-bottom:10.40px solid transparent; border-left:16.64px solid #F3F1EA; transform-origin:100% 50%; transform:rotate(0.000deg);"></div>
-<p style="position:absolute; left:160px; top:444px; width:536px; font-size:48px; color:#2BB3A3; line-height:1.25; font-family:'Space Grotesk', Arial, sans-serif; font-weight:700">1. Embedding</p>
-<svg aria-label="One-hot encoding: each base becomes a column of four 0/1 values for A, C, G, U" width="536" height="230" viewBox="0 0 536 230" style="position:absolute; left:160px; top:520px; width:536px; height:230px"><text x="80" y="28" text-anchor="middle" font-family="monospace" font-size="26" font-weight="700" fill="#F3F1EA">C</text><rect x="56" y="44" width="48" height="40" rx="6" fill="#10172A"/><text x="80" y="73" text-anchor="middle" font-family="monospace" font-size="24" fill="#98A2B8">0</text><rect x="56" y="88" width="48" height="40" rx="6" fill="#2BB3A3"/><text x="80" y="117" text-anchor="middle" font-family="monospace" font-size="24" fill="#10172A">1</text><rect x="56" y="132" width="48" height="40" rx="6" fill="#10172A"/><text x="80" y="161" text-anchor="middle" font-family="monospace" font-size="24" fill="#98A2B8">0</text><rect x="56" y="176" width="48" height="40" rx="6" fill="#10172A"/><text x="80" y="205" text-anchor="middle" font-family="monospace" font-size="24" fill="#98A2B8">0</text><text x="132" y="28" text-anchor="middle" font-family="monospace" font-size="26" font-weight="700" fill="#F3F1EA">U</text><rect x="108" y="44" width="48" height="40" rx="6" fill="#10172A"/><text x="132" y="73" text-anchor="middle" font-family="monospace" font-size="24" fill="#98A2B8">0</text><rect x="108" y="88" width="48" height="40" rx="6" fill="#10172A"/><text x="132" y="117" text-anchor="middle" font-family="monospace" font-size="24" fill="#98A2B8">0</text><rect x="108" y="132" width="48" height="40" rx="6" fill="#10172A"/><text x="132" y="161" text-anchor="middle" font-family="monospace" font-size="24" fill="#98A2B8">0</text><rect x="108" y="176" width="48" height="40" rx="6" fill="#2BB3A3"/><text x="132" y="205" text-anchor="middle" font-family="monospace" font-size="24" fill="#10172A">1</text><text x="184" y="28" text-anchor="middle" font-family="monospace" font-size="26" font-weight="700" fill="#FF5A4E">G</text><rect x="160" y="44" width="48" height="40" rx="6" fill="#10172A"/><text x="184" y="73" text-anchor="middle" font-family="monospace" font-size="24" fill="#98A2B8">0</text><rect x="160" y="88" width="48" height="40" rx="6" fill="#10172A"/><text x="184" y="117" text-anchor="middle" font-family="monospace" font-size="24" fill="#98A2B8">0</text><rect x="160" y="132" width="48" height="40" rx="6" fill="#2BB3A3"/><text x="184" y="161" text-anchor="middle" font-family="monospace" font-size="24" fill="#10172A">1</text><rect x="160" y="176" width="48" height="40" rx="6" fill="#10172A"/><text x="184" y="205" text-anchor="middle" font-family="monospace" font-size="24" fill="#98A2B8">0</text><text x="236" y="28" text-anchor="middle" font-family="monospace" font-size="26" font-weight="700" fill="#FF5A4E">G</text><rect x="212" y="44" width="48" height="40" rx="6" fill="#10172A"/><text x="236" y="73" text-anchor="middle" font-family="monospace" font-size="24" fill="#98A2B8">0</text><rect x="212" y="88" width="48" height="40" rx="6" fill="#10172A"/><text x="236" y="117" text-anchor="middle" font-family="monospace" font-size="24" fill="#98A2B8">0</text><rect x="212" y="132" width="48" height="40" rx="6" fill="#2BB3A3"/><text x="236" y="161" text-anchor="middle" font-family="monospace" font-size="24" fill="#10172A">1</text><rect x="212" y="176" width="48" height="40" rx="6" fill="#10172A"/><text x="236" y="205" text-anchor="middle" font-family="monospace" font-size="24" fill="#98A2B8">0</text><text x="288" y="28" text-anchor="middle" font-family="monospace" font-size="26" font-weight="700" fill="#FF5A4E">A</text><rect x="264" y="44" width="48" height="40" rx="6" fill="#2BB3A3"/><text x="288" y="73" text-anchor="middle" font-family="monospace" font-size="24" fill="#10172A">1</text><rect x="264" y="88" width="48" height="40" rx="6" fill="#10172A"/><text x="288" y="117" text-anchor="middle" font-family="monospace" font-size="24" fill="#98A2B8">0</text><rect x="264" y="132" width="48" height="40" rx="6" fill="#10172A"/><text x="288" y="161" text-anchor="middle" font-family="monospace" font-size="24" fill="#98A2B8">0</text><rect x="264" y="176" width="48" height="40" rx="6" fill="#10172A"/><text x="288" y="205" text-anchor="middle" font-family="monospace" font-size="24" fill="#98A2B8">0</text><text x="340" y="28" text-anchor="middle" font-family="monospace" font-size="26" font-weight="700" fill="#FF5A4E">C</text><rect x="316" y="44" width="48" height="40" rx="6" fill="#10172A"/><text x="340" y="73" text-anchor="middle" font-family="monospace" font-size="24" fill="#98A2B8">0</text><rect x="316" y="88" width="48" height="40" rx="6" fill="#2BB3A3"/><text x="340" y="117" text-anchor="middle" font-family="monospace" font-size="24" fill="#10172A">1</text><rect x="316" y="132" width="48" height="40" rx="6" fill="#10172A"/><text x="340" y="161" text-anchor="middle" font-family="monospace" font-size="24" fill="#98A2B8">0</text><rect x="316" y="176" width="48" height="40" rx="6" fill="#10172A"/><text x="340" y="205" text-anchor="middle" font-family="monospace" font-size="24" fill="#98A2B8">0</text><text x="392" y="28" text-anchor="middle" font-family="monospace" font-size="26" font-weight="700" fill="#FF5A4E">A</text><rect x="368" y="44" width="48" height="40" rx="6" fill="#2BB3A3"/><text x="392" y="73" text-anchor="middle" font-family="monospace" font-size="24" fill="#10172A">1</text><rect x="368" y="88" width="48" height="40" rx="6" fill="#10172A"/><text x="392" y="117" text-anchor="middle" font-family="monospace" font-size="24" fill="#98A2B8">0</text><rect x="368" y="132" width="48" height="40" rx="6" fill="#10172A"/><text x="392" y="161" text-anchor="middle" font-family="monospace" font-size="24" fill="#98A2B8">0</text><rect x="368" y="176" width="48" height="40" rx="6" fill="#10172A"/><text x="392" y="205" text-anchor="middle" font-family="monospace" font-size="24" fill="#98A2B8">0</text><text x="444" y="28" text-anchor="middle" font-family="monospace" font-size="26" font-weight="700" fill="#F3F1EA">G</text><rect x="420" y="44" width="48" height="40" rx="6" fill="#10172A"/><text x="444" y="73" text-anchor="middle" font-family="monospace" font-size="24" fill="#98A2B8">0</text><rect x="420" y="88" width="48" height="40" rx="6" fill="#10172A"/><text x="444" y="117" text-anchor="middle" font-family="monospace" font-size="24" fill="#98A2B8">0</text><rect x="420" y="132" width="48" height="40" rx="6" fill="#2BB3A3"/><text x="444" y="161" text-anchor="middle" font-family="monospace" font-size="24" fill="#10172A">1</text><rect x="420" y="176" width="48" height="40" rx="6" fill="#10172A"/><text x="444" y="205" text-anchor="middle" font-family="monospace" font-size="24" fill="#98A2B8">0</text><text x="20" y="73" text-anchor="middle" font-family="monospace" font-size="26" font-weight="700" fill="#98A2B8">A</text><text x="20" y="117" text-anchor="middle" font-family="monospace" font-size="26" font-weight="700" fill="#98A2B8">C</text><text x="20" y="161" text-anchor="middle" font-family="monospace" font-size="26" font-weight="700" fill="#98A2B8">G</text><text x="20" y="205" text-anchor="middle" font-family="monospace" font-size="26" font-weight="700" fill="#98A2B8">U</text><text x="500" y="140" text-anchor="middle" font-family="monospace" font-size="32" fill="#98A2B8">…</text></svg>
-<p style="position:absolute; left:160px; top:770px; width:536px; font-size:30px; color:#F3F1EA; line-height:1.25; font-family:'JetBrains Mono', 'Courier New', monospace">xᵢ ∈ {0,1}⁴<br>x ∈ ℝ¹⁰¹ˣ⁴</p>
-<p style="position:absolute; left:160px; top:862px; width:536px; font-size:26px; color:#98A2B8; line-height:1.25; ">or learned: 1-D CNN · DNABERT</p>
-<p style="position:absolute; left:832px; top:444px; width:496px; font-size:48px; color:#F2B134; line-height:1.25; font-family:'Space Grotesk', Arial, sans-serif; font-weight:700">2. Classifier</p>
-<svg aria-label="Neural network schematic: inputs x1 to x101, one hidden layer, one output y-hat" width="496" height="230" viewBox="0 0 496 230" style="position:absolute; left:832px; top:520px; width:496px; height:230px"><path d="M90 20 L260 20.0" stroke="#98A2B8" stroke-width="2" opacity="0.6"/><path d="M90 20 L260 67.5" stroke="#98A2B8" stroke-width="2" opacity="0.6"/><path d="M90 20 L260 115.0" stroke="#98A2B8" stroke-width="2" opacity="0.6"/><path d="M90 20 L260 162.5" stroke="#98A2B8" stroke-width="2" opacity="0.6"/><path d="M90 20 L260 210.0" stroke="#98A2B8" stroke-width="2" opacity="0.6"/><path d="M90 75 L260 20.0" stroke="#98A2B8" stroke-width="2" opacity="0.6"/><path d="M90 75 L260 67.5" stroke="#98A2B8" stroke-width="2" opacity="0.6"/><path d="M90 75 L260 115.0" stroke="#98A2B8" stroke-width="2" opacity="0.6"/><path d="M90 75 L260 162.5" stroke="#98A2B8" stroke-width="2" opacity="0.6"/><path d="M90 75 L260 210.0" stroke="#98A2B8" stroke-width="2" opacity="0.6"/><path d="M90 200 L260 20.0" stroke="#98A2B8" stroke-width="2" opacity="0.6"/><path d="M90 200 L260 67.5" stroke="#98A2B8" stroke-width="2" opacity="0.6"/><path d="M90 200 L260 115.0" stroke="#98A2B8" stroke-width="2" opacity="0.6"/><path d="M90 200 L260 162.5" stroke="#98A2B8" stroke-width="2" opacity="0.6"/><path d="M90 200 L260 210.0" stroke="#98A2B8" stroke-width="2" opacity="0.6"/><path d="M260 20.0 L440 115" stroke="#98A2B8" stroke-width="2" opacity="0.6"/><path d="M260 67.5 L440 115" stroke="#98A2B8" stroke-width="2" opacity="0.6"/><path d="M260 115.0 L440 115" stroke="#98A2B8" stroke-width="2" opacity="0.6"/><path d="M260 162.5 L440 115" stroke="#98A2B8" stroke-width="2" opacity="0.6"/><path d="M260 210.0 L440 115" stroke="#98A2B8" stroke-width="2" opacity="0.6"/><circle cx="90" cy="20" r="16" fill="#2BB3A3"/><circle cx="90" cy="75" r="16" fill="#2BB3A3"/><circle cx="90" cy="200" r="16" fill="#2BB3A3"/><circle cx="260" cy="20.0" r="16" fill="#F2B134"/><circle cx="260" cy="67.5" r="16" fill="#F2B134"/><circle cx="260" cy="115.0" r="16" fill="#F2B134"/><circle cx="260" cy="162.5" r="16" fill="#F2B134"/><circle cx="260" cy="210.0" r="16" fill="#F2B134"/><circle cx="440" cy="115" r="20" fill="#FF5A4E"/><text x="40" y="29" text-anchor="middle" font-family="monospace" font-size="26" fill="#F3F1EA">x₁</text><text x="40" y="84" text-anchor="middle" font-family="monospace" font-size="26" fill="#F3F1EA">x₂</text><text x="40" y="209" text-anchor="middle" font-family="monospace" font-size="26" fill="#F3F1EA">x₁₀₁</text><text x="90" y="146" text-anchor="middle" font-family="monospace" font-size="30" fill="#98A2B8">⋮</text><text x="482" y="124" text-anchor="middle" font-family="monospace" font-size="30" font-weight="700" fill="#FF5A4E">ŷ</text></svg>
-<p style="position:absolute; left:832px; top:772px; width:496px; font-size:32px; color:#F3F1EA; line-height:1.25; font-family:'JetBrains Mono', 'Courier New', monospace">ŷ = f(x₁, x₂, …, x₁₀₁)</p>
-<p style="position:absolute; left:832px; top:826px; width:496px; font-size:26px; color:#98A2B8; line-height:1.25; ">f = MLP · random forest ·<br>logistic regression</p>
-<p style="position:absolute; left:1432px; top:500px; width:360px; font-size:88px; color:#10172A; line-height:1.25; font-family:'Space Grotesk', Arial, sans-serif; font-weight:700; text-align:center">m6A?</p>
-<p style="position:absolute; left:1432px; top:680px; width:360px; font-size:36px; color:#10172A; line-height:1.25; font-family:'JetBrains Mono', 'Courier New', monospace; font-weight:700; text-align:center">ŷ &gt; 0.5 → yes<br>ŷ ≤ 0.5 → no</p>
-<p style="position:absolute; left:128px; top:952px; width:1664px; font-size:24px; color:#98A2B8; line-height:1.25; ">Simple models first (one-hot + logistic regression / random forest), then learned embeddings.</p>
-
+<h2 style="position:absolute;left:128px;top:96px;font:700 96px 'Space Grotesk',Arial,sans-serif">Learn to predict. Then explain.</h2>
+<svg viewBox="0 0 1664 650" role="img" aria-label="Sequence encoding feeds a prediction model. Base contributions are then examined to generate regulatory hypotheses, not prove mechanisms." style="position:absolute;left:128px;top:300px;width:1664px;height:650px">
+  <g fill="#1b2440" stroke="#98a2b8" stroke-width="3">
+    <rect x="10" y="115" width="450" height="330" rx="20"/>
+    <rect x="605" y="115" width="450" height="330" rx="20"/>
+    <rect x="1200" y="115" width="450" height="330" rx="20"/>
+  </g>
+  <g fill="none" stroke="#98a2b8" stroke-width="6">
+    <path d="M480 280 H580 M560 260 L580 280 L560 300"/>
+    <path d="M1075 280 H1175 M1155 260 L1175 280 L1155 300"/>
+  </g>
+  <g font-family="Arial,sans-serif" text-anchor="middle" fill="#f3f1ea">
+    <text x="235" y="190" font-size="46">Sequence</text>
+    <text x="235" y="285" font-family="monospace" font-size="40">…UAC DRACH GU…</text>
+    <text x="235" y="375" font-size="29" fill="#98a2b8">101 bases → numbers</text>
+    <text x="830" y="190" font-size="46">Predict</text>
+    <text x="830" y="280" font-size="34">Reported positive</text>
+    <text x="830" y="325" font-size="34">or candidate control?</text>
+    <text x="830" y="395" font-size="27" fill="#98a2b8">Evaluate on held-out genes</text>
+    <text x="1425" y="190" font-size="46" fill="#ff5a4e">Explain</text>
+    <text x="1425" y="400" font-size="30">Which nearby bases matter?</text>
+    <text x="832" y="570" font-size="34">Prediction → base contributions → regulatory hypotheses</text>
+    <text x="832" y="625" font-size="26" fill="#98a2b8">Interpretation generates hypotheses; experiments test mechanisms.</text>
+  </g>
+  <path d="M1270 310 H1580" stroke="#98a2b8" stroke-width="3"/>
+  <g fill="#ff5a4e"><rect x="1290" y="270" width="28" height="40"/><rect x="1335" y="225" width="28" height="85"/><rect x="1515" y="250" width="28" height="60"/></g>
+  <g fill="#98a2b8"><rect x="1380" y="310" width="28" height="35"/><rect x="1425" y="310" width="28" height="20"/><rect x="1470" y="310" width="28" height="45"/></g>
+  <text x="1425" y="100" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" fill="#98a2b8">Illustrative contributions</text>
+</svg>
 </section>
 </div>
-  <div class="hud">Slide 9 / 18 &middot; <code>model</code></div>
-  <details class="notes"><summary>Speaker notes</summary><div>Next, we turn sequences into numbers. We tried one-hot encoding, a convolutional neural network, and the pretrained Nucleotide Transformer. Each model predicts whether a site belongs to our positive group.</div></details>
+  <div class="hud">Slide 11 / 21 &middot; <code>model</code></div>
+  <details class="notes"><summary>Speaker notes</summary><div>Next, we turn sequences into numbers, using one-hot encoding or the pretrained Nucleotide Transformer. We train models to predict the label. Then we examine which nearby bases contribute, to suggest possible regulatory mechanisms.</div></details>
 </section>
 <section id="s-gradcam1" class="slidewrap">
   <div class="stage"><section id="gradcam1" data-transition="fade" style="width:1920px;height:1080px;position:relative;overflow:hidden;transform-origin:top left;transform:scale(calc(var(--slide-w) / 1920px));background:#10172A; color:#F3F1EA; font-family:'IBM Plex Sans', Arial, sans-serif; padding:128px 128px 160px; display:flex; flex-direction:column">
@@ -356,7 +436,7 @@
 
 </section>
 </div>
-  <div class="hud">Slide 10 / 18 &middot; <code>gradcam1</code></div>
+  <div class="hud">Slide 12 / 21 &middot; <code>gradcam1</code></div>
   <details class="notes"><summary>Speaker notes</summary><div>After prediction, we want to understand what the model looks at. Here is an example with a giraffe.</div></details>
 </section>
 <section id="s-gradcam2" class="slidewrap">
@@ -375,7 +455,7 @@
 
 </section>
 </div>
-  <div class="hud">Slide 11 / 18 &middot; <code>gradcam2</code></div>
+  <div class="hud">Slide 13 / 21 &middot; <code>gradcam2</code></div>
   <details class="notes"><summary>Speaker notes</summary><div>A highlight map can show which image regions affect the model's prediction. We want to ask a similar question about RNA.</div></details>
 </section>
 <section id="s-onrna" class="slidewrap">
@@ -396,12 +476,12 @@
 
 </section>
 </div>
-  <div class="hud">Slide 12 / 18 &middot; <code>onrna</code></div>
+  <div class="hud">Slide 14 / 21 &middot; <code>onrna</code></div>
   <details class="notes"><summary>Speaker notes</summary><div>For sequences, we can look for positions that affect the prediction. These colors are an illustration, not our result. We still need to test whether the surrounding regions carry useful information.</div></details>
 </section>
 <section id="s-rbp" class="slidewrap">
   <div class="stage"><section id="rbp" data-transition="fade" style="width:1920px;height:1080px;position:relative;overflow:hidden;transform-origin:top left;transform:scale(calc(var(--slide-w) / 1920px));background:#10172A; color:#F3F1EA; font-family:'IBM Plex Sans', Arial, sans-serif; padding:128px 128px 160px; display:flex; flex-direction:column">
-<h2 style="position:absolute; left:128px; top:96px; width:1400px; font-family:'Space Grotesk', Arial, sans-serif; font-size:96px; font-weight:700; line-height:1.1; color:#F3F1EA">Who reads the highlight?</h2>
+<h2 style="position:absolute; left:128px; top:96px; width:1400px; font-family:'Space Grotesk', Arial, sans-serif; font-size:80px; font-weight:700; line-height:1.1; color:#F3F1EA">Which proteins recognize the pattern?</h2>
 <img src="assets/giraffe_gradcam.png" alt="Small Grad-CAM giraffe heatmap for comparison" style="position:absolute; left:1660px; top:60px; width:132px; height:180px; object-fit:cover; border-radius:12px">
 <svg aria-label="Per-base contribution heatmap over 61 nt of the SCD 3-prime UTR; high scores on the U-rich stretch and the central DRACH (illustrative values)" width="1664" height="140" viewBox="0 0 1664 140" style="position:absolute; left:128px; top:400px; width:1664px; height:140px"><rect x="8" y="0" width="25" height="96" rx="4" fill="#0022FF"/><rect x="35" y="0" width="25" height="96" rx="4" fill="#000DFF"/><rect x="62" y="0" width="25" height="96" rx="4" fill="#004AFF"/><rect x="89" y="0" width="25" height="96" rx="4" fill="#0003FF"/><rect x="116" y="0" width="25" height="96" rx="4" fill="#003CFF"/><rect x="143" y="0" width="25" height="96" rx="4" fill="#0028FF"/><rect x="170" y="0" width="25" height="96" rx="4" fill="#0003FF"/><rect x="197" y="0" width="25" height="96" rx="4" fill="#003CFF"/><rect x="224" y="0" width="25" height="96" rx="4" fill="#0008FF"/><rect x="251" y="0" width="25" height="96" rx="4" fill="#0043FF"/><rect x="278" y="0" width="25" height="96" rx="4" fill="#002CFF"/><rect x="305" y="0" width="25" height="96" rx="4" fill="#0053FF"/><rect x="332" y="0" width="25" height="96" rx="4" fill="#00B6FF"/><rect x="359" y="0" width="25" height="96" rx="4" fill="#3CFFC2"/><rect x="386" y="0" width="25" height="96" rx="4" fill="#51FFAD"/><rect x="413" y="0" width="25" height="96" rx="4" fill="#D9FF25"/><rect x="440" y="0" width="25" height="96" rx="4" fill="#FF7900"/><rect x="467" y="0" width="25" height="96" rx="4" fill="#ED0000"/><rect x="494" y="0" width="25" height="96" rx="4" fill="#E30000"/><rect x="521" y="0" width="25" height="96" rx="4" fill="#F90000"/><rect x="548" y="0" width="25" height="96" rx="4" fill="#EA0000"/><rect x="575" y="0" width="25" height="96" rx="4" fill="#FFC000"/><rect x="602" y="0" width="25" height="96" rx="4" fill="#FFD700"/><rect x="629" y="0" width="25" height="96" rx="4" fill="#66FF98"/><rect x="656" y="0" width="25" height="96" rx="4" fill="#00E8FF"/><rect x="683" y="0" width="25" height="96" rx="4" fill="#0096FF"/><rect x="710" y="0" width="25" height="96" rx="4" fill="#008FFF"/><rect x="737" y="0" width="25" height="96" rx="4" fill="#17FFE7"/><rect x="764" y="0" width="25" height="96" rx="4" fill="#B7FF47"/><rect x="791" y="0" width="25" height="96" rx="4" fill="#C60000"/><rect x="818" y="0" width="25" height="96" rx="4" fill="#7F0000"/><rect x="845" y="0" width="25" height="96" rx="4" fill="#E70000"/><rect x="872" y="0" width="25" height="96" rx="4" fill="#D1FF2D"/><rect x="899" y="0" width="25" height="96" rx="4" fill="#0091FF"/><rect x="926" y="0" width="25" height="96" rx="4" fill="#0023FF"/><rect x="953" y="0" width="25" height="96" rx="4" fill="#0019FF"/><rect x="980" y="0" width="25" height="96" rx="4" fill="#004EFF"/><rect x="1007" y="0" width="25" height="96" rx="4" fill="#002FFF"/><rect x="1034" y="0" width="25" height="96" rx="4" fill="#0021FF"/><rect x="1061" y="0" width="25" height="96" rx="4" fill="#0042FF"/><rect x="1088" y="0" width="25" height="96" rx="4" fill="#0032FF"/><rect x="1115" y="0" width="25" height="96" rx="4" fill="#001FFF"/><rect x="1142" y="0" width="25" height="96" rx="4" fill="#005CFF"/><rect x="1169" y="0" width="25" height="96" rx="4" fill="#0050FF"/><rect x="1196" y="0" width="25" height="96" rx="4" fill="#0018FF"/><rect x="1223" y="0" width="25" height="96" rx="4" fill="#0041FF"/><rect x="1250" y="0" width="25" height="96" rx="4" fill="#003BFF"/><rect x="1277" y="0" width="25" height="96" rx="4" fill="#0066FF"/><rect x="1304" y="0" width="25" height="96" rx="4" fill="#0054FF"/><rect x="1331" y="0" width="25" height="96" rx="4" fill="#001EFF"/><rect x="1358" y="0" width="25" height="96" rx="4" fill="#0072FF"/><rect x="1385" y="0" width="25" height="96" rx="4" fill="#0009FF"/><rect x="1412" y="0" width="25" height="96" rx="4" fill="#002EFF"/><rect x="1439" y="0" width="25" height="96" rx="4" fill="#0057FF"/><rect x="1466" y="0" width="25" height="96" rx="4" fill="#000DFF"/><rect x="1493" y="0" width="25" height="96" rx="4" fill="#0036FF"/><rect x="1520" y="0" width="25" height="96" rx="4" fill="#0000FE"/><rect x="1547" y="0" width="25" height="96" rx="4" fill="#004CFF"/><rect x="1574" y="0" width="25" height="96" rx="4" fill="#0058FF"/><rect x="1601" y="0" width="25" height="96" rx="4" fill="#0041FF"/><rect x="1628" y="0" width="25" height="96" rx="4" fill="#0066FF"/><text x="20.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">U</text><text x="47.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">C</text><text x="74.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">U</text><text x="101.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">U</text><text x="128.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">C</text><text x="155.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">C</text><text x="182.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">C</text><text x="209.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">U</text><text x="236.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">G</text><text x="263.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">A</text><text x="290.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">A</text><text x="317.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">C</text><text x="344.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#10172A">G</text><text x="371.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#10172A">U</text><text x="398.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#10172A">U</text><text x="425.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#10172A">U</text><text x="452.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#10172A">U</text><text x="479.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">C</text><text x="506.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">U</text><text x="533.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">U</text><text x="560.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">C</text><text x="587.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#10172A">U</text><text x="614.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#10172A">U</text><text x="641.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#10172A">U</text><text x="668.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#10172A">C</text><text x="695.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">C</text><text x="722.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">C</text><text x="749.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#10172A">U</text><text x="776.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#10172A">G</text><text x="803.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">G</text><text x="830.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">A</text><text x="857.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">C</text><text x="884.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#10172A">A</text><text x="911.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">G</text><text x="938.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">G</text><text x="965.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">C</text><text x="992.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">A</text><text x="1019.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">G</text><text x="1046.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">C</text><text x="1073.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">C</text><text x="1100.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">U</text><text x="1127.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">C</text><text x="1154.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">C</text><text x="1181.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">U</text><text x="1208.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">U</text><text x="1235.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">U</text><text x="1262.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">G</text><text x="1289.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">U</text><text x="1316.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">G</text><text x="1343.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">U</text><text x="1370.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">G</text><text x="1397.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">U</text><text x="1424.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">A</text><text x="1451.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">U</text><text x="1478.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">U</text><text x="1505.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">C</text><text x="1532.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">A</text><text x="1559.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">G</text><text x="1586.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">A</text><text x="1613.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">G</text><text x="1640.5" y="60" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#F3F1EA">G</text><rect x="760" y="-0" width="141" height="100" rx="6" fill="none" stroke="#F3F1EA" stroke-width="4"/><path d="M359 112 L359 124 L681 124 L681 112" stroke="#2BB3A3" stroke-width="4" fill="none"/><path d="M764 112 L764 124 L897 124 L897 112" stroke="#F3F1EA" stroke-width="4" fill="none"/></svg>
 <p style="position:absolute; left:488px; top:544px; width:320px; font-size:32px; color:#2BB3A3; line-height:1.25; text-align:center; font-weight:700">U-rich</p>
@@ -422,12 +502,12 @@
 
 </section>
 </div>
-  <div class="hud">Slide 13 / 18 &middot; <code>rbp</code></div>
+  <div class="hud">Slide 15 / 21 &middot; <code>rbp</code></div>
   <details class="notes"><summary>Speaker notes</summary><div>If a pattern repeats across held-out genes, we can compare it with known binding motifs and independent protein-binding data. This could suggest which protein helps select the site. A later experiment could change the nearby bases and measure methylation again. That would test the mechanism; a model highlight alone cannot prove it.</div></details>
 </section>
 <section id="s-progress" class="slidewrap">
   <div class="stage"><section class="midterm" aria-label="Model comparison on held-out genes">
-<h2 style="font-size:90px">Best ranking score: <span style="color:#ff5a4e">0.573</span></h2>
+<h2 style="font-size:84px">Can the model learn <span style="color:#ff5a4e">useful signal?</span></h2>
 <p style="position:absolute;left:128px;top:275px;color:#98a2b8;font-size:30px">Five-fold validation · held-out genes · pooled predictions</p>
 <table class="results" style="top:345px;font-size:31px"><thead><tr><th style="width:47%">Model</th><th>Ranking<br>score ↑</th><th>Average<br>precision ↑</th><th>Balanced<br>accuracy ↑</th></tr></thead><tbody>
 <tr><td>One-hot + logistic regression</td><td>0.5645</td><td>0.5566</td><td>0.5415</td></tr>
@@ -438,8 +518,8 @@
 </tbody></table>
 <p class="foot">Ranking score: area under the receiver operating characteristic curve. Chance = 0.50.</p>
 </section></div>
-  <div class="hud">Slide 14 / 18 &middot; <code>progress</code></div>
-  <details class="notes"><summary>Speaker notes</summary><div>We compared five models using the same held-out genes. The ranking score is the area under the receiver operating characteristic curve. Random ranking gives zero point five; our best score is about zero point five seven. The Nucleotide Transformer keeps its pretrained weights unchanged, while we train the classifier. Random Forest has higher average precision, so there is no clear winner.</div></details>
+  <div class="hud">Slide 16 / 21 &middot; <code>progress</code></div>
+  <details class="notes"><summary>Speaker notes</summary><div>We compared five models using the same held-out genes. Random ranking gives zero point five; our best score is about zero point five seven. Random Forest has higher average precision, so there is no clear winner.</div></details>
 </section>
 <section id="s-results" class="slidewrap">
   <div class="stage"><section class="midterm" aria-label="Original positional coefficient map and signed coefficient logo">
@@ -448,8 +528,8 @@
 <img src="assets/positional_coefficient_codes.png" alt="Ambiguity-code summary of mean coefficients at positions minus 10 to plus 10: positive bases and negative bases shown in separate rows. Central DRACH is the known reference motif. Codes summarize signs, not coefficient magnitudes or measured motif enrichment." style="position:absolute;left:110px;top:725px;width:1700px;height:270px;object-fit:contain">
 <p style="position:absolute;left:128px;top:1025px;color:#98a2b8;font-size:22px">M = A/C · K = G/U · S = C/G · W = A/U · B = C/G/U · V = A/C/G</p>
 </section></div>
-  <div class="hud">Slide 15 / 18 &middot; <code>results</code></div>
-  <details class="notes"><summary>Speaker notes</summary><div>This is the original coefficient map. Red pushes toward a reported positive; blue pushes toward a control. Below, ambiguity codes summarize which bases have positive or negative mean weights. They show the sign, not the size. DRACH is the known reference. This gives us a hypothesis about nearby bases, not a confirmed longer motif. Negative weights do not prove that a base prevents methylation.</div></details>
+  <div class="hud">Slide 17 / 21 &middot; <code>results</code></div>
+  <details class="notes"><summary>Speaker notes</summary><div>Red pushes toward a reported positive; blue pushes toward a control. Below, ambiguity codes summarize which bases have positive or negative mean weights. They show the sign, not the size. DRACH is the known reference. This gives us a hypothesis about nearby bases, not a confirmed longer motif. Negative weights do not prove that a base prevents methylation.</div></details>
 </section>
 <section id="s-next" class="slidewrap">
   <div class="stage"><section class="midterm" aria-label="Illustrative RNA structure and proposed features">
@@ -459,8 +539,29 @@
 <p style="position:absolute;left:1270px;top:650px;width:500px;color:#98a2b8;font-size:36px">Sequence alone<br>vs.<br>Sequence + structure</p>
 <p class="foot">Illustration · Proposed tools: RNAfold; RNAComposer for three-dimensional examples.</p>
 </section></div>
-  <div class="hud">Slide 16 / 18 &middot; <code>next</code></div>
-  <details class="notes"><summary>Speaker notes</summary><div>Next, we want to add predicted RNA structure. This image is an illustration. RNAfold can estimate whether bases are paired or exposed. We will compare sequence alone with sequence plus structure using the same folds. RNAComposer could provide three-dimensional examples. These predictions may help the model, but they are not new experimental evidence. Thank you.</div></details>
+  <div class="hud">Slide 18 / 21 &middot; <code>next</code></div>
+  <details class="notes"><summary>Speaker notes</summary><div>Next, we want to add predicted RNA structure. This image is an illustration. RNAfold can estimate whether bases are paired or exposed. We will compare sequence alone with sequence plus structure using the same folds. RNAComposer could provide three-dimensional examples. These predictions may help the model, but they are not new experimental evidence.</div></details>
+</section>
+<section id="s-target" class="slidewrap">
+  <div class="stage"><section class="midterm" aria-label="Long-term hypothesis: test targeted RNA modification blocking">
+<h2 style="font-size:100px">Could we <span style="color:#ff5a4e">block the signal?</span></h2>
+<svg viewBox="0 0 1664 550" role="img" aria-label="Conceptual proposal: find a candidate RNA region, bind it with an antisense oligonucleotide, and test effects on methylation, RNA function, and cell growth. No therapeutic effect is demonstrated." style="position:absolute;left:128px;top:330px;width:1664px;height:550px">
+<g fill="none" stroke="#f3f1ea" stroke-width="6">
+<path d="M45 220H445"/><rect x="180" y="195" width="130" height="50" rx="8" fill="#10172a"/>
+<path d="M530 220H650 M620 190L650 220L620 250"/>
+<path d="M710 260H1110"/>
+<path d="M1170 220H1290 M1260 190L1290 220L1260 250"/>
+<path d="M1410 115H1510 M1430 115V220L1350 350Q1340 375 1370 375H1550Q1580 375 1570 350L1490 220V115"/>
+<path d="M1380 320H1540"/>
+</g>
+<g stroke="#ff5a4e" fill="none" stroke-width="7"><path d="M815 205H1005"/><path d="M830 205V255 M865 205V255 M900 205V255 M935 205V255 M970 205V255"/></g>
+<g fill="#f3f1ea" font-family="IBM Plex Sans,Arial,sans-serif" text-anchor="middle" font-size="43">
+<text x="245" y="440">Find a region</text><text x="910" y="440">Bind the RNA</text><text x="1460" y="440">Test the effect</text>
+</g></svg>
+<p class="foot">Long-term hypothesis · Antisense oligonucleotide · Methylation, RNA function, and cell-growth tests needed</p>
+</section></div>
+  <div class="hud">Slide 19 / 21 &middot; <code>target</code></div>
+  <details class="notes"><summary>Speaker notes</summary><div>If nearby bases help control methylation, an antisense oligonucleotide could bind that region. We would first test methylation, then RNA function and tumor-cell growth. This is a possible future direction, not a result of our project. Thank you.</div></details>
 </section>
 <section id="s-appendix" class="slidewrap">
   <div class="stage"><section id="appendix" data-transition="fade" style="width:1920px;height:1080px;position:relative;overflow:hidden;transform-origin:top left;transform:scale(calc(var(--slide-w) / 1920px));background:#10172A; color:#F3F1EA; font-family:'IBM Plex Sans', Arial, sans-serif; padding:128px 128px 160px; display:flex; flex-direction:column">
@@ -468,7 +569,7 @@
 
 </section>
 </div>
-  <div class="hud">Slide 17 / 18 &middot; <code>appendix</code></div>
+  <div class="hud">Slide 20 / 21 &middot; <code>appendix</code></div>
   <details class="notes"><summary>Speaker notes</summary><div>Backup slides.</div></details>
 </section>
 <section id="s-split" class="slidewrap">
@@ -493,7 +594,7 @@
 </g></svg>
 <p class="foot">Region is a balance check, not a stratification target. Equal gene counts are not enforced. Illustration only.</p>
 </section></div>
-  <div class="hud">Slide 18 / 18 &middot; <code>split</code></div>
+  <div class="hud">Slide 21 / 21 &middot; <code>split</code></div>
   <details class="notes"><summary>Speaker notes</summary><div>Both methods balance positive and candidate-negative labels. Ordinary stratified validation may put sites from the same gene into training and validation. Gene-grouped validation keeps each gene and its pairs together. Region is checked afterward, not used for stratification. Gene counts are not forced to be equal.</div></details>
 </section>
 

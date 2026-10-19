@@ -6,7 +6,7 @@ The deck contains 18 slides. The old Roadmap slide has been removed from this pr
 
 ## Main talk and timing
 
-Use every main slide in order. The [speaker transcript](2026-10-19_speaker_transcript.md) mirrors the deck notes.
+Use every main slide in order. The [speaker transcript](../../slides/beyond_drach/speaker_transcript.md) mirrors the deck notes.
 
 | Slides | Purpose |
 |---|---|

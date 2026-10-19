@@ -1,5 +1,7 @@
 # Midterm speaker transcript — 19 October 2026
 
+Presentation: [Beyond DRACH](index.html).
+
 Plain-English rehearsal script for every main slide, 1–16, in deck order. The same text appears in the speaker-note toggles. Slide 17 is the Appendix divider; slide 18 explains data splitting for questions. Pronunciation is shown as “m6A (m-six A)”; read it once as “m-six A.”
 
 ## Measured complete recording

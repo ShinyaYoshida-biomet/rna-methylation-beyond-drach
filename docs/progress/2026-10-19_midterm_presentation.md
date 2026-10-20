@@ -2,7 +2,7 @@
 
 The course requests a 3–5 minute presentation covering motivation, research question, exact data and inspection, proposed analyses, preliminary results, and next steps.
 
-The deck contains 27 slides. Slides 1–21 form the main talk; slide 22 is the original Appendix divider. Slides 23–26 preserve the two “Where does the model look?” slides, the RNA attribution illustration, and “Which proteins recognize the pattern?” as backups. Slide 27 explains data splitting. “Could we block the signal?” and the old Roadmap slide are removed from this presentation. Slide 1 is the “Beyond DRACH” title slide with both authors and the course identifier. Slide 15 returns to the research question after the recruitment proposal, without names or the course identifier. Slides 12–14 give the writer-inhibition motivation. The permanent project roadmap document is unchanged.
+The deck contains 34 slides. Slides 1–21 form the main talk; slide 22 is the original Appendix divider. Slides 23–29 reuse seven saved notebook figures for questions. Slides 30–33 preserve the two “Where does the model look?” slides, the RNA attribution illustration, and “Which proteins recognize the pattern?” as backups. Slide 34 explains data splitting. “Could we block the signal?” and the old Roadmap slide are removed from this presentation. Slide 1 is the “Beyond DRACH” title slide with both authors and the course identifier. Slide 15 returns to the research question after the recruitment proposal, without names or the course identifier. Slides 12–14 give the writer-inhibition motivation. The permanent project roadmap document is unchanged.
 
 ## Main talk and timing
 
@@ -26,12 +26,15 @@ The upper-right indicator follows seven narrative stages: 1-a Background (slides
 | 12–14 | Writer inhibition, possible broad effects, and the local-recruitment hypothesis |
 | 15 | Research question with four hypothetical peripheral-pattern examples |
 | 16–18 | m6A-Atlas HeLa subset, candidate controls, and model workflow |
-| 19 | Four-model comparison using AUROC and average precision |
-| 20 | Original signed coefficient heatmap and magnitude-scaled ambiguity codes |
+| 19 | Original signed coefficient heatmap and magnitude-scaled ambiguity codes |
+| 20 | Four-model comparison using AUROC and average precision |
 | 21 | Proposed RNA structure representation |
-| 22–27 | Appendix: attribution, protein-recognition hypotheses, and splitting |
+| 22 | Original Appendix divider |
+| 23–25 | Control construction, dataset composition, and observed base frequencies |
+| 26–29 | Neural architecture, motif masking, full model comparison, and logistic probability quality |
+| 30–34 | Original backups: attribution, protein-recognition hypotheses, and splitting |
 
-Native Mac speech measures all main-slide notes at 258.972 seconds (4:19). The complete recording, with twenty two-second pauses, measures 298.972 seconds (4:59). All 21 main slides are included; the Appendix divider and five backup slides are excluded. This is within the course’s 3–5 minute range, but about nineteen seconds beyond the preferred 4:40 limit. This leaves only about one second under the five-minute ceiling. Actual delivery may differ.
+Native Mac speech measures all main-slide notes at 258.972 seconds (4:19). The complete recording, with twenty two-second pauses, measures 298.972 seconds (4:59). All 21 main slides are included; the Appendix divider and twelve backup slides are excluded. This is within the course’s 3–5 minute range, but about nineteen seconds beyond the preferred 4:40 limit. This leaves only about one second under the five-minute ceiling. Actual delivery may differ.
 
 Run `scripts/time_presentation.py` to regenerate speech and per-slide timings from the current deck up to the Appendix divider. Audio stays in the ignored artifacts directory.
 
@@ -41,7 +44,7 @@ The introduction connects epigenetics from Professor Aziz’s course to epitrans
 
 The controls are explained directly: nearby sites matched on gene, strand, region, and exact motif, absent from the downloaded Atlas. Their true methylation status is unknown. There are 1,917 matched pairs after preparation.
 
-The main talk retains sequence contributions as its research goal and the coefficient map as an initial inspection. Appendix slide 26 gives the interpretation path: check whether a model pattern repeats across held-out genes, compare with known binding motifs and independent protein-binding data, then propose a base-changing experiment with a methylation readout. These steps would test a mechanistic hypothesis; an attribution map or motif match alone would not prove it.
+The main talk retains sequence contributions as its research goal and the coefficient map as an initial inspection. Appendix slide 33 gives the interpretation path: check whether a model pattern repeats across held-out genes, compare with known binding motifs and independent protein-binding data, then propose a base-changing experiment with a methylation readout. These steps would test a mechanistic hypothesis; an attribution map or motif match alone would not prove it.
 
 Published background examples (not findings from this dataset): [Patil et al., 2016](https://www.nature.com/articles/nature19342) demonstrated recruitment of the methylation complex by RNA-binding proteins; [Barbieri et al., 2017](https://www.nature.com/articles/nature24678) linked METTL3-dependent translation control to myeloid leukemia. A [site-directed modification-blocking study](https://www.nature.com/articles/s41551-026-01746-z) provides experimental precedent for local RNA targeting, not proof of our proposed RBM15 mechanism or cancer-specific safety.
 
@@ -55,14 +58,30 @@ Slide 11 duplicates the reader-outcomes diagram, uses a thick gold rectangle to 
 
 Slide 9 introduces reader-dependent outcomes before the writer-inhibition motivation. Stabilizing IGF2BP proteins ([Huang et al., 2018](https://www.nature.com/articles/s41556-018-0045-z)) and decay-promoting YTHDF2 ([Wang et al., 2014](https://www.nature.com/articles/nature12730)) are examples behind the two generic reader labels. Protein-output consequences are qualified, and the diagram is biological background, not a result of this project.
 
-Slide 16 is titled “Data from m6A-Atlas”; its displayed counts describe the selected HeLa cohort, not all Atlas records. The source for current metrics is the corrected dataset, saved runs, and [analysis Q&A](2026-10-01_analysis_qa.md). Slide 19 reports pooled gene-grouped AUROC and average precision for four models. Balanced accuracy and the mean-pooled Nucleotide Transformer logistic probe are omitted for presentation clarity; the underlying results remain unchanged. The AUROC column is defined as the area under the receiver operating characteristic curve; random ranking gives 0.50. Pretrained Nucleotide Transformer weights stay unchanged while the downstream classifier trains.
+Slide 16 is titled “Data from m6A-Atlas”; its displayed counts describe the selected HeLa cohort, not all Atlas records. The source for current metrics is the corrected dataset, saved runs, and [analysis Q&A](2026-10-01_analysis_qa.md). Slide 20 reports pooled gene-grouped AUROC and average precision for four models. Balanced accuracy and the mean-pooled Nucleotide Transformer logistic probe are omitted for presentation clarity; the underlying results remain unchanged. The AUROC column is defined as the area under the receiver operating characteristic curve; random ranking gives 0.50. Pretrained Nucleotide Transformer weights stay unchanged while the downstream classifier trains.
 
-Slide 20, “Which nearby bases influence the model?”, reuses the original notebook-04 heatmap unchanged. The ambiguity-code panel summarizes signs of the same mean ordinary-fold logistic coefficients at −10 through +10. Positive and negative rows are separate, and the central DRACH letters are the known reference. Each code’s font size is proportional to its strongest absolute mean coefficient, on one common linear scale across both rows and all flanking positions. Central DRACH stays fixed-size. Individual base magnitudes within a group are still lost. The panel is labeled “Signed model weights—not a discovered motif”; neither size nor sign implies statistical significance, an inferred consensus motif, or causal inhibition. Check fold consistency and correlated features before biological claims. Regenerate the image assets with `scripts/render_presentation_assets.py`.
+Slide 19, “Which nearby bases influence the model?”, reuses the original notebook-04 heatmap unchanged. The ambiguity-code panel summarizes signs of the same mean ordinary-fold logistic coefficients at −10 through +10. Positive and negative rows are separate, and the central DRACH letters are the known reference. Each code’s font size is proportional to its strongest absolute mean coefficient, on one common linear scale across both rows and all flanking positions. Central DRACH stays fixed-size. Individual base magnitudes within a group are still lost. The panel is labeled “Signed model weights—not a discovered motif”; neither size nor sign implies statistical significance, an inferred consensus motif, or causal inhibition. Check fold consistency and correlated features before biological claims. Regenerate the image assets with `scripts/render_presentation_assets.py`.
 
 Slide 21 uses the user-provided Jmol image as an illustration. [RNAfold](https://viennarna.readthedocs.io/en/latest/man/RNAfold.html) can provide secondary structure and pairing probabilities. Per-base unpaired probabilities follow from these, while regional accessibility requires the appropriate calculation. [RNAComposer](https://rnacomposer.cs.put.poznan.pl/help) builds three-dimensional models using secondary-structure information. Predicted structure is a representation derived from sequence, not independent experimental evidence. Transcript/isoform choice and input context must be chosen carefully because the current genomic windows do not all represent mature RNA.
 
+## Notebook figures in the appendix
+
+The seven added backups reuse the original embedded notebook PNGs without rerunning analysis, cropping, recoloring, or changing results. Each has one takeaway and a short speaker note. All twelve appendix backups use potential faculty questions as headlines; the navigation links and transcript headings use the same questions for quick lookup during discussion. All main-slide content and notes are unchanged; these backups do not extend the timed talk.
+
+| Slide | Figure source | Reading boundary |
+|---|---|---|
+| 23 | Notebook 01: construction and nearest eligible control | Candidate controls are not confirmed unmethylated; matching is greedy, not a global optimum. |
+| 24 | Notebook 01: strand, region, exact DRACH, and pairs per gene | Counts describe matched pairs; categories are not additional stratification labels. |
+| 25 | Notebook 03: nucleotide frequencies and their difference | Full-dataset descriptive inspection, not an independently validated functional motif. |
+| 26 | Notebook 04: transformer and attention-classifier forward path | The complete pretrained encoder is used with fixed weights; downstream layers train. |
+| 27 | Notebook 04: full vs. central-DRACH-masked runs | Logistic regression only, with matched folds; not a conclusion about every model. |
+| 28 | Notebook 04: five model families under two split strategies | Ranking and probability quality differ; no established clear winner. |
+| 29 | Notebook 04: ranking, calibration, and probability distributions | Ordinary-fold one-hot logistic run `onehot_logreg__skf5_seed42__420cbc3e`, not the best neural model. |
+
+Notebook-cell/output locations and PNG hashes are recorded in [asset sources](../../slides/beyond_drach/assets/SOURCES.md). The original notebook plot labels and colors are preserved. In the saved model-comparison plot, “NT” means Nucleotide Transformer, “CNN” means convolutional neural network, and “MLP” means multilayer perceptron; the attention model is the downstream trainable classifier, not a fine-tuned encoder. The saved probability plots give AUROC about 0.546 and average precision about 0.540. Their calibration describes reported-positive versus candidate-control labels, not confirmed methylation probabilities in a population.
+
 ## Questions and deliverables
 
-Use appendix slide 27 to explain label stratification and gene grouping. Region distributions are checked afterward, and gene counts are not forced equal.
+Use appendix slide 34 to explain label stratification and gene grouping. Region distributions are checked afterward, and gene counts are not forced equal.
 
 The separate progress report is due 24 October: 3–5 pages, at most 1,500 words and five figures excluding references. It requires title, abstract, introduction, methods, preliminary results, conclusion/next steps, and references. This slide update does not create that report or the later 500–1,000-word peer reviews.

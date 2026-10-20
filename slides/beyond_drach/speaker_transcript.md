@@ -2,11 +2,11 @@
 
 Presentation: [Beyond DRACH](index.html).
 
-Plain-English rehearsal script for main slides 1–21, in deck order. The same text appears in the speaker-note toggles. Slide 22 is the Appendix divider; slides 23–29 reuse seven saved notebook figures. Slides 30–33 retain the attribution and protein-recognition explanations, and slide 34 explains data splitting. Appendix notes are for questions, not the timed main talk. Pronunciation is shown as “m6A (m-six A)”; read it once as “m-six A.”
+Plain-English rehearsal script for main slides 1–21, in deck order. The same text appears in the speaker-note toggles. Slide 22 is the Appendix divider; slides 23–26 and 28–30 reuse seven saved notebook figures. Slide 27 expands the complete transformer-to-classifier network. Slides 31–34 retain the attribution and protein-recognition explanations, and slide 35 explains data splitting. Appendix notes are for questions, not the timed main talk. Pronunciation is shown as “m6A (m-six A)”; read it once as “m-six A.”
 
 ## Measured complete recording
 
-The 586-word main talk was synthesized with macOS Samantha at 145 words per minute. Speech totals 258.972 seconds (4 minutes 19 seconds). With twenty recorded two-second slide-change pauses, the complete recording measures 298.972 seconds (4 minutes 59 seconds). All 21 main slides are included; the Appendix divider and twelve backup slides are excluded. This is within the course’s 3–5 minute range, but about nineteen seconds beyond the preferred 4-minute-40-second limit. This leaves only about one second under the five-minute ceiling. Actual delivery may differ. The existing rehearsal recording uses the earlier order of slides 19–20.
+The 586-word main talk was synthesized with macOS Samantha at 145 words per minute. Speech totals 258.972 seconds (4 minutes 19 seconds). With twenty recorded two-second slide-change pauses, the complete recording measures 298.972 seconds (4 minutes 59 seconds). All 21 main slides are included; the Appendix divider and thirteen backup slides are excluded. This is within the course’s 3–5 minute range, but about nineteen seconds beyond the preferred 4-minute-40-second limit. This leaves only about one second under the five-minute ceiling. Actual delivery may differ. The existing rehearsal recording uses the earlier order of slides 19–20.
 
 The complete audio is `artifacts/presentation_rehearsal/2026-10-19/rehearsal_with_pauses.wav`; the speech-only audio is `speech.wav` in the same directory. Per-slide timing is recorded in `timing.json`.
 
@@ -120,35 +120,39 @@ The first two panels show how often each base appears around positive and contro
 
 We use the complete pretrained Nucleotide Transformer encoder, not just its input embeddings. It gives one contextual vector per token. Its weights stay fixed; the position and projection layers, attention pooling, and downstream multilayer perceptron train within each training fold. Attention pooling learns how to combine the token vectors, rather than simply averaging them.
 
-## Slide 27 — Does prediction rely on DRACH alone? (Appendix, questions only)
+## Slide 27 — How does the transformer predict m6A? (Appendix, questions only)
+
+We use more than the tokenizer. The full pretrained Nucleotide Transformer turns each sequence into 22 contextual token vectors, with 512 values each. Its weights stay unchanged. Follow the arrows: our added network learns positions, projects the vectors, and combines them using learned attention. A separate multilayer perceptron then gives one score, converted to a probability. Only the added network learns from our labels. The probability separates reported positives from candidate controls; attention weights alone are not a biological explanation.
+
+## Slide 28 — Does prediction rely on DRACH alone? (Appendix, questions only)
 
 Here we compare logistic regression with and without the central five bases, using the same folds. The ranking scores change only slightly. This does not prove that surrounding bases control methylation, or that other models behave the same way. Gene grouping also removes shared genes and separated pairs across training and validation; similar sequences still need a separate check.
 
-## Slide 28 — Which model performs best? (Appendix, questions only)
+## Slide 29 — Which model performs best? (Appendix, questions only)
 
 This is the full comparison, including the simpler transformer model omitted from the main table. All models use the same outer folds for a given splitting strategy. The transformer with a neural classifier has the highest gene-grouped AUROC, while random forest has the highest average precision. The differences are modest, so we do not yet claim a clear winner. The probability losses are compared with a constant prediction of one half.
 
-## Slide 29 — Are the predicted probabilities reliable? (Appendix, questions only)
+## Slide 30 — Are the predicted probabilities reliable? (Appendix, questions only)
 
 These plots are for ordinary-fold one-hot logistic regression, not the best neural model. Its ranking is slightly above chance, but its probability losses are worse than always predicting one half. The calibration panel compares predicted probabilities with observed positive fractions. These are probabilities for our reported-positive versus candidate-control labels, not confirmed biological methylation probabilities.
 
-## Slide 30 — How can you explain a prediction? (Appendix, questions only)
+## Slide 31 — How can you explain a prediction? (Appendix, questions only)
 
 After prediction, we want to understand what the model looks at. Here is an example with a giraffe.
 
-## Slide 31 — What can a highlight map show? (Appendix, questions only)
+## Slide 32 — What can a highlight map show? (Appendix, questions only)
 
 A highlight map can show which image regions affect the model's prediction. We want to ask a similar question about RNA.
 
-## Slide 32 — How would you explain RNA predictions? (Appendix, questions only)
+## Slide 33 — How would you explain RNA predictions? (Appendix, questions only)
 
 For sequences, we can look for positions that affect the prediction. These colors are an illustration, not our result. We still need to test whether the surrounding regions carry useful information.
 
-## Slide 33 — How can we test the mechanism? (Appendix, questions only)
+## Slide 34 — How can we test the mechanism? (Appendix, questions only)
 
 If a pattern repeats across held-out genes, we can compare it with known binding motifs and independent protein-binding data. This could suggest which protein helps select the site. A later experiment could change the nearby bases and measure methylation again. That would test the mechanism; a model highlight alone cannot prove it.
 
-## Slide 34 — Can a gene appear in both sets? (Appendix, questions only)
+## Slide 35 — Can a gene appear in both sets? (Appendix, questions only)
 
 Both methods balance positive and candidate-negative labels. Ordinary stratified validation may put sites from the same gene into training and validation. Gene-grouped validation keeps each gene and its pairs together. Region is checked afterward, not used for stratification. Gene counts are not forced to be equal.
 

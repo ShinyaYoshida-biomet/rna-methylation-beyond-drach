@@ -2,7 +2,7 @@
 
 The course requests a 3–5 minute presentation covering motivation, research question, exact data and inspection, proposed analyses, preliminary results, and next steps.
 
-The deck contains 34 slides. Slides 1–21 form the main talk; slide 22 is the original Appendix divider. Slides 23–29 reuse seven saved notebook figures for questions. Slides 30–33 preserve the two “Where does the model look?” slides, the RNA attribution illustration, and “Which proteins recognize the pattern?” as backups. Slide 34 explains data splitting. “Could we block the signal?” and the old Roadmap slide are removed from this presentation. Slide 1 is the “Beyond DRACH” title slide with both authors and the course identifier. Slide 15 returns to the research question after the recruitment proposal, without names or the course identifier. Slides 12–14 give the writer-inhibition motivation. The permanent project roadmap document is unchanged.
+The deck contains 35 slides. Slides 1–21 form the main talk; slide 22 is the original Appendix divider. Slides 23–26 and 28–30 reuse seven saved notebook figures for questions; slide 27 adds a readable full-network diagram. Slides 31–34 preserve the two “Where does the model look?” slides, the RNA attribution illustration, and “Which proteins recognize the pattern?” as backups. Slide 35 explains data splitting. “Could we block the signal?” and the old Roadmap slide are removed from this presentation. Slide 1 is the “Beyond DRACH” title slide with both authors and the course identifier. Slide 15 returns to the research question after the recruitment proposal, without names or the course identifier. Slides 12–14 give the writer-inhibition motivation. The permanent project roadmap document is unchanged.
 
 ## Main talk and timing
 
@@ -31,10 +31,10 @@ The upper-right indicator follows seven narrative stages: 1-a Background (slides
 | 21 | Proposed RNA structure representation |
 | 22 | Original Appendix divider |
 | 23–25 | Control construction, dataset composition, and observed base frequencies |
-| 26–29 | Neural architecture, motif masking, full model comparison, and logistic probability quality |
-| 30–34 | Original backups: attribution, protein-recognition hypotheses, and splitting |
+| 26–30 | Neural architecture overview and full-network diagram, motif masking, full model comparison, and logistic probability quality |
+| 31–35 | Original backups: attribution, protein-recognition hypotheses, and splitting |
 
-Native Mac speech measures all main-slide notes at 258.972 seconds (4:19). The complete recording, with twenty two-second pauses, measures 298.972 seconds (4:59). All 21 main slides are included; the Appendix divider and twelve backup slides are excluded. This is within the course’s 3–5 minute range, but about nineteen seconds beyond the preferred 4:40 limit. This leaves only about one second under the five-minute ceiling. Actual delivery may differ.
+Native Mac speech measures all main-slide notes at 258.972 seconds (4:19). The complete recording, with twenty two-second pauses, measures 298.972 seconds (4:59). All 21 main slides are included; the Appendix divider and thirteen backup slides are excluded. This is within the course’s 3–5 minute range, but about nineteen seconds beyond the preferred 4:40 limit. This leaves only about one second under the five-minute ceiling. Actual delivery may differ.
 
 Run `scripts/time_presentation.py` to regenerate speech and per-slide timings from the current deck up to the Appendix divider. Audio stays in the ignored artifacts directory.
 
@@ -44,7 +44,7 @@ The introduction connects epigenetics from Professor Aziz’s course to epitrans
 
 The controls are explained directly: nearby sites matched on gene, strand, region, and exact motif, absent from the downloaded Atlas. Their true methylation status is unknown. There are 1,917 matched pairs after preparation.
 
-The main talk retains sequence contributions as its research goal and the coefficient map as an initial inspection. Appendix slide 33 gives the interpretation path: check whether a model pattern repeats across held-out genes, compare with known binding motifs and independent protein-binding data, then propose a base-changing experiment with a methylation readout. These steps would test a mechanistic hypothesis; an attribution map or motif match alone would not prove it.
+The main talk retains sequence contributions as its research goal and the coefficient map as an initial inspection. Appendix slide 34 gives the interpretation path: check whether a model pattern repeats across held-out genes, compare with known binding motifs and independent protein-binding data, then propose a base-changing experiment with a methylation readout. These steps would test a mechanistic hypothesis; an attribution map or motif match alone would not prove it.
 
 Published background examples (not findings from this dataset): [Patil et al., 2016](https://www.nature.com/articles/nature19342) demonstrated recruitment of the methylation complex by RNA-binding proteins; [Barbieri et al., 2017](https://www.nature.com/articles/nature24678) linked METTL3-dependent translation control to myeloid leukemia. A [site-directed modification-blocking study](https://www.nature.com/articles/s41551-026-01746-z) provides experimental precedent for local RNA targeting, not proof of our proposed RBM15 mechanism or cancer-specific safety.
 
@@ -66,7 +66,7 @@ Slide 21 uses the user-provided Jmol image as an illustration. [RNAfold](https:/
 
 ## Notebook figures in the appendix
 
-The seven added backups reuse the original embedded notebook PNGs without rerunning analysis, cropping, recoloring, or changing results. Each has one takeaway and a short speaker note. All twelve appendix backups use potential faculty questions as headlines; the navigation links and transcript headings use the same questions for quick lookup during discussion. All main-slide content and notes are unchanged; these backups do not extend the timed talk.
+The seven added backups reuse the original embedded notebook PNGs without rerunning analysis, cropping, recoloring, or changing results. Each has one takeaway and a short speaker note. All thirteen appendix backups use potential faculty questions as headlines; the navigation links and transcript headings use the same questions for quick lookup during discussion. All main-slide content and notes are unchanged; these backups do not extend the timed talk.
 
 | Slide | Figure source | Reading boundary |
 |---|---|---|
@@ -74,14 +74,17 @@ The seven added backups reuse the original embedded notebook PNGs without rerunn
 | 24 | Notebook 01: strand, region, exact DRACH, and pairs per gene | Counts describe matched pairs; categories are not additional stratification labels. |
 | 25 | Notebook 03: nucleotide frequencies and their difference | Full-dataset descriptive inspection, not an independently validated functional motif. |
 | 26 | Notebook 04: transformer and attention-classifier forward path | The complete pretrained encoder is used with fixed weights; downstream layers train. |
-| 27 | Notebook 04: full vs. central-DRACH-masked runs | Logistic regression only, with matched folds; not a conclusion about every model. |
-| 28 | Notebook 04: five model families under two split strategies | Ranking and probability quality differ; no established clear winner. |
-| 29 | Notebook 04: ranking, calibration, and probability distributions | Ordinary-fold one-hot logistic run `onehot_logreg__skf5_seed42__420cbc3e`, not the best neural model. |
+| 27 | Presentation-native vector diagram checked against the embedding and training code | Complete pretrained encoder plus our trainable classifier; not tokenizer-only inference. |
+| 28 | Notebook 04: full vs. central-DRACH-masked runs | Logistic regression only, with matched folds; not a conclusion about every model. |
+| 29 | Notebook 04: five model families under two split strategies | Ranking and probability quality differ; no established clear winner. |
+| 30 | Notebook 04: ranking, calibration, and probability distributions | Ordinary-fold one-hot logistic run `onehot_logreg__skf5_seed42__420cbc3e`, not the best neural model. |
+
+Slide 27 expands the same network without replacing notebook 04’s original overview on slide 26. Arrows run left-to-right across the top, then right-to-left across the bottom. The official tokenizer produces 22 IDs for a 101-base sequence. The full encoder’s final hidden states—not its vocabulary-prediction logits—supply the 22 × 512 vectors. The added head applies learned positions, layer normalization, a 512 → 128 projection with GELU and dropout, masked softmax attention and weighted summation, then layer normalization and a 128 → 64 → 1 multilayer perceptron with GELU and dropout. Sigmoid converts the logit to a label probability. Dropout is 0.2 during training and disabled for inference. Only the added head trains, with checkpoint selection inside each outer-training fold; the encoder remains fixed. Dimensions omit the batch axis. This diagram explains the gene-grouped model reporting AUROC 0.5734 and average precision 0.5523; it is not a new experiment or biological attribution result.
 
 Notebook-cell/output locations and PNG hashes are recorded in [asset sources](../../slides/beyond_drach/assets/SOURCES.md). The original notebook plot labels and colors are preserved. In the saved model-comparison plot, “NT” means Nucleotide Transformer, “CNN” means convolutional neural network, and “MLP” means multilayer perceptron; the attention model is the downstream trainable classifier, not a fine-tuned encoder. The saved probability plots give AUROC about 0.546 and average precision about 0.540. Their calibration describes reported-positive versus candidate-control labels, not confirmed methylation probabilities in a population.
 
 ## Questions and deliverables
 
-Use appendix slide 34 to explain label stratification and gene grouping. Region distributions are checked afterward, and gene counts are not forced equal.
+Use appendix slide 35 to explain label stratification and gene grouping. Region distributions are checked afterward, and gene counts are not forced equal.
 
 The separate progress report is due 24 October: 3–5 pages, at most 1,500 words and five figures excluding references. It requires title, abstract, introduction, methods, preliminary results, conclusion/next steps, and references. This slide update does not create that report or the later 500–1,000-word peer reviews.

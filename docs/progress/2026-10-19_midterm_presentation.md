@@ -8,6 +8,8 @@ The deck contains 27 slides. Slides 1–21 form the main talk; slide 22 is the o
 
 Use every main slide in order. The [speaker transcript](../../slides/beyond_drach/speaker_transcript.md) mirrors the deck notes.
 
+Press Enter or left-click the slide/background to advance. Links, text selection, and speaker-note controls remain interactive. Navigation stops at the last slide instead of wrapping around.
+
 | Slides | Purpose |
 |---|---|
 | 1 | Project title and authors |

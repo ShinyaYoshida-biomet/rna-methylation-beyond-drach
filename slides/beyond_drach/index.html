@@ -787,13 +787,56 @@
 
 </div>
 <script>
+  const deck = document.getElementById('deck');
+  const slides = Array.from(deck.querySelectorAll(':scope > .slidewrap'));
+  const interactiveElements = 'a, button, input, textarea, select, summary, details, [contenteditable]:not([contenteditable="false"]), [role="button"], [role="link"], [role="textbox"]';
+
+  function isInteractive(target) {
+    return target instanceof Element && Boolean(target.closest(interactiveElements));
+  }
+
+  function currentSlideIndex() {
+    let nearestIndex = 0;
+    let nearestDistance = Infinity;
+    slides.forEach((slide, index) => {
+      const distance = Math.abs(slide.offsetLeft - deck.offsetLeft - deck.scrollLeft);
+      if (distance < nearestDistance) {
+        nearestIndex = index;
+        nearestDistance = distance;
+      }
+    });
+    return nearestIndex;
+  }
+
+  function advanceSlide() {
+    const next = slides[currentSlideIndex() + 1];
+    if (!next) return;
+    deck.scrollTo({left: next.offsetLeft - deck.offsetLeft, behavior: 'instant'});
+    location.hash = next.id;
+  }
+
   function showLinkedSlide() {
     const target = document.getElementById(location.hash.slice(1));
-    const deck = document.getElementById('deck');
-    if (target && target.classList.contains('slidewrap')) {
+    if (slides.includes(target)) {
       deck.scrollTo({left: target.offsetLeft - deck.offsetLeft, behavior: 'instant'});
     }
   }
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' || event.repeat || event.isComposing || event.defaultPrevented ||
+        event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || isInteractive(event.target)) return;
+    event.preventDefault();
+    advanceSlide();
+  });
+
+  deck.addEventListener('click', (event) => {
+    if (event.button !== 0 || event.detail > 1 || event.defaultPrevented ||
+        event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || isInteractive(event.target)) return;
+    const selection = window.getSelection();
+    if (selection && !selection.isCollapsed) return;
+    advanceSlide();
+  });
+
   window.addEventListener('load', showLinkedSlide);
   window.addEventListener('hashchange', showLinkedSlide);
 </script>

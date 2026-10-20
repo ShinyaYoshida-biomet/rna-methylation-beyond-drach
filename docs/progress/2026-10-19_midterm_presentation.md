@@ -10,6 +10,8 @@ Use every main slide in order. The [speaker transcript](../../slides/beyond_drac
 
 Press Enter or left-click the slide/background to advance. Links, text selection, and speaker-note controls remain interactive. Navigation stops at the last slide instead of wrapping around.
 
+The upper-right indicator follows seven narrative stages: 1-a Background (slides 2–9), 1-b Motivation (10–14), 2 Research question (15), 3 Data (16–17), 4 Analysis (18), 5 Preliminary results (19–20), and 6 Next steps (21). Only the current dot uses the accent color; the label and other dots stay muted. The title and appendix slides omit the indicator.
+
 | Slides | Purpose |
 |---|---|
 | 1 | Project title and authors |

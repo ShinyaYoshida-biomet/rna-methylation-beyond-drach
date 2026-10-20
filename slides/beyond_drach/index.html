@@ -45,6 +45,15 @@
     overflow:hidden; border-radius:10px;
     box-shadow:0 10px 60px rgba(0,0,0,.6); flex-shrink:0;
   }
+  .narrative-progress {
+    position:absolute; top:32px; right:128px; z-index:3;
+    display:flex; align-items:center; gap:24px;
+    color:#98a2b8; font:400 30px/1.25 'IBM Plex Sans',Arial,sans-serif;
+    white-space:nowrap; pointer-events:none; user-select:none;
+  }
+  .narrative-dots { display:flex; align-items:center; gap:12px; }
+  .narrative-dot { display:block; width:16px; height:16px; border:2px solid #697389; border-radius:50%; }
+  .narrative-dot.is-current { background:#ff5a4e; border-color:#ff5a4e; }
   .hud {
     font: 12px/1.4 'JetBrains Mono', monospace; color:#5a6275;
   }
@@ -109,6 +118,7 @@
 </section>
 <section id="s-epigenetics" class="slidewrap">
   <div class="stage"><section class="midterm" aria-label="Epigenetics introduction, with a dotted placeholder for the RNA illustration revealed next">
+  <div class="narrative-progress" data-narrative-stage="background" role="img" aria-label="Narrative progress: 1-a Background, stage 1 of 7"><span>1-a Background</span><span class="narrative-dots" aria-hidden="true"><span class="narrative-dot is-current"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span></span></div>
 <h2 style="left:100px;top:112px;width:780px;text-align:center;font-size:80px">Epigenetics</h2>
 <svg viewBox="0 0 1920 1080" aria-hidden="true" style="position:absolute;inset:0;width:1920px;height:1080px"><path d="M960 135 V960" stroke="#98a2b8" stroke-width="4" stroke-dasharray="2 20" stroke-linecap="round" opacity=".65"/></svg>
 <div style="position:absolute;left:100px;top:260px;width:780px;height:535px;background:white;border-radius:12px;overflow:hidden"><svg viewBox="1340 765 780 465" role="img" aria-label="NIH illustration, cropped to the histone-modification panel: DNA wraps around histones with exposed tails and chemical tags. Displayed in grayscale; original source retained." style="position:absolute;left:0;top:35px;width:780px;height:465px;overflow:hidden;filter:grayscale(1)"><image href="assets/epigenetic_mechanisms_nih.png" width="2187" height="1488"/></svg></div>
@@ -120,6 +130,7 @@
 </section>
 <section id="s-tagged" class="slidewrap">
   <div class="stage"><section class="midterm" aria-label="Chemical modifications on chromatin and RNA">
+  <div class="narrative-progress" data-narrative-stage="background" role="img" aria-label="Narrative progress: 1-a Background, stage 1 of 7"><span>1-a Background</span><span class="narrative-dots" aria-hidden="true"><span class="narrative-dot is-current"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span></span></div>
 <h2 style="left:100px;top:112px;width:780px;text-align:center;font-size:80px">Epigenetics</h2>
 <h2 style="left:1010px;top:112px;width:810px;text-align:center;font-size:74px">Epitranscriptomics</h2>
 <svg viewBox="0 0 1920 1080" aria-hidden="true" style="position:absolute;inset:0;width:1920px;height:1080px"><path d="M960 135 V960" stroke="#98a2b8" stroke-width="4" stroke-dasharray="2 20" stroke-linecap="round" opacity=".65"/></svg>
@@ -133,6 +144,7 @@
 </section>
 <section id="s-mrna-highlight" class="slidewrap">
   <div class="stage"><section class="midterm" aria-label="Epigenetics and epitranscriptomics, with the mRNA strand highlighted">
+  <div class="narrative-progress" data-narrative-stage="background" role="img" aria-label="Narrative progress: 1-a Background, stage 1 of 7"><span>1-a Background</span><span class="narrative-dots" aria-hidden="true"><span class="narrative-dot is-current"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span></span></div>
 <h2 style="left:100px;top:112px;width:780px;text-align:center;font-size:80px">Epigenetics</h2>
 <h2 style="left:1010px;top:112px;width:810px;text-align:center;font-size:74px">Epitranscriptomics</h2>
 <svg viewBox="0 0 1920 1080" aria-hidden="true" style="position:absolute;inset:0;width:1920px;height:1080px"><path d="M960 135 V960" stroke="#98a2b8" stroke-width="4" stroke-dasharray="2 20" stroke-linecap="round" opacity=".65"/></svg>
@@ -147,6 +159,7 @@
 </section>
 <section id="s-m6a" class="slidewrap">
   <div class="stage"><section class="midterm" aria-label="m6A: one modified adenosine within an RNA sequence">
+  <div class="narrative-progress" data-narrative-stage="background" role="img" aria-label="Narrative progress: 1-a Background, stage 1 of 7"><span>1-a Background</span><span class="narrative-dots" aria-hidden="true"><span class="narrative-dot is-current"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span></span></div>
 <h2 style="left:128px;top:96px;width:1664px;font-size:96px;line-height:1.1">What is mRNA methylation?</h2>
 <svg viewBox="0 0 1920 1080" role="img" aria-label="Illustrative RNA sequence C U A G C runs from 5 prime to 3 prime. A dashed enlargement callout links the central A to its N6-methylated adenine base portion. Only the methyl group is highlighted. The ribose and phosphate details are omitted, and the callout is not a chemical bond." style="position:absolute;inset:0;width:1920px;height:1080px">
   <!-- Enlarged base portion: the ribose/phosphate context is deliberately omitted. -->
@@ -181,6 +194,7 @@
 </section>
 <section id="s-methylation" class="slidewrap">
   <div class="stage"><section id="methylation" data-transition="fade" style="width:1920px;height:1080px;position:relative;overflow:hidden;transform-origin:top left;transform:scale(calc(var(--slide-w) / 1920px));background:#10172a">
+  <div class="narrative-progress" data-narrative-stage="background" role="img" aria-label="Narrative progress: 1-a Background, stage 1 of 7"><span>1-a Background</span><span class="narrative-dots" aria-hidden="true"><span class="narrative-dot is-current"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span></span></div>
   <h2 style="position:absolute; top:96px; left:128px; width:1664px; font-family:'Space Grotesk', Arial, sans-serif; font-size:96px; font-weight:700; line-height:1.1; color:#f3f1ea">How does mRNA get methylated?</h2>
   <svg xmlns="http://www.w3.org/2000/svg" aria-label="RNA strand with a U-rich region bound by RBM15, which recruits WTAP/ZC3H13 and METTL3/14 to methylate a DRACH site" viewBox="0 0 1920 1080" style="position:absolute; top:0; left:0; width:1920px; height:1080px">
 <path d="M110 760 L1810 760" stroke="#F3F1EA" stroke-width="6" fill="none"/>
@@ -222,6 +236,7 @@
 </section>
 <section id="s-drach" class="slidewrap">
   <div class="stage"><section id="drach" data-transition="fade" style="width:1920px;height:1080px;position:relative;overflow:hidden;transform-origin:top left;transform:scale(calc(var(--slide-w) / 1920px));background:#10172a">
+  <div class="narrative-progress" data-narrative-stage="background" role="img" aria-label="Narrative progress: 1-a Background, stage 1 of 7"><span>1-a Background</span><span class="narrative-dots" aria-hidden="true"><span class="narrative-dot is-current"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span></span></div>
   <h2 style="position:absolute; top:96px; left:128px; width:1664px; font-family:'Space Grotesk', Arial, sans-serif; font-size:96px; font-weight:700; line-height:1.1; color:#f3f1ea">DRACH is a wildcard.</h2>
   <p style="position:absolute; top:300px; left:128px; width:184px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:160px; font-weight:700; line-height:1.1; text-align:center; color:#ff5a4e">D</p>
   <p style="position:absolute; top:540px; left:128px; width:184px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:64px; font-weight:700; line-height:1.35; text-align:center; color:#2bb3a3">A<br>G<br>U</p>
@@ -248,6 +263,7 @@
 </section>
 <section id="s-fate" class="slidewrap">
   <div class="stage"><section id="fate" data-transition="fade" style="width:1920px;height:1080px;position:relative;overflow:hidden;transform-origin:top left;transform:scale(calc(var(--slide-w) / 1920px));background:#10172a">
+  <div class="narrative-progress" data-narrative-stage="background" role="img" aria-label="Narrative progress: 1-a Background, stage 1 of 7"><span>1-a Background</span><span class="narrative-dots" aria-hidden="true"><span class="narrative-dot is-current"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span></span></div>
   <h2 style="position:absolute; top:96px; left:128px; width:1664px; font-family:'Space Grotesk', Arial, sans-serif; font-size:88px; font-weight:700; line-height:1.1; color:#f3f1ea">Not every DRACH site is methylated.</h2>
   <svg xmlns="http://www.w3.org/2000/svg" aria-label="Illustrative RNA with three DRACH motifs: only one central adenosine is shown methylated. Protein components are deliberately blurred and de-emphasized. This is a schematic, not measured data." viewBox="0 0 1920 1080" style="position:absolute; top:0; left:0; width:1920px; height:1080px">
 <path d="M110 760 L1810 760" stroke="#F3F1EA" stroke-width="6" fill="none"/>
@@ -288,6 +304,7 @@
 </section>
 <section id="s-reader-outcomes" class="slidewrap">
   <div class="stage"><section class="midterm" aria-label="Reader-dependent examples of m6A effects on RNA lifetime">
+  <div class="narrative-progress" data-narrative-stage="background" role="img" aria-label="Narrative progress: 1-a Background, stage 1 of 7"><span>1-a Background</span><span class="narrative-dots" aria-hidden="true"><span class="narrative-dot is-current"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span></span></div>
 <h2 style="left:128px;top:96px;width:1664px;font-size:64px;line-height:1.1">What does being methylated mean for the RNA?<br>It depends:</h2>
 <svg viewBox="0 0 1920 1080" role="img" aria-label="An m6A mark on DRACH can be recognized by different reader proteins. One example promotes RNA persistence; another promotes RNA breakdown. Protein output may change, depending on reader and cellular context. This is biological background, not an experimental result." style="position:absolute;inset:0;width:1920px;height:1080px">
 <defs>
@@ -323,6 +340,7 @@
 </section>
 <section id="s-disease-bridge" class="slidewrap">
   <div class="stage"><section class="midterm" aria-label="Incomplete site-selection knowledge alongside documented disease relevance">
+  <div class="narrative-progress" data-narrative-stage="motivation" role="img" aria-label="Narrative progress: 1-b Motivation, stage 2 of 7"><span>1-b Motivation</span><span class="narrative-dots" aria-hidden="true"><span class="narrative-dot"></span><span class="narrative-dot is-current"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span></span></div>
 <h2 style="left:128px;top:96px;width:1664px;font-size:92px;line-height:1.15">Not fully understood.<br>Already <span style="color:#ff5a4e">important in disease.</span></h2>
 <svg viewBox="0 0 780 500" role="img" aria-label="An RNA strand carries an m6A mark at DRACH. A large question mark over the surrounding sequence represents incomplete understanding of site-selection rules, not absence of all mechanistic knowledge." style="position:absolute;left:128px;top:390px;width:780px;height:500px">
 <path d="M30 300 H750" fill="none" stroke="#f3f1ea" stroke-width="6"/>
@@ -347,6 +365,7 @@
 </section>
 <section id="s-cancer-reader-outcomes" class="slidewrap">
   <div class="stage"><section class="midterm" aria-label="Cancer can exploit reader-dependent RNA stabilization; published background">
+  <div class="narrative-progress" data-narrative-stage="motivation" role="img" aria-label="Narrative progress: 1-b Motivation, stage 2 of 7"><span>1-b Motivation</span><span class="narrative-dots" aria-hidden="true"><span class="narrative-dot"></span><span class="narrative-dot is-current"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span></span></div>
 <img src="assets/cancer_cell_bg.jpg" alt="" style="position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover">
 <div style="position:absolute;inset:0;background:#0a0e1cb8"></div>
 <h2 style="left:128px;top:96px;width:1664px;font-size:96px;line-height:1.1">Cancer can exploit this system.</h2>
@@ -385,6 +404,7 @@
 </section>
 <section id="s-shared-writer" class="slidewrap">
   <div class="stage"><section class="midterm" aria-label="The same METTL3 and METTL14 writer complex has functions in both healthy and tumor cells. Arrows indicate shared biological roles, not movement of one enzyme between cells. The same cross as on the following slide overlays the METTL3/14 complex to indicate inhibition.">
+  <div class="narrative-progress" data-narrative-stage="motivation" role="img" aria-label="Narrative progress: 1-b Motivation, stage 2 of 7"><span>1-b Motivation</span><span class="narrative-dots" aria-hidden="true"><span class="narrative-dot"></span><span class="narrative-dot is-current"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span></span></div>
 <h2 style="left:128px;top:96px;width:1664px;font-size:96px;line-height:1.1">What current medicine does.</h2>
 <p style="position:absolute;left:128px;top:225px;font-size:26px;color:#98a2b8">Investigational METTL3 inhibitors</p>
 <svg viewBox="0 0 1920 1080" role="img" aria-label="The same METTL3 and METTL14 writer complex has functions in both healthy and tumor cells. Arrows indicate shared biological roles, not movement of one enzyme between cells. Healthy and tumor cells are distinguished by a legend, not outcome claims." style="position:absolute;inset:0;width:1920px;height:1080px">
@@ -419,6 +439,7 @@
 </section>
 <section id="s-blocked-writer" class="slidewrap">
   <div class="stage"><section class="midterm" aria-label="The same healthy and tumor cells remain visible. A cross overlays the METTL3 and METTL14 complex. Red warning outlines and tint indicate possible impact on healthy cells, not demonstrated damage. The cells are not shown as dead; the drawing illustrates potential broad effects, not proven toxicity.">
+  <div class="narrative-progress" data-narrative-stage="motivation" role="img" aria-label="Narrative progress: 1-b Motivation, stage 2 of 7"><span>1-b Motivation</span><span class="narrative-dots" aria-hidden="true"><span class="narrative-dot"></span><span class="narrative-dot is-current"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span></span></div>
 <h2 style="left:128px;top:96px;width:1664px;font-size:96px;line-height:1.1">Blocking it may affect both.</h2>
 <svg viewBox="0 0 1920 1080" role="img" aria-label="The same healthy and tumor cells remain visible. A cross overlays the METTL3 and METTL14 complex. The cells are not shown as dead; the drawing illustrates potential broad effects, not proven toxicity. Healthy and tumor cells are distinguished by a legend, not outcome claims." style="position:absolute;inset:0;width:1920px;height:1080px">
 <defs>
@@ -451,6 +472,7 @@
 </section>
 <section id="s-local-recruitment" class="slidewrap">
   <div class="stage"><section id="local-recruitment" data-transition="fade" style="width:1920px;height:1080px;position:relative;overflow:hidden;transform-origin:top left;transform:scale(calc(var(--slide-w) / 1920px));background:#10172a">
+  <div class="narrative-progress" data-narrative-stage="motivation" role="img" aria-label="Narrative progress: 1-b Motivation, stage 2 of 7"><span>1-b Motivation</span><span class="narrative-dots" aria-hidden="true"><span class="narrative-dot"></span><span class="narrative-dot is-current"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span></span></div>
   <h2 style="position:absolute; top:96px; left:128px; width:1664px; font-family:'Space Grotesk', Arial, sans-serif; font-size:84px; font-weight:700; line-height:1.1; color:#f3f1ea">Can we intervene locally, not globally?</h2>
   <svg xmlns="http://www.w3.org/2000/svg" aria-label="Proposed blockade at the RBM15–U-rich RNA interaction, reusing the recruitment mechanism from slide 6. Effects on local methylation remain a hypothesis." viewBox="0 0 1920 1080" style="position:absolute; top:0; left:0; width:1920px; height:1080px">
 <path d="M110 760 L1810 760" stroke="#F3F1EA" stroke-width="6" fill="none"/>
@@ -497,6 +519,7 @@
 </section>
 <section id="s-cover" class="slidewrap">
   <div class="stage"><section id="cover" data-transition="fade" style="width:1920px;height:1080px;position:relative;overflow:hidden;transform-origin:top left;transform:scale(calc(var(--slide-w) / 1920px));background:#10172a">
+  <div class="narrative-progress" data-narrative-stage="question" role="img" aria-label="Narrative progress: 2 Research question, stage 3 of 7"><span>2 Research question</span><span class="narrative-dots" aria-hidden="true"><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot is-current"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span></span></div>
   <h1 style="position:absolute;top:96px;left:128px;width:1664px;font:700 72px/1.12 'Space Grotesk',Arial,sans-serif;color:#f3f1ea">Q: Which surrounding bases<br>help explain m6A site selection?</h1>
   <svg viewBox="0 0 1920 1080" role="img" aria-label="Four hypothetical RNA contexts reuse the previous slide's RNA line and U-rich capsule. DRACH sites stay aligned while U-rich examples move from far upstream to nearby upstream and downstream. Question marks indicate unknown methylation outcomes. These are illustrative patterns, not measured sequences or discovered motifs." style="position:absolute;inset:0;width:1920px;height:1080px">
 <g class="peripheral-pattern-row" data-region-x="220" transform="translate(0 430)">
@@ -564,6 +587,7 @@
 </section>
 <section id="s-data" class="slidewrap">
   <div class="stage"><section id="data" data-transition="fade" style="width:1920px;height:1080px;position:relative;overflow:hidden;transform-origin:top left;transform:scale(calc(var(--slide-w) / 1920px));background:#10172a">
+  <div class="narrative-progress" data-narrative-stage="data" role="img" aria-label="Narrative progress: 3 Data, stage 4 of 7"><span>3 Data</span><span class="narrative-dots" aria-hidden="true"><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot is-current"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span></span></div>
   <h2 style="position:absolute; top:96px; left:128px; width:1664px; font-family:'Space Grotesk', Arial, sans-serif; font-size:96px; font-weight:700; line-height:1.1; color:#f3f1ea">Data from m6A-Atlas.</h2>
   <img src="assets/jbrowse_screenshot.png" alt="m6A-Atlas genome browser at SAMD11 chr1:924,469 with a HeLa m6A-CLIP site highlighted" style="position:absolute; top:250px; left:128px; width:1664px; height:347px; background:#fbfbf8; border-radius:12px; object-fit:contain">
   <p style="position:absolute; top:612px; left:128px; width:1664px; font-family:'IBM Plex Sans', Arial, sans-serif; font-size:24px; line-height:1.25; color:#98a2b8">m6A-Atlas v2 · SAMD11, chr1:924,469 · HeLa m6A-CLIP</p>
@@ -582,6 +606,7 @@
 </section>
 <section id="s-posneg" class="slidewrap">
   <div class="stage"><section id="posneg" data-transition="fade" style="width:1920px;height:1080px;position:relative;overflow:hidden;transform-origin:top left;transform:scale(calc(var(--slide-w) / 1920px));background:#10172a">
+  <div class="narrative-progress" data-narrative-stage="data" role="img" aria-label="Narrative progress: 3 Data, stage 4 of 7"><span>3 Data</span><span class="narrative-dots" aria-hidden="true"><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot is-current"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span></span></div>
   <h2 style="position:absolute; top:96px; left:128px; width:1664px; font-family:'Space Grotesk', Arial, sans-serif; font-size:96px; font-weight:700; line-height:1.1; color:#f3f1ea">Positive vs. negative.</h2>
   <img src="assets/jbrowse_screenshot.png" alt="m6A-Atlas genome browser at SAMD11 chr1:924,469 with a HeLa m6A-CLIP site highlighted" style="position:absolute; top:250px; left:128px; width:1664px; height:347px; background:#fbfbf8; border-radius:12px; object-fit:contain">
   <p style="position:absolute; top:612px; left:128px; width:1664px; font-family:'IBM Plex Sans', Arial, sans-serif; font-size:24px; line-height:1.25; color:#98a2b8">m6A-Atlas v2 · SAMD11, chr1:924,469 · HeLa m6A-CLIP</p>
@@ -602,6 +627,7 @@
 </section>
 <section id="s-model" class="slidewrap">
   <div class="stage"><section id="model" data-transition="fade" style="width:1920px;height:1080px;position:relative;overflow:hidden;transform-origin:top left;transform:scale(calc(var(--slide-w) / 1920px));background:#10172A; color:#F3F1EA; font-family:'IBM Plex Sans', Arial, sans-serif; padding:128px 128px 160px; display:flex; flex-direction:column">
+  <div class="narrative-progress" data-narrative-stage="analysis" role="img" aria-label="Narrative progress: 4 Analysis, stage 5 of 7"><span>4 Analysis</span><span class="narrative-dots" aria-hidden="true"><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot is-current"></span><span class="narrative-dot"></span><span class="narrative-dot"></span></span></div>
 <h2 style="position:absolute; left:128px; top:96px; width:1664px; font-family:'Space Grotesk', Arial, sans-serif; font-size:96px; font-weight:700; line-height:1.1; color:#F3F1EA">Read the context.</h2>
 <p style="position:absolute; left:128px; top:280px; width:1664px; font-size:30px; color:#F3F1EA; line-height:1.25; font-family:'JetBrains Mono', 'Courier New', monospace; text-align:center; white-space:nowrap">UCUUCCCUGAACG<span style="color:#2BB3A3">U</span><span style="color:#2BB3A3">U</span><span style="color:#2BB3A3">U</span><span style="color:#2BB3A3">U</span><span style="color:#2BB3A3">C</span><span style="color:#2BB3A3">U</span><span style="color:#2BB3A3">U</span><span style="color:#2BB3A3">C</span><span style="color:#2BB3A3">U</span><span style="color:#2BB3A3">U</span><span style="color:#2BB3A3">U</span><span style="color:#2BB3A3">C</span>CCU<span style="color:#FF5A4E">G</span><span style="color:#FF5A4E">G</span><span style="color:#FF5A4E">A</span><span style="color:#FF5A4E">C</span><span style="color:#FF5A4E">A</span>GGCAGCCUCCUUUGUGUGUAUUCAGAGG</p>
 <p style="position:absolute; left:128px; top:336px; width:1664px; font-size:24px; color:#98A2B8; line-height:1.25; text-align:center">±50 nt around each DRACH (61 nt shown)</p>
@@ -630,6 +656,7 @@
 </section>
 <section id="s-progress" class="slidewrap">
   <div class="stage"><section class="midterm" aria-label="Model comparison on held-out genes">
+  <div class="narrative-progress" data-narrative-stage="results" role="img" aria-label="Narrative progress: 5 Preliminary results, stage 6 of 7"><span>5 Preliminary results</span><span class="narrative-dots" aria-hidden="true"><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot is-current"></span><span class="narrative-dot"></span></span></div>
 <h2 style="font-size:84px">Can the model learn <span style="color:#ff5a4e">useful signal?</span></h2>
 <p style="position:absolute;left:128px;top:275px;color:#98a2b8;font-size:30px">Five-fold validation · held-out genes · pooled predictions</p>
 <table class="results results-compact" style="top:345px" aria-label="Four models compared using AUROC and average precision on held-out genes">
@@ -648,6 +675,7 @@
 </section>
 <section id="s-results" class="slidewrap">
   <div class="stage"><section class="midterm" aria-label="Original positional coefficient map and signed coefficient logo">
+  <div class="narrative-progress" data-narrative-stage="results" role="img" aria-label="Narrative progress: 5 Preliminary results, stage 6 of 7"><span>5 Preliminary results</span><span class="narrative-dots" aria-hidden="true"><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot is-current"></span><span class="narrative-dot"></span></span></div>
 <h2 style="font-size:78px">Which nearby bases influence the model?</h2>
 <img src="assets/positional_coefficients_notebook04.png" alt="Original notebook figure: mean logistic coefficients for A C G T across positions minus 50 to plus 50, with the central motif shaded." style="position:absolute;left:110px;top:280px;width:1700px;height:420px;object-fit:contain">
 <p style="position:absolute;left:128px;top:705px;font-size:32px;color:#f3f1ea">Signed model weights—not a discovered motif</p>
@@ -659,6 +687,7 @@
 </section>
 <section id="s-next" class="slidewrap">
   <div class="stage"><section class="midterm" aria-label="Illustrative RNA structure and proposed features">
+  <div class="narrative-progress" data-narrative-stage="next" role="img" aria-label="Narrative progress: 6 Next steps, stage 7 of 7"><span>6 Next steps</span><span class="narrative-dots" aria-hidden="true"><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot"></span><span class="narrative-dot is-current"></span></span></div>
 <h2 style="font-size:100px">Next: add <span style="color:#ff5a4e">RNA structure.</span></h2>
 <img src="assets/rna_structure_illustration.jpg" alt="User-provided illustration of a three-dimensional RNA structure; not a predicted structure for a study sample." style="position:absolute;left:128px;top:330px;width:1050px;height:525px;object-fit:contain">
 <p style="position:absolute;left:1270px;top:390px;width:500px;font-size:54px;font-family:'Space Grotesk',Arial,sans-serif">Does structure<br>improve<br>prediction?</p>

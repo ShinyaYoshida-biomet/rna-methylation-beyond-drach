@@ -82,7 +82,8 @@ To ensure that models have enough classification capabilities, we will add RNA s
 - Interestingly, the average precision did not show much difference between those models, (A) 0.5566, (B) 0.5588, (C) 0.5411, (D) 0.5523.
 - In order to know the contributions of the flanking nucleotides to the prediction, we tried to visualize the coefficients magnitudes of model (A) as shown below.
 
-![slides/beyond_drach/assets/positional_coefficients_midterm.png](../slides/beyond_drach/assets/positional_coefficients_midterm.png)
+![figure1](../slides/beyond_drach/assets/positional_coefficients_notebook04.png)
+![figure2](../slides/beyond_drach/assets/positional_coefficient_codes.png)
 
 ## Preliminary Conclusion and the next step
 

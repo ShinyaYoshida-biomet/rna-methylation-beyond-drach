@@ -45,7 +45,24 @@
 
 ### Applying ML methods
 
+- The training task is formulated as binary classification of the input nucleotide sequence on either presence or absence of the central m6A modification
+- So far we have experimented with the following combinations of nucleotide sequence representation and predictor:
+  - One-hot embedding + linear model
+  - One-hot embedding + random forest classifier
+  - One-hot embedding + 1D Convolution Neural Network
+  - Pre-trained Nucleotide Transformer with frozen weights + Multilayer Perceptron downstream classifier
+- In order to perform evaluation of the models' performance, group 5-fold cross validation was utilized
+  - Every split was ensured to contain similar distribution of gene, chromosome and gene region labels
+  - Pipeline was executed in 5 steps. At each step one of the folds is left out as the evaluation fold, while training is performed on the remaining 4
+  - After all the steps are performed, evaluation results across the 5 steps are averaged
+- In a hypothetical scenario of retrieving a model, that performs classification on high enough level, it could further be utilized for identification of the flanking nucleotide sub-sequences that have the highest impact on prediction result
+  - For linear model, nucleotide positions with highest coefficients could be considered
+  - For convolution network, gradient class activation map could be considered
+  - For transformer, attention-based transformer explainability approaches could be considered
+
 ## Preliminary Results
+
+
 
 ## Preliminary Conclusion and the next step
 

@@ -31,6 +31,17 @@
 ### Data
 
 - There is a dataset named m6A-Atlas.
+- As a tumor cell, we chose HeLa.
+- the number of sites that include m6A was 2,417.
+- Each sequence has 101 nt length, with the DRACH site in the center.
+- However, since this is just the positive sample, we prepared a candidate-negative sample (DRACH sites absent from the downloaded m6A-Atlas table, with their flanking nucleotides — not assay-confirmed unmethylated) following the procedure below:
+  - For every positive site, search GRCh38 for DRACH 5-mers that match it on: same Ensembl gene, same strand, same GENCODE region class (5' UTR, 3' UTR, exon, or intron), and the exact same DRACH 5-mer.
+  - A candidate must also be absent from every record in the downloaded m6A-Atlas table (any cell line/technique, not just HeLa CLIP), and not already matched to another positive.
+  - Among the remaining candidates, pick the one nearest in genomic position to the positive. Matching is greedy and strictly one-to-one (no candidate reuse), in sorted positive-site order.
+  - Extract its ±50 nt flanking window the same way as for positives, giving a 101 nt sequence centered on the candidate DRACH.
+  - Positives with no unique region class, a non-DRACH center, or no available matched candidate are excluded from the matched set and logged separately with a reason.
+  - On the current Atlas download: 2,417 positives → 1,917 strict one-to-one matched pairs (3,834 rows), 500 positives unmatched and excluded.
+  - Implementation: `src/extract_candidate_negatives.py`; design rationale and the labeling caveat: `docs/project_roadmap.md` (Q3, Q6 step 2).
 
 ### Applying ML methods
 

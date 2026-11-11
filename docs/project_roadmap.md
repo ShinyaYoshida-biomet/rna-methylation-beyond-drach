@@ -179,6 +179,17 @@ The planned notebook sequence is:
 
 Notebooks 02 onward read explicit saved run artifacts and do not silently retrain models. Executed notebooks may embed aggregate tables and static figures for GitHub, while complete predictions, sequences, and fitted checkpoints remain local.
 
+The RNA-structure experiment adds supplementary notebooks `03b_rna_structure_qc.ipynb`
+and `04b_sequence_structure_comparison.ipynb`. A dedicated Pixi environment generates
+101 x 101 RNAfold ensemble pairing matrices from the existing windows; uv trains
+and evaluates L2 logistic models on sequence (404 features), unique pairing
+probabilities (5,050), and their combination (5,454), and executes all notebooks.
+The same saved gene-grouped outer folds are used for all three models. Three inner
+gene-grouped folds select regularization by AP, with preprocessing fitted inside
+training splits. The primary question is whether explicit pairing features help
+explain site selection; coefficient maps and performance improvements remain
+exploratory associations requiring independent biological validation.
+
 The planned layout is:
 
 ```text

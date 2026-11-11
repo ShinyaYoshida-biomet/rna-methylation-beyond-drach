@@ -1,0 +1,12 @@
+[data]
+path = "derived_data/m6a_atlas/hela_clip_matched_samples.tsv"
+expected_rows = 3834
+length = 101
+
+[folding]
+temperature = 37.0
+dangles = 2
+no_lonely_pairs = false
+
+[output]
+root = "derived_data/structure"

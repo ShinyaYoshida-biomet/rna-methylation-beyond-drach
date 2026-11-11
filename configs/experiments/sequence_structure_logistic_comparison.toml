@@ -1,0 +1,15 @@
+[data]
+folds = "artifacts/runs/nt_v2_50m_attention_mlp__sgkf_gene5_seed42__23f0ef3c/fold_assignments.tsv"
+
+[model]
+representations = ["sequence", "structure", "combined"]
+C = [0.001, 0.01, 0.1, 1.0]
+inner_splits = 3
+seed = 42
+max_iter = 4000
+
+[evaluation]
+bootstrap_repeats = 1000
+
+[output]
+root = "artifacts/runs"

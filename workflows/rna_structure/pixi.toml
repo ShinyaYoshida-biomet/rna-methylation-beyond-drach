@@ -1,0 +1,14 @@
+[workspace]
+name = "beyond-drach-structure"
+version = "0.1.0"
+channels = ["conda-forge", "bioconda"]
+platforms = ["osx-arm64", "linux-64"]
+
+[dependencies]
+python = "3.12.*"
+viennarna = "==2.7.2"
+numpy = ">=2,<3"
+pandas = ">=2.3,<3"
+
+[tasks]
+generate = { cmd = "python -m src.structure.generate --config configs/structure/rnafold_101nt.toml", cwd = "../.." }

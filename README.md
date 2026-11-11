@@ -361,3 +361,11 @@ evaluation. Saved results connect the two workflows.
 See [motif setup and commands](workflows/motif_discovery/README.md). Run the
 analysis with Pixi, then open `notebooks/06_sequence_interpretation.ipynb` using
 `uv run --locked jupyter lab` to inspect results and generate figures.
+
+## RNA structure comparison
+
+The [structure workflow](workflows/rna_structure/README.md) uses a separate Pixi
+environment to export RNAfold pairing-probability matrices. uv runs the nested
+gene-grouped logistic comparisons and notebooks `03b_rna_structure_qc.ipynb` and
+`04b_sequence_structure_comparison.ipynb`. The three model inputs are sequence,
+structure, and sequence plus structure.

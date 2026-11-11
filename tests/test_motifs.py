@@ -1,12 +1,41 @@
 import tempfile
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 import numpy as np
 import pandas as pd
-from src.motifs.evaluate import score, paired_interval, read_motifs
-from src.motifs.prepare import prepare
+from src.motifs.evaluate import score, paired_interval, read_motifs, evaluate
+from src.motifs.prepare import prepare, write_full_dataset_fasta
+from src.motifs.report import report_full_dataset
 
 class MotifTests(unittest.TestCase):
+    def test_full_dataset_uses_all_rows_without_heldout_intervals(self):
+        sites = pd.DataFrame([
+            dict(gene_id=f'g{fold}', pair_id=f'p{fold}', fold=fold,
+                 sample_key=f'p{fold}|{label}', label=label,
+                 sequence_101nt=('ACG' if label == 'positive' else 'UUU') + 'A' * 98)
+            for fold in range(5) for label in ['positive', 'candidate_negative']])
+        pwm = np.eye(4)[[0, 1, 2]]
+        with patch('src.motifs.evaluate.paired_interval', side_effect=AssertionError('No held-out inference')):
+            result = evaluate(sites, None, (0, 48), [('1-ACG', pwm)],
+                              {'control_quantile': .95}, 42, 'upstream')
+        summary, occurrences, _ = result
+        self.assertEqual(len(occurrences), 10)
+        self.assertEqual(summary[0]['test_pairs'], 5)
+        self.assertIsNone(summary[0]['ci_low'])
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            write_full_dataset_fasta(sites, root / 'inputs', (0, 48))
+            for label in ['positive', 'candidate_negative']:
+                lines = (root / 'inputs' / f'train_{label}.fa').read_text().splitlines()
+                self.assertEqual(len(lines), 10)
+                self.assertTrue(all(len(s) == 48 for s in lines[1::2]))
+            report_full_dataset(root, *result)
+            saved = pd.read_csv(root / 'full_dataset/summary/motifs.tsv', sep='\t')
+            self.assertIn('in_sample_positive_rate', saved)
+            self.assertNotIn('ci_low', saved)
+            self.assertNotIn('test_pairs', saved)
+
     def test_rejects_gene_leakage_and_sequence_corruption(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

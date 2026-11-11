@@ -27,3 +27,28 @@ Sequences are strand-oriented genomic windows; splice junctions and high sequenc
 across genes have not been comprehensively assessed. Motifs do not establish protein identity
 or causality. STREME internal significance is distinct from the held-out evaluation here.
 ''')
+
+def report_full_dataset(destination, summaries, occurrences, matrices):
+    """Export a distinct candidate set; never mix its rates into held-out tables."""
+    directory = destination / 'full_dataset' / 'summary'
+    directory.mkdir(parents=True, exist_ok=True)
+    frame = pd.DataFrame(summaries).drop(columns=['fold', 'ci_low', 'ci_high'], errors='ignore')
+    frame = frame.rename(columns={'test_pairs': 'discovery_pairs', 'test_genes': 'discovery_genes',
+                                  'positive_rate': 'in_sample_positive_rate',
+                                  'control_rate': 'in_sample_control_rate',
+                                  'paired_rate_difference': 'in_sample_rate_difference'})
+    frame.to_csv(directory / 'motifs.tsv', sep='\t', index=False)
+    for name, rows in [('occurrences', occurrences), ('matrices', matrices)]:
+        pd.DataFrame(rows).drop(columns='fold', errors='ignore').to_csv(directory / f'{name}.tsv', sep='\t', index=False)
+    with (destination / 'report.md').open('a') as handle:
+        handle.write('''
+## Full-dataset exploratory candidates
+
+Full-dataset discovery uses all matched positives and controls in each view.
+See full_dataset/summary. Occurrence rates are in-sample descriptions, with no
+outer held-out confidence intervals. STREME's internal holdout stays enabled;
+its significance is distinct from external validation. The existing fold results
+describe generalization of fold-specific discovery and do not independently
+validate these full-dataset motifs. Motif rank comes from discovery, not held-out
+performance. Related candidate families require explicit similarity analysis.
+''')

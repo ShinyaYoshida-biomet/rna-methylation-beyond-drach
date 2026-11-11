@@ -9,6 +9,7 @@ views = ["upstream", "downstream", "full"]
 min_width = 4
 max_width = 12
 motifs = 5
+full_dataset = true
 
 [evaluation]
 control_quantile = 0.95

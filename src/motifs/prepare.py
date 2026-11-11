@@ -48,6 +48,18 @@ def prepare(root, config, destination):
                     subset = frame[frame.label == label].sort_values('sample_key')
                     path.write_text(''.join(f'>{r.sample_key}\n{r.sequence_101nt[a:b].replace("T", "U")}\n' for r in subset.itertuples()))
     sites = sites.sort_values('sample_key').reset_index(drop=True)
+    for view, bounds in VIEWS.items():
+        write_full_dataset_fasta(sites, destination / 'full_dataset' / view, bounds)
     sites.to_csv(destination / 'sequence_index.tsv', sep='\t', index=False)
     pd.DataFrame(diagnostics).to_csv(destination / 'fold_diagnostics.tsv', sep='\t', index=False)
     return sites, diagnostics
+
+def write_full_dataset_fasta(sites, destination, bounds):
+    """All matched rows, with the same oriented windows as outer-fold discovery."""
+    destination.mkdir(parents=True, exist_ok=True)
+    a, b = bounds
+    for label in ['positive', 'candidate_negative']:
+        subset = sites[sites.label == label].sort_values('sample_key')
+        (destination / f'train_{label}.fa').write_text(''.join(
+            f'>{r.sample_key}\n{r.sequence_101nt[a:b].replace("T", "U")}\n'
+            for r in subset.itertuples()))

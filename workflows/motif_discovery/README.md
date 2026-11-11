@@ -69,4 +69,20 @@ unmethylated. Similar or overlapping windows across different genes remain a
 limitation. Sequence associations do not establish RBM15 binding or causality.
 ChIPMunk and known-RBP motif matching are later comparisons.
 
+## Full-dataset candidate discovery
+
+`discovery.full_dataset = true` adds STREME searches using all 1,917 positives
+and all 1,917 matched controls, separately for upstream, downstream, and full
+windows. Raw outputs and separate summary tables live under
+`<run_id>/full_dataset/`. Notebook 06 shows their logos and descriptive occurrence
+rates alongside the outer-fold analysis. STREME's internal holdout stays enabled.
+The full-dataset scoring background and 95th-percentile threshold use all controls;
+its occurrence rates are explicitly in-sample, with no held-out confidence intervals.
+
+The fold analysis evaluates how discovery generalizes to new genes. The full-data
+search produces one candidate motif set per view for biological exploration.
+Fold-specific results do not independently validate the exact full-data motifs;
+their discovery already used every outer fold. Independent data would be needed
+to confirm those selected candidates. No motifs are selected by outer-fold scores.
+
 STREME reference: https://meme-suite.org/meme/doc/streme.html

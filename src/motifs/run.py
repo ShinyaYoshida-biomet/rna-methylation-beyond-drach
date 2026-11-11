@@ -10,7 +10,7 @@ import pandas as pd
 from .prepare import prepare, VIEWS
 from .discover import discover
 from .evaluate import read_motifs, evaluate
-from .report import report
+from .report import report, report_full_dataset
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -19,6 +19,18 @@ def digest(path):
 
 def write_json(path, value):
     path.write_text(json.dumps(value, indent=2, sort_keys=True) + '\n')
+
+def discovery_stage(inputs, output, config, fold):
+    checkpoint = output / 'checkpoint.json'
+    if checkpoint.exists():
+        hashes = json.loads(checkpoint.read_text())
+        if any(not (output / p).exists() or digest(output / p) != h for p, h in hashes.items()):
+            raise RuntimeError(f'Changed discovery checkpoint: {output}')
+    else:
+        print(f'Discovering {output.parent.name}: {output.name}', flush=True)
+        discover(inputs, output, config, fold)
+        write_json(checkpoint, {p.name: digest(p) for p in output.iterdir() if p.is_file()})
+    return read_motifs(output / 'streme.txt')
 
 def main():
     parser = argparse.ArgumentParser(description='Run reproducible strand-specific motif discovery')
@@ -64,20 +76,21 @@ def main():
     for fold in range(5):
         for view in config['discovery']['views']:
             output = destination / f'fold_{fold}' / view
-            checkpoint = output / 'checkpoint.json'
-            if checkpoint.exists():
-                hashes = json.loads(checkpoint.read_text())
-                if any(not (output / p).exists() or digest(output / p) != h for p, h in hashes.items()):
-                    raise RuntimeError(f'Changed discovery checkpoint: {output}')
-            else:
-                print(f'Discovering fold {fold}: {view}', flush=True)
-                discover(preparation / f'fold_{fold}' / view, output, config['discovery'], fold)
-                write_json(checkpoint, {p.name: digest(p) for p in output.iterdir() if p.is_file()})
-            result = evaluate(sites, fold, VIEWS[view], read_motifs(output / 'streme.txt'),
+            motifs = discovery_stage(preparation / f'fold_{fold}' / view, output, config['discovery'], fold)
+            result = evaluate(sites, fold, VIEWS[view], motifs,
                               config['evaluation'], config['discovery']['seed'] + fold, view)
             for aggregate, values in zip([summaries, occurrences, matrices], result):
                 aggregate.extend(values)
     report(destination, summaries, occurrences, matrices)
+    if discovery.get('full_dataset', False):
+        full_summaries, full_occurrences, full_matrices = [], [], []
+        for view in discovery['views']:
+            output = destination / 'full_dataset' / view
+            motifs = discovery_stage(preparation / 'full_dataset' / view, output, discovery, 0)
+            result = evaluate(sites, None, VIEWS[view], motifs, config['evaluation'], discovery['seed'], view)
+            for aggregate, values in zip([full_summaries, full_occurrences, full_matrices], result):
+                aggregate.extend(values)
+        report_full_dataset(destination, full_summaries, full_occurrences, full_matrices)
     commit = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
     status = subprocess.run(['git', 'status', '--short'], cwd=ROOT, capture_output=True, text=True, check=True).stdout.splitlines()
     pixi_version = subprocess.run(['pixi', '--version'], capture_output=True, text=True, check=True).stdout.strip()

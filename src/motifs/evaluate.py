@@ -36,8 +36,10 @@ def paired_interval(frame, resamples, seed):
 
 def evaluate(sites, fold, bounds, motifs, config, seed, view):
     a, b = bounds
-    train = sites[sites.fold != fold]
-    test = sites[sites.fold == fold]
+    # None means descriptive scoring of the full discovery data, without
+    # held-out confidence intervals. These motifs have no outer test set.
+    train = sites if fold is None else sites[sites.fold != fold]
+    test = sites if fold is None else sites[sites.fold == fold]
     controls = train[train.label == 'candidate_negative'].sequence_101nt.str[a:b]
     background = np.ones(4)
     for sequence in controls:
@@ -59,8 +61,11 @@ def evaluate(sites, fold, bounds, motifs, config, seed, view):
                          'score': value, 'threshold': threshold, 'hit': value >= threshold,
                          'start_relative_to_A': a + position - 50})
         frame = pd.DataFrame(rows)
-        effect, low, high = paired_interval(frame, config['resamples'], seed)
         rates = frame.groupby('label').hit.mean()
+        if fold is None:
+            effect, low, high = float(rates['positive'] - rates['candidate_negative']), None, None
+        else:
+            effect, low, high = paired_interval(frame, config['resamples'], seed)
         summaries.append({'fold': fold, 'view': view, 'motif': motif,
                           'consensus': ''.join(BASES[i] for i in pwm.argmax(axis=1)),
                           'width': len(pwm), 'positive_rate': rates['positive'],

@@ -46,9 +46,16 @@ def main():
     fig, axes = plt.subplots(len(groups), 1, figsize=(8, 5), constrained_layout=True)
     for ax, ((fold, motif), frame) in zip(np.atleast_1d(axes), groups):
         frame = frame.sort_values('position')
+        test = tests[(tests.fold == fold) & (tests.view == 'upstream') &
+                     (tests.motif == motif) & (tests.test == 'overall_occurrence')]
+        if len(test) != 1:
+            raise ValueError(f'Missing or duplicate occurrence test: {fold}, {motif}')
+        test = test.iloc[0]
         image = ax.imshow(frame[['A','C','G','U']].to_numpy().T, vmin=0, vmax=1, cmap='Blues', aspect='auto')
         ax.set(yticks=range(4), yticklabels=list('ACGU'), xticks=range(len(frame)),
-               xticklabels=range(1, len(frame)+1), title=f'Fold {fold}: {motif}', xlabel='Position within motif')
+               xticklabels=range(1, len(frame)+1),
+               title=f'Fold {fold}: {motif}\nOccurrence p={test.p_value:.4g}; Holm-adjusted p={test.holm_p:.4g}',
+               xlabel='Position within motif')
     fig.colorbar(image, ax=np.atleast_1d(axes).tolist(), label='Base probability', shrink=.7)
     fig.suptitle('Related upstream probability matrices; discovery training sets overlap')
     fig.savefig(directory/'upstream_family_matrices.png', dpi=180)

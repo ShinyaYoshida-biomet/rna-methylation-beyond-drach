@@ -1,0 +1,18 @@
+[data]
+path = "derived_data/m6a_atlas/hela_clip_matched_samples.tsv"
+folds = "artifacts/runs/nt_v2_50m_attention_mlp__sgkf_gene5_seed42__23f0ef3c/fold_assignments.tsv"
+expected_pairs = 1917
+
+[discovery]
+seed = 42
+views = ["upstream", "downstream", "full"]
+min_width = 4
+max_width = 12
+motifs = 5
+
+[evaluation]
+control_quantile = 0.95
+resamples = 2000
+
+[output]
+root = "artifacts/motif_runs"

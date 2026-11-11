@@ -174,7 +174,7 @@ The planned notebook sequence is:
 3. `03_embedding_qc.ipynb` — encoding correctness and feature-level quality control;
 4. `04_baseline_model_comparison.ipynb` — out-of-fold performance, calibration, and baseline comparison;
 5. `05_hyperparameter_analysis.ipynb` — tuning results produced without using outer evaluation folds;
-6. `06_sequence_interpretation.ipynb` — positional contributions and motif interpretation;
+6. `06_sequence_interpretation.ipynb` — motif interpretation from saved STREME outputs; existing coefficient views remain in notebook 04;
 7. `07_external_tissue_validation.ipynb` — transfer and independent external evaluation.
 
 Notebooks 02 onward read explicit saved run artifacts and do not silently retrain models. Executed notebooks may embed aggregate tables and static figures for GitHub, while complete predictions, sequences, and fitted checkpoints remain local.

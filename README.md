@@ -351,3 +351,13 @@ evaluation policy.
 ```
 
 The ignored `raw_data/` and `derived_data/` directories are created as needed.
+
+## Motif discovery
+
+uv manages existing data preparation, ML, and **all notebooks**. The dedicated
+Pixi environment manages motif FASTA preparation, STREME discovery, and held-out
+evaluation. Saved results connect the two workflows.
+
+See [motif setup and commands](workflows/motif_discovery/README.md). Run the
+analysis with Pixi, then open `notebooks/06_sequence_interpretation.ipynb` using
+`uv run --locked jupyter lab` to inspect results and generate figures.

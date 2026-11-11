@@ -3,6 +3,7 @@
 
 # Python environments and caches
 .venv/
+.pixi/
 __pycache__/
 *.pyc
 

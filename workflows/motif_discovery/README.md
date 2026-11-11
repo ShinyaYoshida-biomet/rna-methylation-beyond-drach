@@ -1,0 +1,72 @@
+# Motif discovery
+
+Environment boundary: **uv runs all notebooks and existing ML/data preparation;
+Pixi runs motif preparation, STREME, scoring, and statistical evaluation.**
+Results pass between them as saved files. Neither invokes the other manager.
+
+Run from the repository root:
+
+```bash
+pixi install --locked --manifest-path workflows/motif_discovery/pixi.toml
+pixi run --locked --manifest-path workflows/motif_discovery/pixi.toml test
+pixi run --locked --manifest-path workflows/motif_discovery/pixi.toml prepare
+pixi run --locked --manifest-path workflows/motif_discovery/pixi.toml motifs
+uv run --locked jupyter lab
+```
+
+Open `notebooks/06_sequence_interpretation.ipynb` and set its explicit `RUN_DIR`
+to the directory printed by the motif command. The notebook verifies saved artifact
+hashes and creates figures; it does not run STREME or recompute evaluation.
+Supported lock targets are osx-arm64 and linux-64. Other platforms require a
+deliberate environment update. Pixi itself is not pinned by its dependency lock;
+record `pixi --version` when reproducing the setup.
+
+## Inputs and outputs
+
+`configs/motifs/streme_hela_clip.toml` selects the existing canonical table and
+saved five-fold gene-grouped assignments. Download/preparation remains in the
+existing uv workflow. There are 1,917 complete matched pairs. Validation checks
+sample coverage, metadata agreement, centered DRACH, pair integrity, exclusive
+gene assignment, and exact sequence overlap across folds. The strand field and
+centered motif are checked; orientation provenance comes from the existing data
+preparation, not independent genome realignment here.
+
+FASTA inputs are written under `derived_data/motifs/<run_id>/`; outputs under
+`artifacts/motif_runs/<run_id>/`. Both are ignored by Git. A run ID incorporates
+configuration, input hashes, Pixi lock hash, and motif module hashes. Logs,
+commands, versions, validation, matrices, occurrences, summaries, and artifact
+hashes are saved. Completed runs are reused only after hash verification;
+interrupted discovery stages resume from verified checkpoints. To change analysis
+settings, edit the configuration; do not overwrite completed artifacts manually.
+
+## Analysis
+
+Primary views are upstream `[0:48]` and downstream `[53:101]`; full `[0:101]`
+is supplementary. Positions are zero-based relative to the central A at index 50.
+Windows are genomic and strand-oriented, not splice-reconstructed transcripts.
+Convert T to U and use STREME's RNA alphabet so reverse complements are not searched.
+The flanks are never concatenated. Each outer fold discovers up to five motifs of
+width 4–12 from training positives versus matched training controls. STREME's
+internal holdout remains inside those training genes; its significance estimates
+do not replace outer evaluation and do not account for gene clustering.
+
+For evaluation, smooth each PWM with 1e-6 per cell, normalize its rows, and score
+the best forward-strand match with an order-0 log2 likelihood ratio. Background
+frequencies come only from training controls with one pseudocount per base.
+The occurrence threshold is the training-control 95th score percentile, using
+the higher observation and `>=` for hits (ties can exceed a 5% hit rate).
+This evaluation score is separate from STREME's internal discovery score.
+
+Report held-out positive and control hit rates and their paired difference.
+Resample whole genes with replacement 2,000 times for percentile 95% intervals,
+retaining all pairs within sampled genes. These are exploratory, unadjusted
+intervals over multiple motifs and views. Fold-specific motifs are not pooled.
+Exact-consensus recurrence is a descriptive stability diagnostic; it does not
+identify all related motif families. Use logos and matrices to inspect similarities.
+
+Candidate controls are absent from the downloaded Atlas records, not verified
+unmethylated. Similar or overlapping windows across different genes remain a
+limitation. Sequence associations do not establish RBM15 binding or causality.
+ChIPMunk and known-RBP motif matching are later comparisons.
+
+STREME reference: https://meme-suite.org/meme/doc/streme.html

@@ -10,6 +10,10 @@ __pycache__/
 # Jupyter temporary files
 .ipynb_checkpoints/
 
+# SaigenBio local records and machine-specific workspace configuration
+.saigen/
+saigen-workspace.json
+
 # Downloaded or generated datasets stay local.
 raw_data/
 derived_data/

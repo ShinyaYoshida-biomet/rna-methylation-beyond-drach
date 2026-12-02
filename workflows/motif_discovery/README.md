@@ -67,7 +67,7 @@ identify all related motif families. Use logos and matrices to inspect similarit
 Candidate controls are absent from the downloaded Atlas records, not verified
 unmethylated. Similar or overlapping windows across different genes remain a
 limitation. Sequence associations do not establish RBM15 binding or causality.
-ChIPMunk and known-RBP motif matching are later comparisons.
+Matching candidates to known RNA-binding protein motifs is a separate follow-up.
 
 ## Full-dataset candidate discovery
 
@@ -117,3 +117,39 @@ done
 
 The comparison uses uv's Matplotlib to write the figure alongside the tables
 of gene-level permutation tests, joint Holm-adjusted p-values, and matrix similarities.
+
+## ChIPMunk on 101-nt windows
+
+Install Java and make `java` available on `PATH`. Save the [official ChIPMunk v8
+JAR](https://autosome.org/ChIPMunk/chipmunk_v8.jar) at
+`artifacts/tools/chipmunk_v8.jar`. The command checks the JAR against the
+SHA-256 recorded in the source. Use the matched sites and saved fold assignments
+listed in `configs/motifs/streme_hela_clip.toml`.
+
+From the repository root, set `motif_sites` and `motif_folds` to those absolute
+input paths and choose a fresh `chipmunk_output` directory for each run.
+
+```bash
+motif_repo="$PWD"
+motif_manifest="$motif_repo/workflows/motif_discovery/pixi.toml"
+chipmunk_jar="$motif_repo/artifacts/tools/chipmunk_v8.jar"
+chipmunk_output="$motif_repo/artifacts/motif_runs/chipmunk-v8"
+mkdir -p "$chipmunk_output"/{full,heldout}
+
+(cd "$chipmunk_output/full" && PYTHONPATH="$motif_repo" \
+  pixi run --locked --manifest-path "$motif_manifest" \
+  python -m src.motifs.chipmunk --sites "$motif_sites" --jar "$chipmunk_jar")
+
+(cd "$chipmunk_output/heldout" && PYTHONPATH="$motif_repo" \
+  pixi run --locked --manifest-path "$motif_manifest" \
+  python -m src.motifs.chipmunk --sites "$motif_sites" --jar "$chipmunk_jar" \
+  --folds "$motif_folds")
+```
+
+Discovery uses only positives. Held-out scoring compares positives with their
+matched controls on genes left out of discovery. Full-cohort scoring is descriptive.
+ChIPMunk's search is stochastic, so keep the matrices and raw discovery logs to
+inspect the exact candidates from a given run. The held-out output includes
+`position_tests.tsv` with raw and Holm-adjusted p-values. To redraw `motifs.svg`
+from saved tables, use `--plot-from /path/to/motifs.tsv`, adding
+`--position-tests /path/to/position_tests.tsv` for held-out output.

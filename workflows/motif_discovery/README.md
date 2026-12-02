@@ -86,3 +86,34 @@ their discovery already used every outer fold. Independent data would be needed
 to confirm those selected candidates. No motifs are selected by outer-fold scores.
 
 STREME reference: https://meme-suite.org/meme/doc/streme.html
+
+## STREME on 201-nt windows
+
+Use `eligible_pairs.tsv` from `src/qc_hela_windows.py`. The inner run uses the
+48 bases on each side of DRACH within the original 101-nt window. The outer
+run uses the 50 added bases on each side. Both reuse the saved gene folds.
+Run from the repository root with `eligible_pairs` set to the absolute input path
+and `motif_output` set to a fresh output directory for each run.
+
+```bash
+motif_repo="$PWD"
+motif_manifest="$motif_repo/workflows/motif_discovery/pixi.toml"
+motif_output="$motif_repo/artifacts/motif_runs/hela201-bands"
+mkdir -p "$motif_output"/{inner,outer,comparison}
+
+for band in inner outer; do
+  (cd "$motif_output/$band" && PYTHONPATH="$motif_repo" \
+    pixi run --locked --manifest-path "$motif_manifest" \
+    python -m src.motifs.hela201_bands "$band" "$eligible_pairs" \
+    "$motif_repo/configs/motifs/streme_hela_clip.toml")
+done
+
+(cd "$motif_output/comparison" && PYTHONPATH="$motif_repo" \
+  uv run --locked --project "$motif_repo" python -m src.motifs.compare_hela201_bands \
+  ../inner/motifs.tsv ../outer/motifs.tsv \
+  --occurrences ../inner/heldout_occurrences.tsv ../outer/heldout_occurrences.tsv \
+  --matrices ../inner/matrices.tsv ../outer/matrices.tsv)
+```
+
+The comparison uses uv's Matplotlib to write the figure alongside the tables
+of gene-level permutation tests, joint Holm-adjusted p-values, and matrix similarities.

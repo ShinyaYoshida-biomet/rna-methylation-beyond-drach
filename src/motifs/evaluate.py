@@ -34,13 +34,14 @@ def paired_interval(frame, resamples, seed):
     estimates = grouped['sum'].to_numpy()[samples].sum(axis=1) / grouped['count'].to_numpy()[samples].sum(axis=1)
     return float(difference.mean()), *np.quantile(estimates, [0.025, 0.975]).tolist()
 
-def evaluate(sites, fold, bounds, motifs, config, seed, view):
+def evaluate(sites, fold, bounds, motifs, config, seed, view, *,
+             sequence_column="sequence_101nt", center=50):
     a, b = bounds
     # None means descriptive scoring of the full discovery data, without
     # held-out confidence intervals. These motifs have no outer test set.
     train = sites if fold is None else sites[sites.fold != fold]
     test = sites if fold is None else sites[sites.fold == fold]
-    controls = train[train.label == 'candidate_negative'].sequence_101nt.str[a:b]
+    controls = train.loc[train.label == 'candidate_negative', sequence_column].str[a:b]
     background = np.ones(4)
     for sequence in controls:
         for base in sequence.replace('T', 'U'):
@@ -55,11 +56,11 @@ def evaluate(sites, fold, bounds, motifs, config, seed, view):
         threshold = float(np.quantile([score(s, weights)[0] for s in controls], config['control_quantile'], method='higher'))
         rows = []
         for row in test.itertuples():
-            value, position = score(row.sequence_101nt[a:b], weights)
+            value, position = score(getattr(row, sequence_column)[a:b], weights)
             rows.append({'fold': fold, 'view': view, 'motif': motif, 'sample_key': row.sample_key,
                          'gene_id': row.gene_id, 'pair_id': row.pair_id, 'label': row.label,
                          'score': value, 'threshold': threshold, 'hit': value >= threshold,
-                         'start_relative_to_A': a + position - 50})
+                         'start_relative_to_A': a + position - center})
         frame = pd.DataFrame(rows)
         rates = frame.groupby('label').hit.mean()
         if fold is None:

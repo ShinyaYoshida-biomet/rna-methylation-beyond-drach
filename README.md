@@ -1,8 +1,23 @@
 # Beyond DRACH
 
-Shared CBIO7102 project workspace for visualizing and comparing experimentally
-detected m6A sites with strictly matched candidate-negative DRACH sites in
-HeLa cells.
+## Final presentation · human DeepM6ASeq
+
+[Read the PDF](slides/beyond_drach/Beyond%20DRACH.pdf) · [Edit in Keynote](slides/beyond_drach/Beyond%20DRACH.key) · [Find the evidence for each page](slides/beyond_drach/README.md)
+
+Reproduce the final human analysis from the repository root with uv, Make and curl.
+
+```sh
+uv sync --locked
+make reproduce-human
+make verify-human
+```
+
+The [human workflow guide](workflows/human_deepm6aseq/README.md) explains the published split, matching, saved CNN checkpoint, both ChIPMunk fits and optional retraining. The [reference results](results/human_deepm6aseq/) are small enough to review without running the workflow.
+
+## Earlier CBIO7102 work
+
+The sections below describe the original HeLa study and supporting workflows.
+The HeLa cohort is separate from the final human DeepM6ASeq analysis.
 
 ## What is shared
 
@@ -314,7 +329,7 @@ alignment. Notebook 04 independently recomputes out-of-fold metrics and
 compares logistic regression with a constant-probability reference. These
 notebooks read saved outputs and do not retrain the model.
 
-## Slide deck
+## Earlier HTML slide deck
 
 Open `slides/beyond_drach/index.html` in a browser. Keep the four files under
 `slides/beyond_drach/assets/` next to the HTML file.

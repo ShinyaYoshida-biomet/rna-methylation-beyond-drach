@@ -8,9 +8,12 @@ dependencies = [
     "ipykernel>=6.30,<7",
     "jupyterlab>=4.4,<5",
     "matplotlib>=3.10,<4",
+    "numpy>=2,<3",
     "pandas>=2.3,<3",
+    "pillow>=11,<13",
     "safetensors>=0.6,<1",
     "scikit-learn>=1.7,<2",
+    "scipy>=1.14,<2",
     "torch>=2.7,<3",
     "transformers>=4.57,<5",
 ]

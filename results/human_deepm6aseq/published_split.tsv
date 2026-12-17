@@ -1,0 +1,5 @@
+split	label	no_exact_DRACH	DRACH_present	total
+test	candidate_negative	1172	5132	6304
+test	positive	189	6118	6307
+train	candidate_negative	4757	19761	24518
+train	positive	743	23789	24532

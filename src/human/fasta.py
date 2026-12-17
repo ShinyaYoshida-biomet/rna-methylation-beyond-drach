@@ -6,11 +6,25 @@ import re
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-COLUMNS = (
-    "pair_id label label_definition atlas_id chrom position strand gene_id gene_name "
-    "atlas_annotation region_class drach_5mer sequence_101nt distance_to_paired_positive "
-    "split transcript_id fasta_header"
-).split()
+COLUMNS = [
+    "pair_id",
+    "label",
+    "label_definition",
+    "atlas_id",
+    "chrom",
+    "position",
+    "strand",
+    "gene_id",
+    "gene_name",
+    "atlas_annotation",
+    "region_class",
+    "drach_5mer",
+    "sequence_101nt",
+    "distance_to_paired_positive",
+    "split",
+    "transcript_id",
+    "fasta_header",
+]
 LOCUS = re.compile(r"(.+):(\d+)-(\d+)\(([+-])\)")
 DRACH = re.compile(r"[AGT][AG]AC[ACT]")
 

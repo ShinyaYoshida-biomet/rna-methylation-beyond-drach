@@ -3,11 +3,28 @@
 import re
 import sys
 
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import torch
 
 from src.experiments.run_onehot_cnn import SequenceCNN
+
+
+def plot_heatmap(maps, strong):
+    # Calibrate colors on all positive test windows, then display the selected rows.
+    ceiling = np.nanquantile(np.stack(list(maps.values())), 0.995)
+    ordered = strong.sort_values(["peak_offset", "pair"])
+    panel = np.stack([maps[pair] for pair in ordered.pair])
+    palette = plt.get_cmap("YlOrRd").copy()
+    palette.set_bad("#c4c7ca")
+    plt.imsave(
+        "strong_peaks.png",
+        np.repeat(panel, 8, axis=1),
+        cmap=palette,
+        vmin=0,
+        vmax=ceiling,
+    )
 
 
 def main():
@@ -27,6 +44,7 @@ def main():
     offsets = np.r_[np.arange(-22, -5), np.arange(3, 20)]
     motif = re.compile(r"(?=([AGT][AG]AC[ACT]))")
     records = []
+    maps = {}
     for i in range(0, len(data), 128):
         batch = data.iloc[i : i + 128]
         seq = np.array([list(s) for s in batch.seq])
@@ -50,6 +68,11 @@ def main():
             mask = np.zeros(len(r.seq), bool)
             for match in motif.finditer(r.seq):
                 mask[match.start() : match.start() + 5] = True
+            if r.split == "test" and r.label == "positive":
+                positions = r.anchor + np.arange(-22, 23)
+                signal = np.interp(positions, 0.5 + 2 * np.arange(len(cam)), cam)
+                signal[mask[positions]] = np.nan
+                maps[r.pair] = signal
             available = np.array([not mask[j : j + 4].any() for j in starts])
             entry = {
                 "split": r.split,
@@ -80,6 +103,10 @@ def main():
     strong = df.query("split=='test' and label=='positive' and strong").copy()
     strong["peak_offset"] = strong.peak_offset.astype(int)
     strong.to_csv("strong.tsv", sep="\t", index=False)
+    plot_heatmap(maps, strong)
+    strong[["pair", "peak_offset"]].sort_values("pair").to_csv(
+        "peak_positions.tsv", sep="\t", index=False
+    )
     print(len(strong), "strong peaks")
 
 

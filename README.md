@@ -2,7 +2,7 @@
 
 ## Final presentation · human DeepM6ASeq
 
-[Read the PDF](slides/beyond_drach/Beyond%20DRACH.pdf) · [Edit in Keynote](slides/beyond_drach/Beyond%20DRACH.key) · [Find the evidence for each page](slides/beyond_drach/README.md)
+[Read the PDF](slides/beyond_drach/Beyond%20DRACH.pdf) · [Find the evidence for each page](slides/beyond_drach/README.md)
 
 Reproduce the final human analysis from the repository root with uv, Make and curl.
 

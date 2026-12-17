@@ -19,3 +19,6 @@ raw_data/
 derived_data/
 artifacts/
 m6a_atlas_human_hela_clip.tsv
+
+# Keep editable Keynote presentations local. Share the exported PDF.
+/slides/beyond_drach/*.key

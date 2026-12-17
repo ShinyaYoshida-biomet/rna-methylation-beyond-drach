@@ -1,8 +1,8 @@
 # Beyond DRACH · final human presentation
 
-[Read the 25-page PDF](Beyond%20DRACH.pdf) · [Download the editable Keynote deck](Beyond%20DRACH.key) · [Reproduce the results](../../workflows/human_deepm6aseq/README.md)
+[Read the 25-page PDF](Beyond%20DRACH.pdf) · [Reproduce the results](../../workflows/human_deepm6aseq/README.md)
 
-Use the PDF for page numbers. The release follows the December 8 presentation, with corrections to the methods, peak overlap, cell-source comparison and distance heading. The Keynote file retains skipped slides for editing. Leave them skipped when exporting. The earlier HTML and transcript belong to an earlier presentation.
+Use the PDF for page numbers. The release follows the December 8 presentation, with corrections to the methods, peak overlap, cell-source comparison and distance heading. Keep the editable Keynote deck locally and export only the visible slides to the shared PDF. The earlier HTML and transcript belong to an earlier presentation.
 
 ## Where each number comes from
 

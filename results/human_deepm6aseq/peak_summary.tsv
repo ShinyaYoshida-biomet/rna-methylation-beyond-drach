@@ -1,0 +1,7 @@
+	windows	total
+matrix_hit_in_flank	18	190
+exact_anywhere	9	190
+exact_in_flank	1	190
+peak_overlaps_exact_in_flank	0	190
+peak_overlaps_matrix_in_flank	8	190
+second_DRACH	177	190

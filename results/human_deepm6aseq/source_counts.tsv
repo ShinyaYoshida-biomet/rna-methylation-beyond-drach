@@ -1,0 +1,9 @@
+source	windows	positive_hits	matched_control_hits	clusters
+A549	521	51	25	367
+A549+CD8T	245	15	12	211
+A549+CD8T+HEK293	42	1	2	39
+A549+HEK293	25	2	0	24
+CD8T	276	26	11	219
+CD8T+HEK293	114	10	1	104
+HEK293	544	31	35	393
+Unassigned	460	40	29	330

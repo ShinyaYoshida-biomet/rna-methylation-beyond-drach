@@ -1,0 +1,2 @@
+# Preserve raw ChIPMunk output, including its two space-terminated footer lines.
+matrices/*/*.txt -text whitespace=-blank-at-eol

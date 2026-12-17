@@ -1,12 +1,14 @@
 """Run fresh ChIPMunk discovery or test archived matrices on the published split."""
 
 import argparse
-from pathlib import Path
 import subprocess
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
-from src.motifs.chipmunk import read_chipmunk, sha256, JAR_SHA256
+
 from scripts.analyze_motif_followup import holm
+from src.motifs.chipmunk import JAR_SHA256, read_chipmunk, sha256
 
 
 def selected_motif(results):
@@ -93,7 +95,7 @@ def test_flank(side, a, seen, matrices, jar):
             # Pairs with a shared sequence or original sample ID move together.
             parent = {k: k for k in pairs.index}
 
-            def root(k):
+            def root(k, parent=parent):
                 while parent[k] != k:
                     parent[k] = parent[parent[k]]
                     k = parent[k]
@@ -116,18 +118,18 @@ def test_flank(side, a, seen, matrices, jar):
             ) @ delta
             p = (1 + sum(abs(null) >= abs(delta.sum()))) / 10000
             results.append(
-                dict(
-                    side=side,
-                    motif=name,
-                    consensus="".join("ACGU"[i] for i in pwm.argmax(1)),
-                    analysis=mode,
-                    pairs=len(pairs),
-                    clusters=len(delta),
-                    threshold=cutoff,
-                    positive=pairs.positive.mean(),
-                    control=pairs.candidate_negative.mean(),
-                    p=p,
-                )
+                {
+                    "side": side,
+                    "motif": name,
+                    "consensus": "".join("ACGU"[i] for i in pwm.argmax(1)),
+                    "analysis": mode,
+                    "pairs": len(pairs),
+                    "clusters": len(delta),
+                    "threshold": cutoff,
+                    "positive": pairs.positive.mean(),
+                    "control": pairs.candidate_negative.mean(),
+                    "p": p,
+                }
             )
     return results
 

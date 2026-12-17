@@ -14,7 +14,9 @@ def read_rows(path):
 
 
 def save(path, names, counts):
-    order = sorted(zip(names, counts.tolist()), key=lambda row: (-row[1], row[0]))
+    order = sorted(
+        zip(names, counts.tolist(), strict=False), key=lambda row: (-row[1], row[0])
+    )
     rows = []
     for index, (name, count) in enumerate(order):
         if index == 0 or order[index - 1][1] != count:
@@ -53,6 +55,7 @@ def main(anchors, cohort, summary):
                 "ACGU",
             ],
             "ACGURYSWKMBDHVN",
+            strict=False,
         )
     )
     exact = ["".join(w) for w in product(letters, repeat=len(groups))]
@@ -91,7 +94,7 @@ def main(anchors, cohort, summary):
     matches = [
         row
         for row in ranked_words
-        if all(b in group for b, group in zip(row[1], groups))
+        if all(b in group for b, group in zip(row[1], groups, strict=False))
     ]
     with open("matching_words.tsv", "w", newline="") as stream:
         writer = csv.writer(stream, delimiter="\t", lineterminator="\n")

@@ -31,6 +31,7 @@ def main(paths):
                 "ACGU",
             ],
             "ACGURYSWKMBDHVN",
+            strict=False,
         )
     )
     summaries, candidates = [], []

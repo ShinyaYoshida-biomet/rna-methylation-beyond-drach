@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Combine four DeepM6ASeq FASTA files into a HeLa-style sample table."""
 
 import argparse
@@ -47,16 +46,16 @@ def parse_record(header, sequence):
     if int(end) - int(start) != 101 or len(sequence) != 101:
         raise ValueError(f"Expected a 101-nt sequence and interval: {header}")
     motif = sequence[48:53].upper().replace("U", "T")
-    return dict(
-        pair_id=fields[1],
-        chrom=chrom,
-        position=int(start) + 51,
-        strand=strand,
-        sequence_101nt=sequence,
-        drach_5mer=motif if DRACH.fullmatch(motif) else "",
-        transcript_id=fields[2] if len(fields) > 2 else "",
-        fasta_header=header,
-    )
+    return {
+        "pair_id": fields[1],
+        "chrom": chrom,
+        "position": int(start) + 51,
+        "strand": strand,
+        "sequence_101nt": sequence,
+        "drach_5mer": motif if DRACH.fullmatch(motif) else "",
+        "transcript_id": fields[2] if len(fields) > 2 else "",
+        "fasta_header": header,
+    }
 
 
 def main():

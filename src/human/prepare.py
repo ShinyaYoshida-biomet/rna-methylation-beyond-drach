@@ -1,12 +1,13 @@
 """Keep the published human split and match controls within each split."""
 
 import re
-from pathlib import Path
 import subprocess
 import sys
 import tarfile
-from tempfile import TemporaryDirectory
 from collections import defaultdict
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
 import pandas as pd
 
 
@@ -74,16 +75,16 @@ def match():
                         for idx, center in [(i, k), (n, j)]:
                             r = d.loc[idx]
                             rows.append(
-                                dict(
-                                    split=split,
-                                    label=r.label,
-                                    pair=i,
-                                    anchor=center,
-                                    motif=m,
-                                    source_pair=r.pair_id,
-                                    header=r.fasta_header,
-                                    seq=r.sequence_101nt,
-                                )
+                                {
+                                    "split": split,
+                                    "label": r.label,
+                                    "pair": i,
+                                    "anchor": center,
+                                    "motif": m,
+                                    "source_pair": r.pair_id,
+                                    "header": r.fasta_header,
+                                    "seq": r.sequence_101nt,
+                                }
                             )
                         break
     a = pd.DataFrame(rows)

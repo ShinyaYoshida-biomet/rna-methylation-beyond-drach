@@ -2,9 +2,9 @@
 
 import argparse
 import hashlib
-from pathlib import Path
 import subprocess
 import tempfile
+from pathlib import Path
 
 from src.motifs.chipmunk import JAR_SHA256, JAR_URL
 

@@ -2,9 +2,11 @@
 
 import re
 import sys
+
 import numpy as np
 import pandas as pd
 import torch
+
 from src.experiments.run_onehot_cnn import SequenceCNN
 
 
@@ -42,19 +44,19 @@ def main():
             )
         grads = torch.autograd.grad(logits.sum(), act)[0]
         raw = (act * grads.mean(-1, keepdim=True)).sum(1).relu().detach().numpy()
-        for r, cam in zip(batch.itertuples(), raw):
+        for r, cam in zip(batch.itertuples(), raw, strict=False):
             assert motif.match(r.seq, r.anchor - 2)
             starts = r.anchor + offsets
             mask = np.zeros(len(r.seq), bool)
             for match in motif.finditer(r.seq):
                 mask[match.start() : match.start() + 5] = True
             available = np.array([not mask[j : j + 4].any() for j in starts])
-            entry = dict(
-                split=r.split,
-                label=r.label,
-                pair=r.pair,
-                eligible_intervals=int(available.sum()),
-            )
+            entry = {
+                "split": r.split,
+                "label": r.label,
+                "pair": r.pair,
+                "eligible_intervals": int(available.sum()),
+            }
             if available.any():
                 values = np.interp(
                     starts[:, None] + np.arange(4), 0.5 + 2 * np.arange(len(cam)), cam

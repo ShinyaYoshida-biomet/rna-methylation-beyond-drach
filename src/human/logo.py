@@ -1,12 +1,14 @@
 """Plot each base's frequency in the human training matrix."""
 
 import sys
+from pathlib import Path
+
 import matplotlib.pyplot as plt
 from matplotlib.font_manager import FontProperties
 from matplotlib.patches import PathPatch
 from matplotlib.textpath import TextPath
 from matplotlib.transforms import Affine2D
-from pathlib import Path
+
 from src.human.enrichment import selected_motif
 from src.motifs.chipmunk import read_chipmunk
 
@@ -16,7 +18,12 @@ def logo(matrix):
     for position, column in enumerate(matrix, 1):
         bottom = 0
         for frequency, letter, color in sorted(
-            zip(column, "ACGU", ["#2ca02c", "#1f77b4", "#ff7f0e", "#d62728"])
+            zip(
+                column,
+                "ACGU",
+                ["#2ca02c", "#1f77b4", "#ff7f0e", "#d62728"],
+                strict=False,
+            )
         ):
             if frequency == 0:
                 continue

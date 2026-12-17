@@ -26,6 +26,7 @@ IUPAC = dict(
             "ACGU",
         ),
         "ACGUMRWSYKVHDBN",
+        strict=False,
     )
 )
 
@@ -33,7 +34,7 @@ IUPAC = dict(
 def summarize(matrix):
     modal, codes = [], []
     for column in matrix:
-        ordered = sorted(zip("ACGU", column), key=lambda item: -item[1])
+        ordered = sorted(zip("ACGU", column, strict=False), key=lambda item: -item[1])
         modal.append(ordered[0][0])
         retained = []
         mass = 0.0

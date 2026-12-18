@@ -26,42 +26,23 @@ They extracted 101-base segments, or **windows**, from each transcript.
 
 The [DeepM6ASeq archive](https://github.com/rreybeyb/DeepM6ASeq/tree/master/data) covers humans, mice and zebrafish. We used four files from `data/hs/`, excluding the separate HepG2 and brain datasets and the unbalanced test controls. A transcript or cell source can contribute multiple windows.
 
-We kept the [published split](../../results/human_deepm6aseq/published_split.tsv) of 79.5% training and 20.5% test windows.
+We used the [published training and test sets](../../results/human_deepm6aseq/published_split.tsv) for our convolutional neural network (CNN). For the flank analysis, we searched for a control for each eligible positive within its own set. Only positives with a suitable control entered the paired analysis.
 
-### From 61,661 human windows to 11,216 matched pairs
-
-We used all windows for the convolutional neural network (CNN). For the flank comparison, we rematched positives and controls by DRACH sequence and position within each split.
+### From 61,661 human windows to 11,216 pairs
 
 ```text
-           61,661 human windows from DeepM6ASeq (101 nt each)
-                 49,050 training  |  12,611 test
-                                  |
-              +-------------------+----> CNN uses all 61,661
-              |
-              v
-     Match within each split (counts below combine both splits)
-              +---------------------------------------+
-              |                                       |
-       30,839 positives                     30,822 candidate controls
-              |                                       |
-       29,907 with a DRACH                  24,893 with a DRACH
-              |                                       |
-       24,854 with the reported A           Consider every DRACH
-       at the center of a DRACH             in each control window
-              |                                       |
-              |      Require 20 usable bases          |
-              |      on each side of DRACH            |
-              v                                       v
-       14,574 eligible positives            19,420 eligible controls
-              |                                       |
-              +-------------------+-------------------+
-                                  |
-                   Match identical five-base sequences
-                   with A positions at most 5 nt apart
-                                  |
-               Training         8,989 pairs    17,978 windows
-               Test             2,227 pairs     4,454 windows
-               Total           11,216 pairs    22,432 windows
+                                      Training              Test
+All windows used for the CNN           49,050             12,611
+Share of all windows                   79.5%              20.5%
+                                          |                  |
+Select eligible DRACH sites               v                  v
+  Positive windows                     11,648              2,926
+  Candidate control windows            15,457              3,963
+                                          |                  |
+Find one control per positive             v                  v
+  Positives without a control           2,659                699
+  Pairs retained                        8,989              2,227
+  Windows in those pairs               17,978              4,454
 ```
 
 ## Which DRACH sites and flanks qualified
@@ -78,7 +59,7 @@ Each window counts once, even if it contains several DRACHs.
 
 - **Positives.** The reported A must be the middle A of the selected DRACH. Its zero-based position appears immediately before `::` in the FASTA header.
 - **Controls.** We considered all DRACH occurrences, including overlaps. One eligible occurrence was sufficient.
-- **Both.** We required at least 20 known bases on each side. The central A must lie at offset 22–78, with no `N` in the 45-base interval.
+- **Both.** For the [flank check](../../results/human_deepm6aseq/anchor_qc.tsv), the central A had to lie at offset 22–78, with no unknown base (`N`) in the interval shown below.
 
 ```text
                               selected A
@@ -92,7 +73,7 @@ Each window counts once, even if it contains several DRACHs.
 
 A 10-base flank cannot fit the longest motifs in our [4–12 nt ChIPMunk search](chipmunk_motif_enrichment.md#why-we-searched-for-motifs-4-to-12-bases-long). A 20-base flank accommodates the full range. Longer flanks exclude more sites near window edges.
 
-We later compared four widths **before matching**. For each positive with DRACH at the reported A, we counted outward to the first `N` or window edge. Both sides had to reach the specified width.
+We later compared how many positives were eligible at four widths **before pairing**. For each positive with DRACH at the reported A, we counted outward to the first `N` or window edge. Both sides had to reach the specified width.
 
 | Bases per side | Training windows (of 19,792) | Test windows (of 5,062) |
 |---:|---:|---:|
@@ -105,24 +86,39 @@ Increasing the width from 20 to 30 nt would exclude another 1,036 test positives
 
 ## How we built each pair
 
-Our [matching algorithm](../../src/human/prepare.py) required an unused control with the **same DRACH sequence** and a central A **within five positions** of the positive’s A. We compared offsets within the windows, which could come from different genes, cell types or genomic regions.
+The nearest control on the same transcript could have a different DRACH. We therefore [searched all eligible controls](../../src/human/prepare.py) in the same set, even if they came from a different gene, cell type or genomic region.
+
+| Criterion | Requirement |
+|---|---|
+| DRACH sequence | All five bases must be identical in the positive and control. |
+| DRACH position | The central A must be at the same position or up to 5 nt away in the other window. |
+| Flanking sequence | Both windows need at least 20 usable bases on each side of the selected DRACH. |
+| Reuse | Each control window can be used only once, even if it contains several DRACHs. |
+
+Both candidate controls below are unused and pass the flank check.
+
+```text
+             RNA segment          A offset    Decision
+Positive     -----GGACA-------       38
+Control 1    -------GGACA-----       40       Keep (same word, 2 nt apart)
+Control 2    -----GGACU-------       38       Reject (last base differs)
+```
 
 <details>
-<summary>Sequence notation and matching order</summary>
+<summary>How we chose among multiple controls</summary>
 
-DRACH allows A/G/U at D, A/G at R and A/C/U at H. A and C are fixed. The FASTA files use T for U. GGACA and UAACA both qualify, but they cannot form a pair.
+In the DRACH code, D allows A/G/U, R allows A/G and H allows A/C/U. The FASTA files use T for U. We indexed every eligible control site by its five letters and the offset of its central A.
 
-1. Index eligible control sites by sequence and A offset. A window may contribute multiple sites.
-2. Visit unmatched positives in FASTA order, first matching identical offsets, then making one pass each for distances of 1 through 5 nt. At a tie, try the lower offset first. For identical sequences and offsets, use the last available control in FASTA order.
-3. Remove every site in a control once it is used. Exclude positives still unmatched after the last pass.
+1. Visit positives in FASTA order and look for identical offsets first.
+2. Revisit unpaired positives in separate passes for differences of 1 through 5 nt. At equal distance, try the lower control offset first. For the same sequence and offset, take the last available control in FASTA order.
+3. As soon as a control is used, remove all its sites from consideration.
 
 </details>
 
-### A real example from the human test set
+<details>
+<summary>Inspect the real GGACA pair in the test set</summary>
 
-The reported A in `site_9776` lies at offset 38 in GGACA. None of the three DRACHs in its original nearby control was GGACA. Another control, `site_4384`, had two matches. Offset 10 lacked enough upstream sequence. Offset 40 qualified, giving pair `50289` in `anchors.tsv`.
-
-The 45-base excerpts below align on GGACA.
+The reported A in `site_9776` lies at offset 38 in GGACA. None of the three DRACHs in its original nearby control was GGACA. Control `site_4384` contained GGACA twice. Offset 10 lacked enough upstream sequence, so we used offset 40 for pair `50289`.
 
 ```text
                      5' flank              DRACH   3' flank
@@ -130,11 +126,16 @@ Positive  site_9776  UAUCGCUGACUUCAUGGAAU  GGACA   UCCUGUAUAAGCACUGAAAA
 Control   site_4384  GAGUCAGACCUGGAGGUGGC  GGACA   GGUGGGCUUGCUGUGUACAC
 ```
 
-In `anchors.tsv`, `source_pair` preserves the original ID, `pair` links the matched rows and `anchor` records the selected A’s offset.
+In `anchors.tsv`, `source_pair` preserves the original ID, `pair` links the two rows and `anchor` records the selected A’s offset. The excerpts above align on GGACA for display.
+
+</details>
 
 ## Final training and test datasets
 
-### How many windows passed each step?
+Of **11,648 eligible training positives**, 2,659 had no suitable unused control. The remaining **8,989 positives** each contributed one pair, giving 17,978 training windows. The same procedure yielded **2,227 test pairs**.
+
+<details>
+<summary>Counts at every selection step</summary>
 
 | Selection step | Training | Test | Total |
 |---|---:|---:|---:|
@@ -145,12 +146,14 @@ In `anchors.tsv`, `source_pair` preserves the original ID, `pair` links the matc
 | All candidate control windows | 24,518 | 6,304 | 30,822 |
 | With a DRACH anywhere | 19,761 | 5,132 | 24,893 |
 | **Eligible controls after the flank check** | **15,457** | **3,963** | **19,420** |
-| Eligible positives left unmatched | 2,659 | 699 | 3,358 |
+| Eligible positives without a control | 2,659 | 699 | 3,358 |
 | Eligible controls left unused | 6,468 | 1,736 | 8,204 |
-| **Matched pairs** | **8,989** | **2,227** | **11,216** |
+| **Pairs retained** | **8,989** | **2,227** | **11,216** |
 | **Windows in those pairs** | **17,978** | **4,454** | **22,432** |
 
-Of the test positives that passed the [flank check](../../results/human_deepm6aseq/anchor_qc.tsv), 699 lacked an unused control with the required DRACH and offset. The resulting pairs were 80.1% training and 19.9% test. We did not reshuffle or stratify them by tissue or cancer status.
+Training pairs accounted for 80.1% of all pairs and test pairs for 19.9%. We did not reshuffle the pairs or stratify them by tissue or cancer status.
+
+</details>
 
 ### Which analysis used which sequences?
 
@@ -165,7 +168,7 @@ Neither the CNN nor the enrichment test measures how a flank change affects meth
 
 ### What do we know about the human cell sources?
 
-The FASTA headers lack cell labels. We [matched positive test sites to m6A-Atlas](../../src/human/sources.py) by genomic position, strand and the 45-base sequence, assigning at least one source to 1,767 windows.
+The FASTA headers lack cell labels. We [looked up positive test sites in m6A-Atlas](../../src/human/sources.py) by genomic position, strand and the 45-base sequence, assigning at least one source to 1,767 windows.
 
 | Source linked to the positive site | Matched test pairs |
 |---|---:|
@@ -191,7 +194,7 @@ Our [earlier zebrafish analysis](../progress/2026-12-05_zebrafish_flank_distance
 
 Follow the [human workflow](../../workflows/human_deepm6aseq/README.md). The [downloader](../../src/human/download.py) checks the archive's SHA-256 digest. The [FASTA converter](../../src/human/fasta.py) preserves the original headers.
 
-After `make reproduce-human`, look in `artifacts/human_deepm6aseq/` for `hs.tsv` (all windows), `offset_checks.tsv` (positive-site checks by strand), `anchor_qc.tsv` (window counts by DRACH content and flank availability) and `anchors.tsv` (two rows per matched pair). To inspect the example above, run this command from the repository root.
+After `make reproduce-human`, look in `artifacts/human_deepm6aseq/` for `hs.tsv` (all windows), `offset_checks.tsv` (positive-site checks by strand), `anchor_qc.tsv` (window counts by DRACH content and flank availability) and `anchors.tsv` (two rows per matched pair). To inspect the GGACA pair, run this command from the repository root.
 
 ```sh
 awk -F '\t' 'NR == 1 || $3 == 50289' artifacts/human_deepm6aseq/anchors.tsv

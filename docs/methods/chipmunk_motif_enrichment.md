@@ -6,7 +6,7 @@ The name **UGGCCA** gives the most frequent base at each position. **DDGMMH** de
 
 ## 1. Find patterns in training positives
 
-We used [human DeepM6ASeq pairs matched by DRACH and position](deepm6aseq_dataset.md#how-we-built-each-pair). For each positive window we extracted the 20 bases immediately before DRACH and the 20 bases immediately after it. We searched the two sides separately.
+We used [human DeepM6ASeq pairs matched by DRACH and position](deepm6aseq_dataset.md#how-we-built-each-pair). We searched the [20 bases on each side of DRACH](deepm6aseq_dataset.md#why-we-used-20-bases-on-each-side) separately in the positive training windows.
 
 A *k*-mer is a stretch of *k* consecutive bases. A 20-base flank contains 20 − *k* + 1 possible starting positions. For a six-base motif, that gives 15 overlapping words.
 

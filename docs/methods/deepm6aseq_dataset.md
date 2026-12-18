@@ -1,6 +1,6 @@
 # How we built matched RNA pairs from DeepM6ASeq
 
-We used **61,661 human RNA windows** to develop and evaluate our classifier. To study the bases around DRACH, we narrowed the dataset to **8,989 training pairs** and **2,227 test pairs**. Each pair contains one m6A-positive window and one control with the same five-base DRACH sequence at a similar position. This lets us compare the surrounding bases while holding the core sequence fixed.
+A **window** is a segment of 101 consecutive bases from a longer RNA transcript. We used **61,661 human RNA windows** from DeepM6ASeq to develop and evaluate our classifier. To study the bases around DRACH, we narrowed the dataset to **8,989 training pairs** and **2,227 test pairs**. Each pair contains one m6A-positive window and one control with the same five-base DRACH sequence at a similar position. This lets us compare the surrounding bases while holding the core sequence fixed.
 
 ## Where the windows came from
 
@@ -70,6 +70,21 @@ The original IDs remain in `source_pair`. The new `pair` column connects the two
 | Total windows in those pairs, including controls | **17,978** | **4,454** |
 
 In the test set, 6,118 positives contained a DRACH somewhere, but only 5,062 had one at the reported site. Of the 2,926 that also passed the flank check, 699 had no available control under the matching rules. Each of the remaining 2,227 contributed one pair.
+
+### Why we used 20 bases on each side
+
+ChIPMunk searched for motifs 4 to 12 bases long. A 10-base flank cannot fit the two longest lengths. A 20-base flank gives even a 12-base motif nine possible starting positions while retaining more than half of the positive windows with DRACH at the reported site in both splits.
+
+We later checked how many human positive windows would have enough sequence at each width **before matching controls**. We started with windows where the reported A is the middle A of a DRACH. On each side of the five-base DRACH, we counted consecutive bases up to the first unknown base (`N`) or the window edge. Both sides had to reach the specified length.
+
+| Bases per side | Training windows (of 19,792) | Test windows (of 5,062) |
+|---:|---:|---:|
+| 10 | 15,768 (79.7%) | 4,016 (79.3%) |
+| **20** | **11,648 (58.9%)** | **2,926 (57.8%)** |
+| 30 | 7,592 (38.4%) | 1,890 (37.3%) |
+| 40 | 3,425 (17.3%) | 840 (16.6%) |
+
+Requiring 30 bases instead of 20 would exclude another 1,036 test windows. We matched controls and tested motif enrichment only at 20 bases per side. The counts show how much data each width leaves available. They cannot tell us where the biological signal ends.
 
 ## Which analysis used which sequences?
 

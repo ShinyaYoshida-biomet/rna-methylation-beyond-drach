@@ -2,39 +2,35 @@
 
 ## How researchers detect m6A in RNA
 
-Which adenosine in an RNA sequence carries the N⁶-methyladenosine (m6A) modification? **miCLIP** (m6A individual-nucleotide-resolution crosslinking and immunoprecipitation) is a sequencing method that can pinpoint individual modified bases.
-
-Researchers use ultraviolet light to attach an m6A-specific antibody to RNA. When the RNA is copied into DNA, the attached antibody can cause characteristic copying errors or stops. These signals help locate the modified base ([Linder et al., 2015](https://www.nature.com/articles/nmeth.3453)). A related method, **m6A-CLIP-seq**, also maps individual sites ([Ke et al., 2015](https://pubmed.ncbi.nlm.nih.gov/26404942/)).
+**miCLIP** (m6A individual-nucleotide-resolution crosslinking and immunoprecipitation) maps N⁶-methyladenosine (m6A) at single-base resolution. UV light crosslinks an antibody to RNA at a modified site. Characteristic errors or stops when the RNA is copied into DNA reveal the site’s position ([Linder et al., 2015](https://www.nature.com/articles/nmeth.3453)). A related method, m6A-CLIP-seq, also maps individual sites ([Ke et al., 2015](https://pubmed.ncbi.nlm.nih.gov/26404942/)).
 
 ## Where the experimental results are available
 
-Researchers deposit sequencing data in public repositories such as the Gene Expression Omnibus (GEO). [m6A-Atlas v2.0](https://doi.org/10.1093/nar/gkad691) brings together sites reported by 13 high-resolution methods across seven species. Its [human cell-source table](https://rnamd.org/m6a/download/high/hg38/hg38_CL_Tech.txt.gz) includes records from two studies relevant to our analysis.
+The Gene Expression Omnibus (GEO) hosts sequencing data. [m6A-Atlas v2.0](https://doi.org/10.1093/nar/gkad691) compiles sites from 13 high-resolution methods across seven species. We used two studies in its [human data table](https://rnamd.org/m6a/download/high/hg38/hg38_CL_Tech.txt.gz) to [identify cell sources](#what-do-we-know-about-the-human-cell-sources).
 
 | GEO study | Method recorded in m6A-Atlas | Human cells we looked up |
 |---|---|---|
 | [GSE63753](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE63753) | miCLIP | HEK293 |
 | [GSE71154](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE71154) | m6A-CLIP-seq | A549 and CD8+ T cells |
 
-**DeepM6ASeq supplied our RNA sequences and their labels.** We later used m6A-Atlas to [identify possible cell sources](#what-do-we-know-about-the-human-cell-sources) for the positive sites in our matched test pairs.
+## How Zhang and Hamada built the DeepM6ASeq dataset
 
-## How DeepM6ASeq turned sites into sequence windows
+The developers of **DeepM6ASeq**, [Zhang and Hamada (2018)](https://doi.org/10.1186/s12859-018-2516-4), trained their model to predict the presence of m6A from an RNA sequence alone. They mapped published sites to the longest annotated transcript of each gene in Ensembl release 91. To limit overlap, they grouped sites within 50 nucleotides (nt) of one another and selected a central site per group.
 
-[Zhang and Hamada (2018)](https://doi.org/10.1186/s12859-018-2516-4) used published m6A sites to build a dataset for training DeepM6ASeq to predict whether an RNA sequence contains m6A. They mapped sites to the longest annotated transcript of each gene in Ensembl release 91. To reduce redundancy, they grouped sites within 50 nucleotides (nt) of one another and chose a central site to represent each group.
+They extracted 101-base segments, or **windows**, from each transcript.
 
-A **window** is a segment of 101 consecutive bases from a transcript. The authors created two kinds of windows.
-
-- **Positive windows** contained at least one reported m6A site. The authors randomly varied the window start where possible, so the reported A could lie away from the midpoint.
-- **Candidate controls** contained no reported m6A site. For each positive, the authors searched upstream and downstream for the closest eligible window. Some short transcripts had no suitable control. A control can still contain a sequence that permits methylation. An undetected m6A site could also be present.
+- **Positive.** Each window contained a selected site. The authors varied the window start at random where possible, so the reported A could lie away from the midpoint.
+- **Control.** They chose the nearest window upstream or downstream on the same transcript with no reported m6A site. Short transcripts sometimes lacked a suitable control. Undetected methylation was still possible.
 
 ## Which human windows we used
 
-The [DeepM6ASeq archive](https://github.com/rreybeyb/DeepM6ASeq/tree/master/data) contains human, mouse and zebrafish sequences. We read four human files from `data/hs/`, excluding the separate HepG2 and brain datasets and the unbalanced test controls. The **61,661 human windows** included 30,839 positives and 30,822 candidate controls. A transcript or cell source can contribute many windows.
+The [DeepM6ASeq archive](https://github.com/rreybeyb/DeepM6ASeq/tree/master/data) covers humans, mice and zebrafish. We used four files from `data/hs/`, excluding the separate HepG2 and brain datasets and the unbalanced test controls. A transcript or cell source can contribute multiple windows.
 
-We kept the [published split](../../results/human_deepm6aseq/published_split.tsv) of 49,050 training windows (79.5%) and 12,611 test windows (20.5%). We used all four files to develop and evaluate our human convolutional neural network (CNN). To compare the bases surrounding DRACH, we built a smaller set of pairs **separately within each split**.
+We kept the [published split](../../results/human_deepm6aseq/published_split.tsv) of 79.5% training and 20.5% test windows.
 
 ### From 61,661 human windows to 11,216 matched pairs
 
-**DRACH** is a five-base RNA pattern often found at m6A sites. It can also occur in controls. We wanted to compare the **flanks**, the bases immediately before and after DRACH, while keeping the five bases themselves the same.
+We used all windows for the convolutional neural network (CNN). For the flank comparison, we rematched positives and controls by DRACH sequence and position within each split.
 
 ```text
            61,661 human windows from DeepM6ASeq (101 nt each)
@@ -70,9 +66,7 @@ We kept the [published split](../../results/human_deepm6aseq/published_split.tsv
 
 ## Which DRACH sites and flanks qualified
 
-DRACH describes a family of five-base sequences. D allows A, G or U, R allows A or G, and H allows A, C or U. The middle A and the following C are fixed. For example, **GGACA** is one DRACH sequence. The FASTA files use T where we show U in RNA.
-
-Of the 61,661 windows, **54,800 contained at least one DRACH**. A window with several occurrences counts once in this table.
+Each window counts once, even if it contains several DRACHs.
 
 | Human FASTA file | At least one DRACH anywhere | No DRACH | All windows |
 |---|---:|---:|---:|
@@ -82,11 +76,9 @@ Of the 61,661 windows, **54,800 contained at least one DRACH**. A window with se
 | `test_neg.fa` | 5,132 | 1,172 | 6,304 |
 | **Total** | **54,800** | **6,861** | **61,661** |
 
-For **positive windows**, we read the position of the reported A from the number immediately before `::` in the FASTA header. Positions start at zero. We required this A to be the middle base of a DRACH. For example, 6,118 test positives contained a DRACH somewhere, but only 5,062 had one at the reported site.
-
-For **control windows**, there was no reported m6A position to guide us. We considered every DRACH, including overlapping occurrences. A control qualified if at least one occurrence passed the flank check.
-
-For **both groups**, we required at least 20 consecutive known bases on each side of the five-base motif. We excluded any candidate site with an unknown base (`N`) in the resulting 45-base interval. In a 101-base window, the central A must therefore be at offset 22 through 78, inclusive.
+- **Positives.** The reported A must be the middle A of the selected DRACH. Its zero-based position appears immediately before `::` in the FASTA header.
+- **Controls.** We considered all DRACH occurrences, including overlaps. One eligible occurrence was sufficient.
+- **Both.** We required at least 20 known bases on each side. The central A must lie at offset 22–78, with no `N` in the 45-base interval.
 
 ```text
                               selected A
@@ -98,9 +90,9 @@ For **both groups**, we required at least 20 consecutive known bases on each sid
 
 ## Why we used 20 bases on each side
 
-We used [ChIPMunk](chipmunk_motif_enrichment.md) to search each flank for recurring patterns, or motifs, 4 to 12 bases long. A 10-base flank gives a 10-base motif only one possible starting position and cannot fit an 11- or 12-base motif. A 20-base flank gives a 12-base motif nine possible starts and a six-base motif 15.
+A 10-base flank cannot fit the longest motifs in our [4–12 nt ChIPMunk search](chipmunk_motif_enrichment.md#why-we-searched-for-motifs-4-to-12-bases-long). A 20-base flank accommodates the full range. Longer flanks exclude more sites near window edges.
 
-Longer flanks leave fewer usable windows because the reported A can lie near either edge. We later checked how many windows each flank length would retain **before control matching**. We started with the 19,792 training positives and 5,062 test positives that had a DRACH at the reported A. We counted outward from each end of DRACH to the first `N` or the window edge. The percentages show how many of those windows had enough sequence on both sides.
+We later compared four widths **before matching**. For each positive with DRACH at the reported A, we counted outward to the first `N` or window edge. Both sides had to reach the specified width.
 
 | Bases per side | Training windows (of 19,792) | Test windows (of 5,062) |
 |---:|---:|---:|
@@ -109,25 +101,28 @@ Longer flanks leave fewer usable windows because the reported A can lie near eit
 | 30 | 7,592 (38.4%) | 1,890 (37.3%) |
 | 40 | 3,425 (17.3%) | 840 (16.6%) |
 
-**A 20-base flank was the shortest option we compared that could fit every candidate length.** It retained more than half of the positives with DRACH at the reported A in both splits. Requiring 30 bases would exclude another 1,036 test windows. We matched controls and tested enrichment only at 20 bases per side, so this comparison cannot establish which width gives the strongest biological signal.
+Increasing the width from 20 to 30 nt would exclude another 1,036 test positives. We tested enrichment only at 20 nt, so these counts cannot establish which width gives the strongest signal.
 
 ## How we built each pair
 
-DeepM6ASeq chose controls by proximity on the transcript. For our question, a nearby control could still differ at the very motif we wanted to hold constant. For example, GGACA and UAACA both fit DRACH. Matching GGACA with GGACA lets us ask whether the surrounding bases differ when the five core bases are identical.
+Our [matching algorithm](../../src/human/prepare.py) required an unused control with the **same DRACH sequence** and a central A **within five positions** of the positive’s A. We compared offsets within the windows, which could come from different genes, cell types or genomic regions.
 
-We ran the [matching algorithm](../../src/human/prepare.py) once on the training set and once on the test set.
+<details>
+<summary>Sequence notation and matching order</summary>
 
-1. **List eligible control sites.** Group each occurrence by its exact five letters and the position of its central A within the 101-base window. A single control can offer several sites.
-2. **Match the closest positions first.** First match all possible positives at identical offsets. Repeat for differences of 1, 2, 3, 4 and 5 nt, in that order. Within each pass, visit unmatched positives in FASTA order. At equal distance, try the lower control offset first. If several controls share the motif and offset, take the last available one in FASTA order.
-3. **Use each window once.** Once a control is paired, remove all its other sites from consideration. Exclude any positive still unmatched after the final pass.
+DRACH allows A/G/U at D, A/G at R and A/C/U at H. A and C are fixed. The FASTA files use T for U. GGACA and UAACA both qualify, but they cannot form a pair.
 
-The 5-nt limit compares positions **within the two windows**. The windows can come from different genes, cell types or genomic regions.
+1. Index eligible control sites by sequence and A offset. A window may contribute multiple sites.
+2. Visit unmatched positives in FASTA order, first matching identical offsets, then making one pass each for distances of 1 through 5 nt. At a tie, try the lower offset first. For identical sequences and offsets, use the last available control in FASTA order.
+3. Remove every site in a control once it is used. Exclude positives still unmatched after the last pass.
+
+</details>
 
 ### A real example from the human test set
 
-In positive `site_9776`, the reported A is at offset 38 in GGACA. Its original nearby control contains three DRACHs, but none is GGACA. A different control, `site_4384`, contains GGACA at offsets 10 and 40. Offset 10 leaves too little upstream sequence. Offset 40 qualifies and differs from 38 by only two bases.
+The reported A in `site_9776` lies at offset 38 in GGACA. None of the three DRACHs in its original nearby control was GGACA. Another control, `site_4384`, had two matches. Offset 10 lacked enough upstream sequence. Offset 40 qualified, giving pair `50289` in `anchors.tsv`.
 
-These are the 45-base excerpts from pair `50289` in `anchors.tsv`, aligned on GGACA for display.
+The 45-base excerpts below align on GGACA.
 
 ```text
                      5' flank              DRACH   3' flank
@@ -135,7 +130,7 @@ Positive  site_9776  UAUCGCUGACUUCAUGGAAU  GGACA   UCCUGUAUAAGCACUGAAAA
 Control   site_4384  GAGUCAGACCUGGAGGUGGC  GGACA   GGUGGGCUUGCUGUGUACAC
 ```
 
-The `source_pair` column preserves each original ID. The new `pair` column links the two rows we matched. The `anchor` column gives the selected A's offset in each full window.
+In `anchors.tsv`, `source_pair` preserves the original ID, `pair` links the matched rows and `anchor` records the selected A’s offset.
 
 ## Final training and test datasets
 
@@ -155,12 +150,9 @@ The `source_pair` column preserves each original ID. The new `pair` column links
 | **Matched pairs** | **8,989** | **2,227** | **11,216** |
 | **Windows in those pairs** | **17,978** | **4,454** | **22,432** |
 
-Passing the [flank check](../../results/human_deepm6aseq/anchor_qc.tsv) made a window eligible for matching. For example, 3,963 test controls were eligible, but 699 of the 2,926 eligible test positives had no unused control meeting both matching rules when the algorithm finished. That left **2,227 test pairs**, each with one positive and one control.
-
-Training accounted for 80.1% of the matched pairs and testing for 19.9%. These proportions resulted from matching within the published splits. We did not reshuffle the pairs or stratify them by tissue or cancer status.
+Of the test positives that passed the [flank check](../../results/human_deepm6aseq/anchor_qc.tsv), 699 lacked an unused control with the required DRACH and offset. The resulting pairs were 80.1% training and 19.9% test. We did not reshuffle or stratify them by tissue or cancer status.
 
 ### Which analysis used which sequences?
-
 
 | Analysis | Training | Test |
 |---|---|---|
@@ -169,11 +161,11 @@ Training accounted for 80.1% of the matched pairs and testing for 19.9%. These p
 | [Grad-CAM](../../src/human/gradcam.py) | 17,978 matched windows for the peak cutoff | 190 of the 2,227 matched positives exceeded the cutoff |
 | [Second-DRACH edits](../../results/human_deepm6aseq/coverage.tsv) | Used the trained CNN | 1,914 eligible positives and 1,605 eligible controls, selected independently of the 190 strong peaks |
 
-The CNN predicts the label of the whole window. The matched analysis asks whether a nearby pattern appears more often in positive windows after matching the selected DRACH. Neither analysis directly measures how changing a flank affects methylation at an individual A.
+Neither the CNN nor the enrichment test measures how a flank change affects methylation at an individual A.
 
 ### What do we know about the human cell sources?
 
-The FASTA records do not give a cell type for each window. We [compared positive test sites with m6A-Atlas](../../src/human/sources.py) using genomic position, strand and the 45-base sequence around each site. We linked 1,767 of the 2,227 positive windows to at least one of the three cell sources in the two GEO studies.
+The FASTA headers lack cell labels. We [matched positive test sites to m6A-Atlas](../../src/human/sources.py) by genomic position, strand and the 45-base sequence, assigning at least one source to 1,767 windows.
 
 | Source linked to the positive site | Matched test pairs |
 |---|---:|
@@ -184,22 +176,20 @@ The FASTA records do not give a cell type for each window. We [compared positive
 | No assignment from these records | 460 |
 | **Total** | **2,227** |
 
-These [source assignments](../../results/human_deepm6aseq/source_counts.tsv) describe the positive site in each pair. They cannot establish the source of its matched control or support a healthy-versus-cancer comparison. The [source-specific enrichment table](../../results/human_deepm6aseq/source_enrichment.tsv) keeps the multi-source and unassigned pairs in the pooled result.
+The [assignments](../../results/human_deepm6aseq/source_counts.tsv) apply only to positives and cannot support a healthy-versus-cancer comparison. The [pooled enrichment result](../../results/human_deepm6aseq/source_enrichment.tsv) includes multi-source and unassigned pairs.
 
 ### Where zebrafish fits
 
-The same archive contains zebrafish (*Danio rerio*) in `data/dr/`. The original authors retained sites reported in both biological replicates. We used these files in an [earlier zebrafish analysis](../progress/2026-12-05_zebrafish_flank_distances.md).
+Our [earlier zebrafish analysis](../progress/2026-12-05_zebrafish_flank_distances.md) used the 27,759 *Danio rerio* windows in `data/dr/`. Zhang and Hamada retained sites shared by both biological replicates. All model training, discovery, calibration and validation reported here used human data only.
 
 | Zebrafish split | Positives | Candidate controls | All windows | Matched pairs in the earlier analysis |
 |---|---:|---:|---:|---:|
 | Training | 11,055 | 11,053 | 22,108 | 4,847 |
 | Test | 2,826 | 2,825 | 5,651 | 1,243 |
 
-All 27,759 zebrafish windows are separate from the 61,661 human windows. The final human CNN, motif discovery, cutoff calibration and validation used human data throughout.
-
 ### Inspect the pairs yourself
 
-Follow the [human workflow](../../workflows/human_deepm6aseq/README.md) to reproduce the data. The [downloader](../../src/human/download.py) checks the archive's SHA-256 digest. The [FASTA converter](../../src/human/fasta.py) preserves the original headers.
+Follow the [human workflow](../../workflows/human_deepm6aseq/README.md). The [downloader](../../src/human/download.py) checks the archive's SHA-256 digest. The [FASTA converter](../../src/human/fasta.py) preserves the original headers.
 
 After `make reproduce-human`, look in `artifacts/human_deepm6aseq/` for `hs.tsv` (all windows), `offset_checks.tsv` (positive-site checks by strand), `anchor_qc.tsv` (window counts by DRACH content and flank availability) and `anchors.tsv` (two rows per matched pair). To inspect the example above, run this command from the repository root.
 

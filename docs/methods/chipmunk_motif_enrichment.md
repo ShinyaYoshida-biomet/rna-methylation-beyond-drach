@@ -1,14 +1,12 @@
 # How we discovered and tested RNA motifs near DRACH
 
-We asked whether RNA sequences labeled m6A-positive were more likely than matched controls to contain a recurring pattern near DRACH. In the original human analysis, one downstream motif passed the [held-out test](../../results/human_deepm6aseq/candidates.tsv) after correction for ten candidates.
-
-**The original scoring matrix identified hits in 176 of 2,227 positive windows and 115 of 2,227 matched controls** (7.90% versus 5.16%, adjusted *p* = 0.003). Its consensus, **UGGCCA**, summarizes the most frequent base at each position. The ambiguity code **DDGMMH** allows additional bases. [Comparing the three ways to count hits](#what-counts-as-a-hit) shows why they give different results.
+One downstream motif passed the [original human enrichment test](../../results/human_deepm6aseq/candidates.tsv). Its scoring matrix identified hits in **7.90% of positives and 5.16% of matched controls** (Holm-adjusted *p* = 0.003). [Exact UGGCCA and the broader DDGMMH code](#what-counts-as-a-hit) gave different results.
 
 ## 1. Find patterns in training positives
 
-We used [human DeepM6ASeq pairs matched by DRACH and position](deepm6aseq_dataset.md#how-we-built-each-pair). We searched the [20 bases on each side of DRACH](deepm6aseq_dataset.md#why-we-used-20-bases-on-each-side) separately in the positive training windows.
+We ran ChIPMunk v8 through ChIPHorde on **8,989 human training positives** from the [matched dataset](deepm6aseq_dataset.md#how-we-built-each-pair), searching the [two 20-base flanks](deepm6aseq_dataset.md#why-we-used-20-bases-on-each-side) separately.
 
-A *k*-mer is a stretch of *k* consecutive bases. A 20-base flank contains 20 − *k* + 1 possible starting positions. For a six-base motif, that gives 15 overlapping words.
+A *k*-mer spans *k* consecutive bases. Each flank has 20 − *k* + 1 possible starts, giving 15 for a six-base word.
 
 ```text
 Example flank   AUGGCCAGUUACGACUAGCU
@@ -21,31 +19,26 @@ Start 15                      CUAGCU
 
 ### Why we searched for motifs 4 to 12 bases long
 
-We [set the search range](../../src/human/enrichment.py#L40-L42) to **4–12 bases, inclusive**, for each of five searches per flank. ChIPHorde requires a range for each search. The six-base length of the downstream motif emerged during discovery.
+ChIPHorde requires a range for each search. We [specified 4–12 bases](../../src/human/enrichment.py#L40-L42) in all five searches per flank.
 
-**Why start at four?** Short sequences can matter for RNA recognition. Individual RNA-binding domains often contact 3–5 consecutive bases ([Dominguez et al., 2018](https://pubmed.ncbi.nlm.nih.gov/29883606/)). For example, the Nova protein recognizes a four-base UCAY sequence in an RNA hairpin ([Jensen et al., 2000](https://doi.org/10.1073/pnas.090553997)). Starting at four lets us detect such short patterns while excluding two- and three-base words, which occur more often by chance.
+- **Lower bound.** Individual RNA-binding domains often contact 3–5 bases ([Dominguez et al., 2018](https://pubmed.ncbi.nlm.nih.gov/29883606/)). Four bases capture short patterns such as the UCAY core recognized by Nova ([Jensen et al., 2000](https://doi.org/10.1073/pnas.090553997)) while excluding shorter words that occur more often by chance.
+- **Upper bound.** [Jolma et al. (2020)](https://doi.org/10.1101/gr.258848.119) reported a median RNA-binding model width of 10 bases. A 12-base limit accommodates longer patterns while leaving nine starts per flank.
 
-**Why stop at twelve?** RNA-binding proteins can recognize longer patterns. [Jolma et al. (2020)](https://doi.org/10.1101/gr.258848.119) reported a median width of 10 bases for their RNA-binding models. A 12-base limit leaves room for longer patterns while preserving at least nine possible starting positions in each 20-base flank.
-
-These studies give context for the range. We did not compare alternative bounds or establish an optimal length for motifs near m6A sites. In our [original human search](../../results/human_deepm6aseq/candidates.tsv), the ten candidates ranged from 4 to 7 bases. Six were exactly four bases long, so a search allowing shorter motifs could be informative.
+We did not optimize these bounds. The [ten original candidates](../../results/human_deepm6aseq/candidates.tsv) spanned 4–7 bases. Six reached the lower bound, making shorter motifs worth testing.
 
 ### How ChIPMunk found the candidates
 
-We ran ChIPMunk v8 through ChIPHorde on the **8,989 training positives**, separately for each side.
+1. ChIPMunk initialized random position weight matrices.
+2. It repeatedly aligned high-scoring words and updated each matrix from the alignment. A sequence could contribute no match.
+3. ChIPHorde masked the sites of each discovered motif before the next search.
 
-1. Start with randomly generated position weight matrices. Each matrix describes a possible pattern.
-2. Scan the sequences, align high-scoring words and update the matrix from the aligned bases. Repeat the search to find an informative alignment. A sequence can contribute no match.
-3. Mask the sites found for that motif and search again until five candidates have been found on that side.
-
-This lets related words contribute to one motif. Ranking all 4,096 exact six-base words in the 190 strong Grad-CAM windows was a [separate, descriptive analysis](../../results/human_deepm6aseq/exact_words.tsv). Those 190 windows played no role in motif discovery.
-
-See the [ChIPMunk user guide](https://autosome.org/ChIPMunk/userguide_2020.pdf) and the [actual command and settings](../../src/human/enrichment.py).
+The [ranking of six-base words](../../results/human_deepm6aseq/exact_words.tsv) in 190 strong Grad-CAM windows was a separate descriptive analysis.
 
 ## 2. Read the matrix
 
-The [original downstream output](../../results/human_deepm6aseq/matrices/first/three.txt#L26-L47) labels the second motif `MOTF|motif # 1` because numbering starts at zero. Our tables call it `ChIPMunk-2`. ChIPMunk used 3,821 training sequences in this alignment. Its A, C, G and T rows contain weighted counts, some fractional. T represents U in the RNA.
+ChIPMunk selected a six-base pattern as its second downstream motif, `ChIPMunk-2`. The [raw output](../../results/human_deepm6aseq/matrices/first/three.txt#L26-L47) uses zero-based numbering (`MOTF|motif # 1`) and T for U.
 
-The [parser](../../src/motifs/chipmunk.py) divides each count by its column total to obtain a **position probability matrix**. For example, the first column has 1,331 U counts out of 3,821, or 34.8%. The third column is entirely G.
+The [parser](../../src/motifs/chipmunk.py) divided each weighted count by its column total to obtain a **position probability matrix**. For the 3,821 aligned training sequences, the first column gives U a probability of 1,331 / 3,821 = 34.8%.
 
 | Base | 1 | 2 | 3 | 4 | 5 | 6 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -56,13 +49,13 @@ The [parser](../../src/motifs/chipmunk.py) divides each count by its column tota
 | Most frequent base | U | G | G | C | C | A |
 | Our 95% code | D | D | G | M | M | H |
 
-For the [95% code](../../results/human_deepm6aseq/iupac.tsv), we retained the most frequent bases in each column until their combined probability reached at least 95%. D allows A, G or U, M allows A or C, and H allows A, C or U. For position 1, U, G and A together account for 98.1%, giving D. We calculated DDGMMH ourselves. The software's own `IUPA` field uses a different rule. The [90% summary in the appendix](../../results/human_deepm6aseq/candidate_codes.tsv) also gives DDGMMH for this motif.
+Reading the most frequent base in each column gives **UGGCCA**. For our [95% code](../../results/human_deepm6aseq/iupac.tsv), we added bases in decreasing frequency until each column reached 95% coverage. In column 1, U, G and A together reached 98.1%, giving D. The [90% rule](../../results/human_deepm6aseq/candidate_codes.tsv) also yielded **DDGMMH** here. ChIPMunk uses a different rule for its `IUPA` field.
 
 ## 3. Define the background and score matches
 
-**During discovery**, ChIPMunk estimated base frequencies automatically from the input to each search (`auto`). Its `BACK` field for the second downstream motif records the frequencies below. No matched control was supplied to ChIPMunk.
+**Discovery.** ChIPMunk estimated its background from the training positives (`auto`, reported as `BACK`).
 
-**During validation**, we estimated a separate background for each flank from the 8,989 matched training controls. We counted all 8,989 × 20 = 179,780 bases per side, added one count to each base and divided by 179,784. The controls were published RNA windows. We did not generate shuffled sequences.
+**Validation.** We estimated each flank’s background from the 8,989 matched training controls without shuffling. We counted 179,780 bases per side and added one count per base type, giving a denominator of 179,784.
 
 | Background | A | C | G | U |
 |---|---:|---:|---:|---:|
@@ -70,7 +63,7 @@ For the [95% code](../../results/human_deepm6aseq/iupac.tsv), we retained the mo
 | Training controls, 5′ | 26.17% | 22.90% | 24.39% | 26.54% |
 | Training controls, 3′ | 25.57% | 23.59% | 24.01% | 26.83% |
 
-For example, the downstream controls contained 43,169 G bases. The background probability of G was therefore 43,170 / 179,784 ≈ 0.2401. We added a small value to each motif probability and normalized each column again so that zero counts would give finite scores.
+The 43,169 downstream G bases therefore gave a background frequency of 43,170 / 179,784 ≈ 0.2401. We smoothed the motif probabilities to keep scores finite at zero counts.
 
 Let $P_{i,b}$ be the probability of base $b$ at position $i$, and $q_b$ its frequency in the corresponding control background. The **position weight matrix (PWM)** gives each base a score in bits.
 
@@ -84,9 +77,9 @@ $$
 S(x) = \max_{1\leq j\leq 20-k+1}\sum_{i=1}^{k}W_{i,x_{j+i-1}}
 $$
 
-For each candidate we set the cutoff to the 95th percentile of these best scores in training controls, using the higher observed quantile. A window counted once if its best score reached or exceeded that cutoff. Ties can put more than 5% of controls above or at the cutoff. The 95% used here describes a distribution of scores across windows. The separate 95% rule for DDGMMH describes base frequencies within each column.
+For each candidate, we took the 95th percentile of training controls’ best scores using the higher observed quantile. Scores at the cutoff count as hits, so ties can raise the control hit rate above 5%. This percentile applies to window scores. The 95% used for DDGMMH applies to individual matrix columns.
 
-For the [original downstream matrix](../../results/human_deepm6aseq/first.tsv), the cutoff was **6.2636 bits**. All three examples below fit DDGMMH, but only two reach that score.
+The [original downstream cutoff](../../results/human_deepm6aseq/first.tsv) was **6.2636 bits** (rounded).
 
 | Exact word | Fits DDGMMH? | Score in bits | Reaches cutoff? |
 |---|---|---:|---|
@@ -98,13 +91,13 @@ For the [original downstream matrix](../../results/human_deepm6aseq/first.tsv), 
 
 ### What counts as a hit?
 
-We scanned the same 20 bases immediately downstream of DRACH in **2,227 human test pairs**. Each flank contains 15 overlapping six-base words. For each rule, a window counts once if any of its words qualifies.
+We scanned the downstream flank in **2,227 human test pairs**, counting each window once per rule.
 
-- **Exact UGGCCA** requires all six letters to match the consensus.
-- **The original PWM** accepts 11 of the 4,096 possible six-base words. The score must reach or exceed the full cutoff (6.2636 bits when rounded). UUGACA scored exactly at the cutoff and counted as a hit.
-- **DDGMMH** accepts every combination of the allowed letters. That gives 3 × 3 × 1 × 2 × 2 × 3 = 108 words, regardless of how often each base occurred in the alignment.
+- **Exact UGGCCA** requires the six consensus letters.
+- **Original PWM** accepts 11 of 4,096 words. UUGACA qualified by exactly meeting the cutoff.
+- **DDGMMH** allows A/G/U at D, A/C at M and A/C/U at H. The 108 combinations (3 × 3 × 1 × 2 × 2 × 3) include all 11 words accepted by the PWM.
 
-In this analysis, all 11 words that passed the PWM cutoff also fit DDGMMH. For example, AGGCCA passed both rules, while UGGACU fit only the broader code. A window can therefore appear in more than one column below.
+The columns overlap. A window containing UGGCCA counts in all three.
 
 | Measure | Exact UGGCCA | Original PWM | DDGMMH |
 |---|---:|---:|---:|
@@ -119,22 +112,17 @@ In this analysis, all 11 words that passed the PWM cutoff also fit DDGMMH. For e
 | Two-sided paired *p*, unadjusted | 1.0000 | **0.0003** | 0.0001 |
 | Holm-adjusted *p* for the original ten candidates | — | **0.003** | — |
 
-**The original test evaluated the 11 words as a group.** Exact UGGCCA appeared at similar rates in positives and controls (20 versus 19 windows). The broader DDGMMH rule gave the largest difference in percentage points, but it also matched 42.61% of controls. The PWM gave the largest increase relative to the control rate.
+**The original test used the PWM.** We fixed each candidate’s matrix, flank, background and cutoff before testing. The exact-word and DDGMMH comparisons were exploratory follow-ups on the same pairs, so their *p*-values are unadjusted.
 
-We fixed the matrices, flanks, backgrounds and cutoffs before the original test. We checked the exact word and DDGMMH later on the same pairs. These two comparisons are **exploratory**. Their *p*-values are unadjusted, and the dashes indicate that neither comparison was part of the original ten-candidate correction.
+Exact UGGCCA showed little difference. DDGMMH gave the largest percentage-point difference, while the PWM gave the largest relative increase.
 
 ### How to read the percentages
 
-For the original PWM, 176 positives and 115 controls had a hit. The two groups are the same size, so we can calculate the effects directly from the counts.
-
-- **Percentage-point difference** measures the extra share of windows with a hit. We calculated 100 × (176 − 115) / 2,227 = **2.74 percentage points**.
-- **Fold enrichment** compares the two hit rates. Dividing 176 by 115 gives **1.53×**, equivalent to a **53.0% relative increase** over controls.
-
-We calculated all differences from unrounded counts. For exact UGGCCA, one extra hit in 2,227 windows gives 0.0449 percentage points, which rounds to 0.04.
+For the PWM, 100 × (176 − 115) / 2,227 gives **2.74 percentage points**. The rate ratio is 176 / 115 = **1.53×**, a **53.0% relative increase**. We used unrounded counts throughout. The one extra exact UGGCCA hit gives 0.0449 percentage points, displayed as 0.04.
 
 ### Where the p-values come from
 
-All three columns use the same paired test. Each pair contributed +1 if only the positive had a hit, −1 if only the control did, and 0 if both or neither did. For the PWM, 2,051 positives and 2,112 controls had no hit. The paired differences summed to 61.
+For each rule, a pair contributed +1 for a positive-only hit, −1 for a control-only hit and 0 otherwise. For the PWM, 2,051 positives and 2,112 controls had no hit.
 
 | Statistic | Question | Original result |
 |---|---|---:|
@@ -142,9 +130,7 @@ All three columns use the same paired test. Each pair contributed +1 if only the
 | Paired test | How unusual is the difference in hit counts between positives and matched controls under the null hypothesis? | 0.0003 |
 | Holm-adjusted paired test | Does the difference remain significant after accounting for all ten candidates in this search? | 0.003 |
 
-ChIPMunk's own threshold was 1.5230 on its internal scale. Its internal test gave no evidence of significance under that model. We rebuilt the weights from the counts and calibrated a separate threshold using controls. Reporting 0.003 as a ChIPMunk p-value would be incorrect.
-
-To allow for related pairs, we linked pairs sharing an identical sequence or an original sample ID. This gave 1,461 clusters. Under the null hypothesis, we treated exchanging positive and control labels together within each cluster as equally likely as retaining them.
+ChIPMunk used an internal threshold of 1.5230. We tested the control-calibrated PWM separately, grouping pairs that shared a sequence or an original sample ID into 1,461 clusters. Under the null, we could swap positive and control labels together within each cluster.
 
 ```text
 Observed difference in counts       176 − 115 = 61
@@ -160,7 +146,7 @@ With 9,999 randomizations, the smallest reportable *p*-value is 0.0001. For the 
 
 ## 5. Reproduce the result and interpret its limits
 
-From the repository root, follow the [setup instructions](../../workflows/human_deepm6aseq/README.md) and run the following commands.
+After [setup](../../workflows/human_deepm6aseq/README.md), run these commands from the repository root.
 
 ```sh
 uv sync --locked
@@ -173,7 +159,7 @@ These commands use the archived [first](../../results/human_deepm6aseq/matrices/
 <details>
 <summary>Reproduce the three counting rules from the matched windows</summary>
 
-After `make reproduce-human`, run the following Python code from the repository root in the project environment. The standard workflow reproduces the original matrix test. This additional check includes the two exploratory comparisons. The code uses the original matrix and training controls to identify which words reach the archived cutoff. The code prints the positive count, control count and raw paired *p*-value for each rule.
+In the project environment, run this code from the repository root after `make reproduce-human`. It adds the two exploratory comparisons and prints positive hits, control hits and raw paired *p* for each rule.
 
 ```python
 from itertools import product
@@ -234,14 +220,14 @@ for name, pattern in rules.items():
 
 </details>
 
-To run discovery again, use `make discover-human` with Java available. Inspect `artifacts/human_deepm6aseq-discovery/flank_enrichment.tsv`. The ChIPMunk v8 command accepts random starting matrices or a file of starting sequences. It exposes no numerical random seed. The fixed seed of 42 applies to our paired test.
+For a fresh search, run `make discover-human` with Java and inspect `artifacts/human_deepm6aseq-discovery/flank_enrichment.tsv`. ChIPMunk v8 accepts random starting matrices or a file of starting sequences. It exposes no numerical seed. Seed 42 applies to the paired test.
 
-A [later search](../../results/human_deepm6aseq/refit.tsv) on December 17, 2026 used identical downstream training sequences and returned UAGA as the significant downstream candidate (418 positive and 322 control hits, adjusted *p* = 0.001). UGGCCA was absent from its candidate list, so it did not retest the original matrix. All three searches reused the same test set. Holm correction covers the ten candidates within each search. It does not account for repeated searches.
+A [third search](../../results/human_deepm6aseq/refit.tsv) on December 17, 2026 used identical training sequences but returned UAGA (418 positive hits versus 322 controls, adjusted *p* = 0.001). UGGCCA was absent, so this run did not retest its matrix. All three runs reused the same test pairs. Holm correction applies within each search.
 
 <details>
 <summary>Evidence from the later search</summary>
 
-The [archived refit matrices](../../results/human_deepm6aseq/matrices/refit/) and [results](../../results/human_deepm6aseq/refit.tsv) preserve this separate run. Running discovery again may yield different candidates.
+See the [archived refit matrices](../../results/human_deepm6aseq/matrices/refit/) and [results](../../results/human_deepm6aseq/refit.tsv).
 
 | Flank | Candidate | Consensus | Pairs | Clusters | Cutoff (bits) | Raw *p* | Holm *p* |
 |---|---|---|---:|---:|---:|---:|---:|
@@ -251,7 +237,7 @@ The downstream training FASTA had the same SHA-256 digest in all three runs, `ef
 
 </details>
 
-The original matrix detected a downstream pattern more often in positive human RNA windows than in matched controls. The precise motif recovered by a fresh search varied. Independent human data would help establish whether the association generalizes. A useful next test is to account for additional DRACH sites, since some DDGMMH words, such as UGGACU, contain a DRACH themselves. Our analysis cannot establish that a protein binds the motif or changes methylation at the selected A.
+Independent human data would help establish whether the result generalizes. Some DDGMMH words, including UGGACU, contain another DRACH that could contribute to enrichment. These comparisons cannot establish protein binding or a causal effect on methylation.
 
 ## Sources
 

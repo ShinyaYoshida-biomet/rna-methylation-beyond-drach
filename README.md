@@ -2,7 +2,7 @@
 
 ## Final presentation · human DeepM6ASeq
 
-[Read the PDF](slides/beyond_drach/Beyond%20DRACH.pdf) · [Find the evidence for each page](slides/beyond_drach/README.md) · [How we discovered and tested RNA motifs](docs/methods/chipmunk_motif_enrichment.md)
+[Read the PDF](slides/beyond_drach/Beyond%20DRACH.pdf) · [Find the evidence for each page](slides/beyond_drach/README.md) · [Dataset and matched pairs](docs/methods/deepm6aseq_dataset.md) · [How we discovered and tested RNA motifs](docs/methods/chipmunk_motif_enrichment.md)
 
 Reproduce the final human analysis from the repository root with uv, Make and curl.
 

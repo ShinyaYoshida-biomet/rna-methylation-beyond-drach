@@ -1,40 +1,12 @@
 # How we discovered and tested RNA motifs near DRACH
 
-[Human workflow](../../workflows/human_deepm6aseq/README.md) · [All ten candidates per search](../../results/human_deepm6aseq/candidates.tsv) · [Presentation and evidence](../../slides/beyond_drach/README.md)
-
-**Question.** If two human RNA windows contain the same DRACH sequence at a similar position, is a nearby pattern more common in the window labeled m6A-positive?
-
-**Result.** In the original search, one downstream pattern passed the held-out test. We found it in 176 of 2,227 positive windows (7.90%) and 115 of 2,227 matched controls (5.16%). The difference was **2.74 percentage points**. Our paired test gave *p* = 0.003 after correction for ten candidates. ChIPMunk reported a separate statistic during discovery.
+In the original human analysis, one pattern in the 20 bases after DRACH passed the [held-out test](../../results/human_deepm6aseq/candidates.tsv). We found it in 176 of 2,227 positive windows (7.90%) and 115 of 2,227 matched controls (5.16%). The difference was **2.74 percentage points**. Our paired test gave *p* = 0.003 after correction for ten candidates.
 
 The name **UGGCCA** gives the most frequent base at each position. **DDGMMH** describes which other bases were common. We used a scoring matrix to decide whether an RNA window contained a hit.
 
-## 1. Build comparable pairs
+## 1. Find patterns in training positives
 
-We kept the [published human DeepM6ASeq split](../../results/human_deepm6aseq/published_split.tsv). Each window was 101 bases long. In positive windows, the reported site can lie away from the middle. We used its position in the FASTA header to locate the A.
-
-| Human windows | Training | Test |
-|---|---:|---:|
-| Published positives | 24,532 | 6,307 |
-| Published candidate controls | 24,518 | 6,304 |
-| Positives with a DRACH centered on the reported A | 19,792 | 5,062 |
-| Positives with 20 usable bases on both sides of that DRACH | 11,648 | 2,926 |
-| Positive–control pairs after matching | 8,989 | 2,227 |
-
-DRACH stands for five bases. D allows A, G or U. R allows A or G. H allows A, C or U. The middle A and the following C are fixed. For example, GGACA and GGACU are both DRACH sequences, but we would not match them to each other.
-
-The [matching code](../../src/human/prepare.py) paired each eligible positive with an available control from the same split. It required the same five bases, two complete flanks without unknown bases, and A positions within five nucleotides of each other. It prioritized identical positions and used each control at most once. This reduces differences due to the DRACH sequence itself or its location in the window. A control label does not establish that the RNA was unmethylated in every cell.
-
-```text
-                       selected A
-                           ↓
-5′   [20 bases]          GGACA          [20 bases]   3′
-      −22 to −3         −2 to +2         +3 to +22
-          ↓                                  ↓
-     5′ search                          3′ search
-    5 candidates                       5 candidates
-```
-
-## 2. Find patterns in training positives
+We used [human DeepM6ASeq pairs matched by DRACH and position](deepm6aseq_dataset.md#how-we-built-each-pair). For each positive window we extracted the 20 bases immediately before DRACH and the 20 bases immediately after it. We searched the two sides separately.
 
 A *k*-mer is a stretch of *k* consecutive bases. A 20-base flank contains 20 − *k* + 1 possible starting positions. For a six-base motif, that gives 15 overlapping words.
 
@@ -57,7 +29,7 @@ This lets related words contribute to one motif. Ranking all 4,096 exact six-bas
 
 See the [ChIPMunk user guide](https://autosome.org/ChIPMunk/userguide_2020.pdf) and the [actual command and settings](../../src/human/enrichment.py).
 
-## 3. Read the matrix
+## 2. Read the matrix
 
 The [original downstream output](../../results/human_deepm6aseq/matrices/first/three.txt#L26-L47) labels the second motif `MOTF|motif # 1` because numbering starts at zero. Our tables call it `ChIPMunk-2`. ChIPMunk used 3,821 training sequences in this alignment. Its A, C, G and T rows contain weighted counts, some fractional. T represents U in the RNA.
 
@@ -72,9 +44,9 @@ The [parser](../../src/motifs/chipmunk.py) divides each count by its column tota
 | Most frequent base | U | G | G | C | C | A |
 | Our 95% code | D | D | G | M | M | H |
 
-For the [95% code](../../results/human_deepm6aseq/iupac.tsv), we retained the most frequent bases in each column until their combined probability reached at least 95%. M allows A or C. For position 1, U, G and A together account for 98.1%, giving D. We calculated DDGMMH ourselves. The software's own `IUPA` field uses a different rule. The [90% summary in the appendix](../../results/human_deepm6aseq/candidate_codes.tsv) also gives DDGMMH for this motif.
+For the [95% code](../../results/human_deepm6aseq/iupac.tsv), we retained the most frequent bases in each column until their combined probability reached at least 95%. D allows A, G or U, M allows A or C, and H allows A, C or U. For position 1, U, G and A together account for 98.1%, giving D. We calculated DDGMMH ourselves. The software's own `IUPA` field uses a different rule. The [90% summary in the appendix](../../results/human_deepm6aseq/candidate_codes.tsv) also gives DDGMMH for this motif.
 
-## 4. Define the background and score matches
+## 3. Define the background and score matches
 
 **During discovery**, ChIPMunk estimated base frequencies automatically from the input to each search (`auto`). Its `BACK` field for the second downstream motif records the frequencies below. No matched control was supplied to ChIPMunk.
 
@@ -110,7 +82,7 @@ The [first downstream UGGCCA matrix](../../results/human_deepm6aseq/first.tsv) h
 | AGGCCA | Yes | 6.566 | Yes |
 | UGGACU | Yes | 5.559 | No |
 
-## 5. Test enrichment in held-out pairs
+## 4. Test enrichment in held-out pairs
 
 We fixed each matrix, flank, background and cutoff before scoring the 2,227 test pairs.
 
@@ -145,7 +117,7 @@ Repeat 9,999 times with NumPy seed 42
 
 The two-sided Monte Carlo p-value was $(2+1)/(9{,}999+1)=0.0003$. Because this was the smallest p-value among ten candidates, [Holm correction](../../scripts/analyze_motif_followup.py#L44-L48) gave $10\times0.0003=0.003$. Only this candidate passed 0.05 in the original search. Removing four test pairs that shared an exact sequence with training left 2,223 pairs and an [adjusted p-value of 0.004](../../results/human_deepm6aseq/first.tsv).
 
-## 6. Reproduce the result and interpret its limits
+## 5. Reproduce the result and interpret its limits
 
 From the repository root, follow the [setup instructions](../../workflows/human_deepm6aseq/README.md) and run the following commands.
 
@@ -159,12 +131,12 @@ These commands use the archived [first](../../results/human_deepm6aseq/matrices/
 
 To run discovery again, use `make discover-human` with Java available. Inspect `artifacts/human_deepm6aseq-discovery/flank_enrichment.tsv`. The ChIPMunk v8 command accepts random starting matrices or a file of starting sequences. It exposes no numerical random seed. The fixed seed of 42 applies to our paired test.
 
-A later fresh search on December 17, 2026 used identical downstream training sequences and returned UAGA as the significant downstream candidate (418 positive and 322 control hits, adjusted *p* = 0.001). That run is separate from the two archived fits. UGGCCA was absent from its candidate list, so it did not retest the original matrix. All three searches reused the same test set. Holm correction covers the ten candidates within each search. It does not account for repeated searches.
+A [later search](../../results/human_deepm6aseq/refit.tsv) on December 17, 2026 used identical downstream training sequences and returned UAGA as the significant downstream candidate (418 positive and 322 control hits, adjusted *p* = 0.001). UGGCCA was absent from its candidate list, so it did not retest the original matrix. All three searches reused the same test set. Holm correction covers the ten candidates within each search. It does not account for repeated searches.
 
 <details>
 <summary>Evidence from the later search</summary>
 
-The following excerpt preserves the relevant row from the separate discovery run. Its full output is in the project’s local SaigenBio record `hs_final_pdf_discovery`. Running the command again may yield different candidates.
+The [archived refit matrices](../../results/human_deepm6aseq/matrices/refit/) and [results](../../results/human_deepm6aseq/refit.tsv) preserve this separate run. Running discovery again may yield different candidates.
 
 | Flank | Candidate | Consensus | Pairs | Clusters | Cutoff (bits) | Raw *p* | Holm *p* |
 |---|---|---|---:|---:|---:|---:|---:|
@@ -174,11 +146,11 @@ The downstream training FASTA had the same SHA-256 digest in all three runs, `ef
 
 </details>
 
-**Conclusion.** The original matrix detected a downstream pattern more often in positive human RNA windows than in matched controls. The precise motif recovered by a fresh search varied. Independent human data would help establish whether the association generalizes. A useful next test is to account for additional DRACH sites, since some DDGMMH words, such as UGGACU, contain a DRACH themselves. Our analysis cannot establish that a protein binds the motif or changes methylation at the selected A.
+The original matrix detected a downstream pattern more often in positive human RNA windows than in matched controls. The precise motif recovered by a fresh search varied. Independent human data would help establish whether the association generalizes. A useful next test is to account for additional DRACH sites, since some DDGMMH words, such as UGGACU, contain a DRACH themselves. Our analysis cannot establish that a protein binds the motif or changes methylation at the selected A.
 
 ## Sources
 
-- [DeepM6ASeq data](https://github.com/rreybeyb/DeepM6ASeq/tree/master/data) and [download URLs and checksums](../../src/human/download.py). We used the four human FASTA files under `data/hs/`.
+- [DeepM6ASeq dataset and pair construction](deepm6aseq_dataset.md), including a worked example from the human test set.
 - [ChIPMunk v8 user guide](https://autosome.org/ChIPMunk/userguide_2020.pdf), including the search algorithm, background, seed options and ChIPHorde masking.
 - [Scoring and paired test](../../src/human/enrichment.py), [95% code calculation](../../src/human/iupac.py) and [verification checks](../../src/human/verify.py).
 - [Luo et al. (2022), Nature Communications](https://doi.org/10.1038/s41467-022-30209-7). This study provides context for examining downstream RNA sequences. It does not independently validate our specific matrix.

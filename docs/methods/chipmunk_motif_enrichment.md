@@ -1,8 +1,8 @@
 # How we discovered and tested RNA motifs near DRACH
 
-In the original human analysis, one pattern in the 20 bases after DRACH passed the [held-out test](../../results/human_deepm6aseq/candidates.tsv). We found it in 176 of 2,227 positive windows (7.90%) and 115 of 2,227 matched controls (5.16%). The difference was **2.74 percentage points**. Our paired test gave *p* = 0.003 after correction for ten candidates.
+We asked whether RNA sequences labeled m6A-positive were more likely than matched controls to contain a recurring pattern near DRACH. In the original human analysis, one downstream motif passed the [held-out test](../../results/human_deepm6aseq/candidates.tsv) after correction for ten candidates.
 
-The name **UGGCCA** gives the most frequent base at each position. **DDGMMH** describes which other bases were common. We used a scoring matrix to decide whether an RNA window contained a hit.
+**The original scoring matrix identified hits in 176 of 2,227 positive windows and 115 of 2,227 matched controls** (7.90% versus 5.16%, adjusted *p* = 0.003). Its consensus, **UGGCCA**, summarizes the most frequent base at each position. The ambiguity code **DDGMMH** allows additional bases. [Comparing the three ways to count hits](#what-counts-as-a-hit) shows why they give different results.
 
 ## 1. Find patterns in training positives
 
@@ -60,7 +60,7 @@ For the [95% code](../../results/human_deepm6aseq/iupac.tsv), we retained the mo
 
 For example, the downstream controls contained 43,169 G bases. The background probability of G was therefore 43,170 / 179,784 ≈ 0.2401. We added a small value to each motif probability and normalized each column again so that zero counts would give finite scores.
 
-Let $P_{i,b}$ be the probability of base $b$ at position $i$, and $q_b$ its frequency in the corresponding control background. The **position weight matrix** gives each base a score in bits.
+Let $P_{i,b}$ be the probability of base $b$ at position $i$, and $q_b$ its frequency in the corresponding control background. The **position weight matrix (PWM)** gives each base a score in bits.
 
 $$
 W_{i,b} = \log_2\left(\frac{P_{i,b}+10^{-6}}{(1+4\times10^{-6})q_b}\right)
@@ -74,7 +74,7 @@ $$
 
 For each candidate we set the cutoff to the 95th percentile of these best scores in training controls, using the higher observed quantile. A window counted once if its best score reached or exceeded that cutoff. Ties can put more than 5% of controls above or at the cutoff. The 95% used here describes a distribution of scores across windows. The separate 95% rule for DDGMMH describes base frequencies within each column.
 
-The [first downstream UGGCCA matrix](../../results/human_deepm6aseq/first.tsv) had a cutoff of **6.2636 bits**. These examples show why the letters alone cannot determine a hit.
+For the [original downstream matrix](../../results/human_deepm6aseq/first.tsv), the cutoff was **6.2636 bits**. All three examples below fit DDGMMH, but only two reach that score.
 
 | Exact word | Fits DDGMMH? | Score in bits | Reaches cutoff? |
 |---|---|---:|---|
@@ -84,16 +84,45 @@ The [first downstream UGGCCA matrix](../../results/human_deepm6aseq/first.tsv) h
 
 ## 4. Test enrichment in held-out pairs
 
-We fixed each matrix, flank, background and cutoff before scoring the 2,227 test pairs.
+### What counts as a hit?
 
-| Original downstream result | Hit | No hit | Total | Hit rate |
-|---|---:|---:|---:|---:|
-| m6A-positive | 176 | 2,051 | 2,227 | 7.90% |
-| Matched control | 115 | 2,112 | 2,227 | 5.16% |
+We scanned the same 20 bases immediately downstream of DRACH in **2,227 human test pairs**. Each flank contains 15 overlapping six-base words. For each rule, a window counts once if any of its words qualifies.
 
-Each pair contributed +1 if only the positive had a hit, −1 if only the control did, and 0 if both or neither did. The sum was 61. Dividing by 2,227 gives a difference of 2.74 percentage points.
+- **Exact UGGCCA** requires all six letters to match the consensus.
+- **The original PWM** accepts 11 of the 4,096 possible six-base words. The score must reach or exceed the full cutoff (6.2636 bits when rounded). UUGACA scored exactly at the cutoff and counted as a hit.
+- **DDGMMH** accepts every combination of the allowed letters. That gives 3 × 3 × 1 × 2 × 2 × 3 = 108 words, regardless of how often each base occurred in the alignment.
+
+In this analysis, all 11 words that passed the PWM cutoff also fit DDGMMH. For example, AGGCCA passed both rules, while UGGACU fit only the broader code. A window can therefore appear in more than one column below.
+
+| Measure | Exact UGGCCA | Original PWM | DDGMMH |
+|---|---:|---:|---:|
+| Accepted six-base words | 1 | **11** | 108 |
+| Positive windows with a hit | 20 | **176** | 1,189 |
+| Control windows with a hit | 19 | **115** | 949 |
+| Positive hit rate | 0.90% | **7.90%** | 53.39% |
+| Control hit rate | 0.85% | **5.16%** | 42.61% |
+| Difference in percentage points | +0.04 | **+2.74** | +10.78 |
+| Relative increase over controls | +5.3% | **+53.0%** | +25.3% |
+| Fold enrichment | 1.05× | **1.53×** | 1.25× |
+| Two-sided paired *p*, unadjusted | 1.0000 | **0.0003** | 0.0001 |
+| Holm-adjusted *p* for the original ten candidates | — | **0.003** | — |
+
+**The original test evaluated the 11 words as a group.** Exact UGGCCA appeared at similar rates in positives and controls (20 versus 19 windows). The broader DDGMMH rule gave the largest difference in percentage points, but it also matched 42.61% of controls. The PWM gave the largest increase relative to the control rate.
+
+We fixed the matrices, flanks, backgrounds and cutoffs before the original test. We checked the exact word and DDGMMH later on the same pairs. These two comparisons are **exploratory**. Their *p*-values are unadjusted, and the dashes indicate that neither comparison was part of the original ten-candidate correction.
+
+### How to read the percentages
+
+For the original PWM, 176 positives and 115 controls had a hit. The two groups are the same size, so we can calculate the effects directly from the counts.
+
+- **Percentage-point difference** measures the extra share of windows with a hit. We calculated 100 × (176 − 115) / 2,227 = **2.74 percentage points**.
+- **Fold enrichment** compares the two hit rates. Dividing 176 by 115 gives **1.53×**, equivalent to a **53.0% relative increase** over controls.
+
+We calculated all differences from unrounded counts. For exact UGGCCA, one extra hit in 2,227 windows gives 0.0449 percentage points, which rounds to 0.04.
 
 ### Where the p-values come from
+
+All three columns use the same paired test. Each pair contributed +1 if only the positive had a hit, −1 if only the control did, and 0 if both or neither did. For the PWM, 2,051 positives and 2,112 controls had no hit. The paired differences summed to 61.
 
 | Statistic | Question | Original result |
 |---|---|---:|
@@ -115,7 +144,7 @@ Repeat 9,999 times with NumPy seed 42
 2 randomized totals had magnitude at least 61
 ```
 
-The two-sided Monte Carlo p-value was $(2+1)/(9{,}999+1)=0.0003$. Because this was the smallest p-value among ten candidates, [Holm correction](../../scripts/analyze_motif_followup.py#L44-L48) gave $10\times0.0003=0.003$. Only this candidate passed 0.05 in the original search. Removing four test pairs that shared an exact sequence with training left 2,223 pairs and an [adjusted p-value of 0.004](../../results/human_deepm6aseq/first.tsv).
+With 9,999 randomizations, the smallest reportable *p*-value is 0.0001. For the PWM, the two-sided Monte Carlo *p*-value was $(2+1)/(9{,}999+1)=0.0003$. Because this was the smallest p-value among ten candidates, [Holm correction](../../scripts/analyze_motif_followup.py#L44-L48) gave $10\times0.0003=0.003$. Only this candidate passed 0.05 in the original search. Removing four test pairs that shared an exact sequence with training left 2,223 pairs and an [adjusted p-value of 0.004](../../results/human_deepm6aseq/first.tsv).
 
 ## 5. Reproduce the result and interpret its limits
 
@@ -128,6 +157,70 @@ make verify-human
 ```
 
 These commands use the archived [first](../../results/human_deepm6aseq/matrices/first/) and [repeat](../../results/human_deepm6aseq/matrices/repeat/) matrices. Both searches yielded UGGCCA and the same hit totals on the same test pairs. Their cutoffs differed, at 6.2636 and [6.3692 bits](../../results/human_deepm6aseq/repeat.tsv).
+
+<details>
+<summary>Reproduce the three counting rules from the matched windows</summary>
+
+After `make reproduce-human`, run the following Python code from the repository root in the project environment. The standard workflow reproduces the original matrix test. This additional check includes the two exploratory comparisons. The code uses the original matrix and training controls to identify which words reach the archived cutoff. The code prints the positive count, control count and raw paired *p*-value for each rule.
+
+```python
+from itertools import product
+from pathlib import Path
+import numpy as np
+import pandas as pd
+from src.human.enrichment import log_odds, read_chipmunk, selected_motif
+
+data = pd.read_table(Path("artifacts/human_deepm6aseq/anchors.tsv"))
+results = Path("results/human_deepm6aseq")
+fit = selected_motif(results / "first.tsv")
+motifs, _, _ = read_chipmunk(results / "matrices/first/three.txt")
+controls = data.query("split == 'train' and label == 'candidate_negative'")
+bases = "".join(r.seq[r.anchor + 3:r.anchor + 23] for r in controls.itertuples())
+counts = np.array([bases.count(b) + 1 for b in "ACGT"])
+weights = log_odds(dict(motifs)[fit.motif], counts)
+accepted = []
+for word in product(range(4), repeat=6):
+    if weights[np.arange(6), list(word)].sum() >= fit.threshold:
+        accepted.append("".join("ACGU"[i] for i in word))
+
+test = data.query("split == 'test'").copy()
+test["flank"] = [
+    r.seq[r.anchor + 3:r.anchor + 23].replace("T", "U")
+    for r in test.itertuples()
+]
+
+# Keep pairs sharing a sequence or original ID in the same cluster.
+parent = {k: k for k in test.pair.unique()}
+
+def root(k):
+    while parent[k] != k:
+        parent[k] = parent[parent[k]]
+        k = parent[k]
+    return k
+
+for key in ("seq", "source_pair"):
+    for _, ids in test.groupby(key).pair:
+        first = ids.iloc[0]
+        for k in ids.iloc[1:]:
+            parent[root(k)] = root(first)
+
+rules = {
+    "Exact": "UGGCCA",
+    "PWM": "|".join(accepted),
+    "DDGMMH": "[AGU][AGU]G[AC][AC][ACU]",
+}
+for name, pattern in rules.items():
+    hit = test.flank.str.contains(pattern, regex=True)
+    pairs = test.assign(hit=hit).pivot(index="pair", columns="label", values="hit")
+    difference = pairs.positive.astype(int) - pairs.candidate_negative.astype(int)
+    delta = difference.groupby([root(k) for k in pairs.index]).sum().to_numpy()
+    rng = np.random.default_rng(42)
+    signs = 2 * rng.integers(0, 2, (9999, len(delta)), dtype=np.int8) - 1
+    p = (1 + (abs(signs @ delta) >= abs(delta.sum())).sum()) / 10000
+    print(name, pairs.positive.sum(), pairs.candidate_negative.sum(), p)
+```
+
+</details>
 
 To run discovery again, use `make discover-human` with Java available. Inspect `artifacts/human_deepm6aseq-discovery/flank_enrichment.tsv`. The ChIPMunk v8 command accepts random starting matrices or a file of starting sequences. It exposes no numerical random seed. The fixed seed of 42 applies to our paired test.
 

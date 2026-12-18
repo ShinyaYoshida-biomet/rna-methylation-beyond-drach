@@ -30,7 +30,8 @@ def reproduce(work, train, discover):
         return
     first = REF / "matrices/first"
     repeat = REF / "matrices/repeat"
-    for fit in (first, repeat):
+    # The later refit is a sensitivity check, separate from the two slide fits.
+    for fit in (first, repeat, REF / "matrices/refit"):
         run(work, "enrichment", fit)
         (work / "flank_enrichment.tsv").rename(work / (fit.name + ".tsv"))
     run(

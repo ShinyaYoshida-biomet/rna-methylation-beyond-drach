@@ -24,15 +24,21 @@ They extracted 101-base segments, or **windows**, from each transcript.
 
 ## Which human windows we used
 
-The [DeepM6ASeq archive](https://github.com/rreybeyb/DeepM6ASeq/tree/master/data) covers humans, mice and zebrafish. We used four files from `data/hs/`, excluding the separate HepG2 and brain datasets and the unbalanced test controls. A transcript or cell source can contribute multiple windows.
+We used the four standard human FASTA files in `data/hs/` from the [DeepM6ASeq archive](https://github.com/rreybeyb/DeepM6ASeq/tree/master/data), which also includes mouse and zebrafish data. We preserved the published training and test sets and chose controls separately within each set.
 
-We used the [published training and test sets](../../results/human_deepm6aseq/published_split.tsv) for our convolutional neural network (CNN). For the flank analysis, we searched for a control for each eligible positive within its own set. Only positives with a suitable control entered the paired analysis.
+<details>
+<summary>Why we left out the HepG2 and brain files and the alternative test controls</summary>
+
+- **HepG2 and human brain** (`hepg2_brain/`). [HepG2](https://www.cellosaurus.org/CVCL_0027) is a human liver tumor cell line derived from a hepatoblastoma. Zhang and Hamada used this cell line and brain tissue for a [separate m6A-seq evaluation](https://doi.org/10.1186/s12859-018-2516-4). The 663 positive windows are centered on enrichment peaks. Their headers lack the position of a specific methylated A, which we need to select the DRACH.
+- **Alternative controls** (`test_neg_unbalanced.fa`). The authors selected controls on both sides of positives for a separate test with roughly two controls per positive. We compared FASTA headers and sequences. All 6,304 records in `test_neg.fa` also occur among the 12,052 alternative controls. Combining the files would duplicate those records. We used the standard set throughout.
+
+</details>
 
 ### From 61,661 human windows to 11,216 pairs
 
 ```text
                                       Training              Test
-All windows used for the CNN           49,050             12,611
+Published human windows                49,050             12,611
 Share of all windows                   79.5%              20.5%
                                           |                  |
 Select eligible DRACH sites               v                  v
@@ -47,7 +53,7 @@ Find one control per positive             v                  v
 
 ## Which DRACH sites and flanks qualified
 
-Each window counts once, even if it contains several DRACHs.
+Zhang and Hamada supplied the four FASTA files below. Our [preparation script](../../src/human/prepare.py#L108-L117) generated [`published_split.tsv`](../../results/human_deepm6aseq/published_split.tsv) by checking each window for at least one DRACH. A window with several DRACHs contributes one count.
 
 | Human FASTA file | At least one DRACH anywhere | No DRACH | All windows |
 |---|---:|---:|---:|
@@ -155,16 +161,7 @@ Training pairs accounted for 80.1% of all pairs and test pairs for 19.9%. We did
 
 </details>
 
-### Which analysis used which sequences?
-
-| Analysis | Training | Test |
-|---|---|---|
-| [Human CNN](../../src/human/cnn.py) | 49,050 windows for model development, including an internal validation fold stratified by label and grouped by original pair ID | All 12,611 windows for the published-split evaluation |
-| [ChIPMunk enrichment](chipmunk_motif_enrichment.md) | 8,989 positives for discovery and their 8,989 controls for scoring and cutoffs | 2,227 positive–control pairs |
-| [Grad-CAM](../../src/human/gradcam.py) | 17,978 matched windows for the peak cutoff | 190 of the 2,227 matched positives exceeded the cutoff |
-| [Second-DRACH edits](../../results/human_deepm6aseq/coverage.tsv) | Used the trained CNN | 1,914 eligible positives and 1,605 eligible controls, selected independently of the 190 strong peaks |
-
-Neither the CNN nor the enrichment test measures how a flank change affects methylation at an individual A.
+For [motif enrichment](chipmunk_motif_enrichment.md), we discovered motifs in the training positives, set scoring thresholds using their controls and tested enrichment in the held-out pairs.
 
 ### What do we know about the human cell sources?
 
@@ -183,7 +180,7 @@ The [assignments](../../results/human_deepm6aseq/source_counts.tsv) apply only t
 
 ### Where zebrafish fits
 
-Our [earlier zebrafish analysis](../progress/2026-12-05_zebrafish_flank_distances.md) used the 27,759 *Danio rerio* windows in `data/dr/`. Zhang and Hamada retained sites shared by both biological replicates. All model training, discovery, calibration and validation reported here used human data only.
+Our [earlier zebrafish analysis](../progress/2026-12-05_zebrafish_flank_distances.md) used the 27,759 *Danio rerio* windows in `data/dr/`. Zhang and Hamada retained sites shared by both biological replicates. The final motif analysis used human data only.
 
 | Zebrafish split | Positives | Candidate controls | All windows | Matched pairs in the earlier analysis |
 |---|---:|---:|---:|---:|
@@ -194,7 +191,7 @@ Our [earlier zebrafish analysis](../progress/2026-12-05_zebrafish_flank_distance
 
 Follow the [human workflow](../../workflows/human_deepm6aseq/README.md). The [downloader](../../src/human/download.py) checks the archive's SHA-256 digest. The [FASTA converter](../../src/human/fasta.py) preserves the original headers.
 
-After `make reproduce-human`, look in `artifacts/human_deepm6aseq/` for `hs.tsv` (all windows), `offset_checks.tsv` (positive-site checks by strand), `anchor_qc.tsv` (window counts by DRACH content and flank availability) and `anchors.tsv` (two rows per matched pair). To inspect the GGACA pair, run this command from the repository root.
+After `make reproduce-human`, look in `artifacts/human_deepm6aseq/` for `hs.tsv` (all windows), `published_split.tsv` (DRACH counts), `offset_checks.tsv` (positive-site checks by strand), `anchor_qc.tsv` (window counts by DRACH content and flank availability) and `anchors.tsv` (two rows per matched pair). To inspect the GGACA pair, run this command from the repository root.
 
 ```sh
 awk -F '\t' 'NR == 1 || $3 == 50289' artifacts/human_deepm6aseq/anchors.tsv

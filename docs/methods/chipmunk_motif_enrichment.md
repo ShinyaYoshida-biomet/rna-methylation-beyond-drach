@@ -144,6 +144,39 @@ Repeat 9,999 times with NumPy seed 42
 
 With 9,999 randomizations, the smallest reportable *p*-value is 0.0001. For the PWM, the two-sided Monte Carlo *p*-value was $(2+1)/(9{,}999+1)=0.0003$. Because this was the smallest p-value among ten candidates, [Holm correction](../../scripts/analyze_motif_followup.py#L44-L48) gave $10\times0.0003=0.003$. Only this candidate passed 0.05 in the original search. Removing four test pairs that shared an exact sequence with training left 2,223 pairs and an [adjusted p-value of 0.004](../../results/human_deepm6aseq/first.tsv).
 
+### How does the number of motifs affect statistical power?
+
+We asked how often the paired test would detect an enriched motif already on the candidate list. In this **retrospective simulation**, the motif occurred in 8% of positive windows and 5% of controls on average. These rates approximate the observed 7.90% and 5.16%.
+
+| Motifs per flank | Total motifs tested | Detections in 10,000 simulations | Power after Holm correction |
+|---:|---:|---:|---:|
+| **5** | **10** | **8,816** | **88.2%** |
+| 10 | 20 | 8,338 | 83.4% |
+| 20 | 40 | 7,747 | 77.5% |
+| 50 | 100 | 6,907 | 69.1% |
+
+Both five and ten motifs per flank exceeded an illustrative 80% power benchmark. Testing more motifs raised the evidence needed to detect the target. A longer list could also help ChIPMunk find the target in the first place. We did not simulate discovery, so these results cannot establish an optimal list size.
+
+[Full results (TSV)](../../results/human_deepm6aseq/power_summary.tsv) include positive hit rates from 5% to 10%. The 5% row for each list size measures false positives under equal hit rates. The 95% intervals describe simulation error only.
+
+<details>
+<summary>Simulation assumptions and reproduction</summary>
+
+We grouped the 2,227 test pairs into the same 1,461 clusters used for the paired test. Within each cluster size, we pooled the observed hit counts from the original downstream PWM with their label-swapped counterparts. We reweighted these outcomes to reach the target rates and sampled whole clusters, keeping the number of clusters of each size fixed.
+
+For each simulated dataset, we calculated the exact two-sided sign-flip probability and sampled the number of exceedances in 9,999 randomizations from a binomial distribution. We reused each simulated target across list sizes and supplied independent null *p*-values for all other candidates on the same 0.0001 grid. Real motifs may be correlated. We applied Holm correction at a family-wise error rate of 5%. The simulation seed was 20261218.
+
+After `make reproduce-human`, run the [simulation](../../src/human/motif_power.py) and [table and figure code](../../src/human/motif_power_comparison.py) from the repository root.
+
+```sh
+uv run --locked python -m src.human.motif_power
+cmp artifacts/human_deepm6aseq/power/power_summary.tsv results/human_deepm6aseq/power_summary.tsv
+```
+
+The command also writes a PNG, a PDF and calibration tables to `artifacts/human_deepm6aseq/power/`.
+
+</details>
+
 ## 5. Reproduce the result and interpret its limits
 
 After [setup](../../workflows/human_deepm6aseq/README.md), run these commands from the repository root.

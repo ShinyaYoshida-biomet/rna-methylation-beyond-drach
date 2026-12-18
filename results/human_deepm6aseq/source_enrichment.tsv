@@ -1,0 +1,5 @@
+source_of_positive_site	matched_pairs	positive_hits	positive_pct	matched_control_hits	matched_control_pct	difference_pp
+All human test pairs	2227	176	7.90	115	5.16	2.74
+A549 lung cancer cells only	521	51	9.79	25	4.80	4.99
+CD8+ T cells only	276	26	9.42	11	3.99	5.43
+HEK293 embryonic kidney–derived cells only	544	31	5.70	35	6.43	-0.74

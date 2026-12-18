@@ -19,12 +19,15 @@ TABLES = [
     "exact_words",
     "first",
     "iupac",
+    "matching_words",
     "peak_positions",
     "peak_summary",
     "protein_preferences",
     "published_split",
+    "refit",
     "repeat",
     "source_counts",
+    "source_enrichment",
     "source_tests",
 ]
 
@@ -70,8 +73,9 @@ def verify(out, ref):
     pd.testing.assert_frame_equal(words, exact[subset].reset_index(drop=True))
     check(len(words) == 108 and (words.windows > 9).sum() == 23, "DDGMMH ranks changed")
     for name in ("training_logo", "strong_peaks", "roc", "distance"):
-        with Image.open(out / (name + ".png")) as img:
-            img.verify()
+        for location in (out, ref / "figures"):
+            with Image.open(location / (name + ".png")) as img:
+                img.verify()
     print("PASS: human presentation replay matches the archived results.")
 
 

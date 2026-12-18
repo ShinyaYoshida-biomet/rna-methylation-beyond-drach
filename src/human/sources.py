@@ -139,6 +139,38 @@ def source_tests(frame):
     return table
 
 
+def source_enrichment(summary):
+    """Report PDF page 15 using the source linked to the positive in each pair."""
+    labels = {
+        "A549": "A549 lung cancer cells only",
+        "CD8T": "CD8+ T cells only",
+        "HEK293": "HEK293 embryonic kidney–derived cells only",
+    }
+    # Include multi-source and unassigned pairs in the pooled row only.
+    counts = summary[["windows", "positive_hits", "matched_control_hits"]]
+    rows = pd.concat(
+        [
+            counts.sum().to_frame("All human test pairs").T,
+            counts.loc[GROUPS].rename(index=labels),
+        ]
+    )
+    rows = rows.rename(columns={"windows": "matched_pairs"})
+    n = rows.matched_pairs
+    rows["positive_pct"] = 100 * rows.positive_hits / n
+    rows["matched_control_pct"] = 100 * rows.matched_control_hits / n
+    rows["difference_pp"] = 100 * (rows.positive_hits - rows.matched_control_hits) / n
+    return rows.rename_axis("source_of_positive_site")[
+        [
+            "matched_pairs",
+            "positive_hits",
+            "positive_pct",
+            "matched_control_hits",
+            "matched_control_pct",
+            "difference_pp",
+        ]
+    ]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("anchors", "atlas", "motifs", "enrichment"):
@@ -181,6 +213,9 @@ def main():
         set(exclusive.source) == set(GROUPS)
         and exclusive.groupby("source").cluster.nunique().min() >= 10
     ):
+        source_enrichment(summary).to_csv(
+            "source_enrichment.tsv", sep="\t", float_format="%.2f"
+        )
         source_tests(exclusive).to_csv("source_tests.tsv", sep="\t", index=False)
     else:
         pd.DataFrame([{"comparison": "insufficient source-linked groups"}]).to_csv(

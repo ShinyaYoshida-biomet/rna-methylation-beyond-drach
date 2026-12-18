@@ -22,6 +22,10 @@ They extracted 101-base segments, or **windows**, from each transcript.
 - **Positive.** Each window contained a selected site. The authors varied the window start at random where possible, so the reported A could lie away from the midpoint.
 - **Control.** They chose the nearest window upstream or downstream on the same transcript with no reported m6A site. Short transcripts sometimes lacked a suitable control. Undetected methylation was still possible.
 
+### Why we selected new pairs
+
+We asked whether particular sequences **flanking DRACH** were more common in m6A-positive windows. The nearest control could contain a different DRACH or none at all, making it hard to separate differences in the flanks from differences in the core sequence. We therefore kept a positive window only if we found a control with the same five bases at a similar position.
+
 ## Which human windows we used
 
 We used the four standard human FASTA files in `data/hs/` from the [DeepM6ASeq archive](https://github.com/rreybeyb/DeepM6ASeq/tree/master/data), which also includes mouse and zebrafish data. We preserved the published training and test sets and chose controls separately within each set.
@@ -92,7 +96,7 @@ Increasing the width from 20 to 30 nt would exclude another 1,036 test positives
 
 ## How we built each pair
 
-The nearest control on the same transcript could have a different DRACH. We therefore [searched all eligible controls](../../src/human/prepare.py) in the same set, even if they came from a different gene, cell type or genomic region.
+Our [selection procedure](../../src/human/prepare.py) allowed the two windows to come from different genes, cell types or genomic regions.
 
 | Criterion | Requirement |
 |---|---|
@@ -161,7 +165,9 @@ Training pairs accounted for 80.1% of all pairs and test pairs for 19.9%. We did
 
 </details>
 
-For [motif enrichment](chipmunk_motif_enrichment.md), we discovered motifs in the training positives, set scoring thresholds using their controls and tested enrichment in the held-out pairs.
+### How we used the controls
+
+[ChIPMunk](chipmunk_motif_enrichment.md) discovered motifs and estimated its own background using **training positives only**. We then used the **training controls** to estimate background base frequencies for scoring and set each motif’s hit threshold. We tested enrichment by comparing hit rates in the **held-out positives and their paired controls**.
 
 ### What do we know about the human cell sources?
 

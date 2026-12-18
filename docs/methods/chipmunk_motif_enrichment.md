@@ -19,7 +19,19 @@ Start 3           GGCCAG
 Start 15                      CUAGCU
 ```
 
-We ran ChIPMunk v8 through ChIPHorde on the **8,989 training positives**, separately for each side. Each search allowed lengths from 4 to 12 bases. The six-base length emerged during discovery.
+### Why we searched for motifs 4 to 12 bases long
+
+We [set the search range](../../src/human/enrichment.py#L40-L42) to **4–12 bases, inclusive**, for each of five searches per flank. ChIPHorde requires a range for each search. The six-base length of the downstream motif emerged during discovery.
+
+**Why start at four?** Short sequences can matter for RNA recognition. Individual RNA-binding domains often contact 3–5 consecutive bases ([Dominguez et al., 2018](https://pubmed.ncbi.nlm.nih.gov/29883606/)). For example, the Nova protein recognizes a four-base UCAY sequence in an RNA hairpin ([Jensen et al., 2000](https://doi.org/10.1073/pnas.090553997)). Starting at four lets us detect such short patterns while excluding two- and three-base words, which occur more often by chance.
+
+**Why stop at twelve?** RNA-binding proteins can recognize longer patterns. [Jolma et al. (2020)](https://doi.org/10.1101/gr.258848.119) reported a median width of 10 bases for their RNA-binding models. A 12-base limit leaves room for longer patterns while preserving at least nine possible starting positions in each 20-base flank.
+
+These studies give context for the range. We did not compare alternative bounds or establish an optimal length for motifs near m6A sites. In our [original human search](../../results/human_deepm6aseq/candidates.tsv), the ten candidates ranged from 4 to 7 bases. Six were exactly four bases long, so a search allowing shorter motifs could be informative.
+
+### How ChIPMunk found the candidates
+
+We ran ChIPMunk v8 through ChIPHorde on the **8,989 training positives**, separately for each side.
 
 1. Start with randomly generated position weight matrices. Each matrix describes a possible pattern.
 2. Scan the sequences, align high-scoring words and update the matrix from the aligned bases. Repeat the search to find an informative alignment. A sequence can contribute no match.

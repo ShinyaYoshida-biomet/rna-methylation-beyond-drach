@@ -10,6 +10,7 @@ import pandas as pd
 from PIL import Image
 
 TABLES = [
+    "all_ranks",
     "anchor_qc",
     "candidate_codes",
     "candidates",
@@ -23,12 +24,16 @@ TABLES = [
     "peak_positions",
     "peak_summary",
     "protein_preferences",
+    "protein_summary",
     "published_split",
+    "pwm_words",
     "refit",
     "repeat",
     "source_counts",
     "source_enrichment",
     "source_tests",
+    "top_three",
+    "word_leaders",
 ]
 
 

@@ -66,6 +66,16 @@ def reproduce(work, train, discover):
     )
     run(
         work,
+        "pwm_words",
+        "anchors.tsv",
+        "first.tsv",
+        first / "three.txt",
+        RAW / "human.meme",
+        RAW / "annotation.tsv",
+        "protein_preferences.tsv",
+    )
+    run(
+        work,
         "sources",
         "anchors.tsv",
         RAW / "hg38_CL_Tech.txt.gz",

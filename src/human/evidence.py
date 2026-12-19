@@ -74,19 +74,17 @@ def peak_overlap(anchors, peak_windows, motifs, results):
     ).to_csv("peak_summary.tsv", sep="\t")
 
 
-def protein_screen(results, meme, annotation):
-    word = selected_motif(results).consensus
-    bases = "ACGU"
-    words = np.array(list(product(range(4), repeat=len(word))))
-    index = np.flatnonzero((words == [bases.index(b) for b in word]).all(axis=1)).item()
-    columns = np.arange(len(word))
+def protein_scores(meme, annotation, words):
+    """Yield each protein's median score vector in the supplied word order."""
+    length = words.shape[1]
+    columns = np.arange(length)
     metadata = pd.read_table(annotation).set_index("RBP_motif_ID")
     scores = {}
     for entry in re.split(r"(?m)^MOTIF ", meme.read_text())[1:]:
         header, spec, *body = entry.splitlines()
         ident, protein = header.split()[:2]
         width = int(re.search(r"\bw=\s*(\d+)", spec)[1])
-        if width < len(word):
+        if width < length:
             continue
         assert metadata.loc[ident, "RBP_name"] == protein
         pwm = np.array([row.split() for row in body[:width]], dtype=float)
@@ -94,19 +92,28 @@ def protein_screen(results, meme, annotation):
         scores[(protein, ident)] = np.max(
             [
                 weights[start + columns, words].sum(axis=1)
-                for start in range(width - len(word) + 1)
+                for start in range(width - length + 1)
             ],
             axis=0,
         )
-    records = []
     for protein, matrices in pd.DataFrame(scores).T.groupby(level=0):
         values = matrices.median(axis=0).to_numpy()
         ids = matrices.index.get_level_values(1)
         pmids = ",".join(sorted(set(metadata.loc[ids, "Reference"].astype(str))))
+        yield protein, len(ids), values, pmids
+
+
+def protein_screen(results, meme, annotation):
+    word = selected_motif(results).consensus
+    bases = "ACGU"
+    words = np.array(list(product(range(4), repeat=len(word))))
+    index = np.flatnonzero((words == [bases.index(b) for b in word]).all(axis=1)).item()
+    records = []
+    for protein, count, values, pmids in protein_scores(meme, annotation, words):
         records.append(
             (
                 protein,
-                len(ids),
+                count,
                 values[index],
                 1 + int((values > values[index] + 1e-10).sum()),
                 pmids,

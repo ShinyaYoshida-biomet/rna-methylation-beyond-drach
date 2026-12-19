@@ -18,7 +18,7 @@ A successful run ends with `PASS: human presentation replay matches the archived
 - The [published DeepM6ASeq archive](https://github.com/rreybeyb/DeepM6ASeq/tree/master/data) covers multiple organisms. The converter opens only `data/hs/{train,test}_{pos,neg}.fa`. The other inputs are the human hg38 cell-line table from m6A-Atlas, GENCODE v50 basic transcript annotations and the CisBP-RNA human matrices and metadata distributed by [RBPBench](https://github.com/michauhl/RBPBench/tree/ac629bf82fb412466593c44bd695f6c7e780f09c/test).
 - The [replay](../../src/human/replay.py) uses the two ChIPMunk V8 fits from the slides, a later refit for sensitivity analysis and the trained human [CNN checkpoint](../../results/human_deepm6aseq/model.pt). It recomputes the downstream scores, statistical tests and plots. No test probabilities or hit calls are read from the reference tables during analysis.
 - Generated files go to `artifacts/human_deepm6aseq/`. Set the same `OUT=/path/to/results` on both Make commands to use another directory. Only downloads, analysis code and the frozen model and motif inputs are needed to generate results.
-- [verify.py](../../src/human/verify.py) checks the converted and matched table hashes, 19 archived tables, all nine CNN metrics, the DDGMMH ranking subset and the readability of all four archived and regenerated PNGs. Counts, labels, ranks and peak offsets must match. Absolute tolerances are 0.000002 for CNN metrics, the Grad-CAM cutoff and distance estimates, and 1e-10 for other numeric table values. Figure files need not be byte-identical across machines.
+- [verify.py](../../src/human/verify.py) checks the converted and matched table hashes, 24 archived tables, all nine CNN metrics, the DDGMMH ranking subset and the readability of all four archived and regenerated PNGs. Counts, labels, ranks and peak offsets must match. Absolute tolerances are 0.000002 for CNN metrics, the Grad-CAM cutoff and distance estimates, and 1e-10 for other numeric table values. Figure files need not be byte-identical across machines.
 
 ## Refit separately
 
@@ -51,6 +51,18 @@ The original FASTA conversion is adapted from Aleksandr Matsun’s project conve
 3. Inspect `first.tsv` and `repeat.tsv`. The same 2,227 test pairs were reused in both runs. Removing pairs that share a sequence with training leaves 2,223 pairs and adjusted p = 0.004 for the selected motif. UGGCCA lists the most frequent base at each position. DDGMMH summarizes the retained probability mass. Both are descriptions of the fitted matrix.
 4. For cell-source comparisons, use the repeat matrix as in the archived analysis. Link positive sites to GSE71154 and GSE63753 by hg38 coordinate, strand and 45-base context. Compare the three single-source groups with cluster-robust tests, adjusting the two overall tests and six pairwise tests separately. Keep 426 multi-source and 460 unassigned positives in the pooled total. The [slide 15 table](../../results/human_deepm6aseq/source_enrichment.tsv) reports percentages with the number of matched pairs as the denominator. The difference in percentage points is 100 × (positive hits − control hits) / pairs, rounded once at the end. These groups do not establish a healthy-versus-cancer comparison.
 5. For the protein ranking, score the modal word against each eligible matrix at its best six-column offset with a uniform background. Take the median across matrices per protein. The 2.31 bits for RBMY1J is a computed match score. It ranks first across 224 proteins for UGGCCA. Within RBMY1J, 232 other six-base words score higher.
+
+### Manuscript protein screen
+
+The manuscript extends the presentation's UGGCCA screen to [all 11 six-mers](../../results/human_deepm6aseq/pwm_words.tsv) accepted by the original downstream PWM. The same replay and verification commands above cover both analyses. The [screen](../../src/human/pwm_words.py) enumerates all 4,096 words, includes UUGACA at the exact cutoff, and checks that the union of matches covers 176 positive and 115 control windows. A window can contain multiple words, so the per-word counts overlap.
+
+For each six-mer, rank 224 human protein entries by their median log-odds scores using the same [CisBP-RNA scoring code](../../src/human/evidence.py) as for UGGCCA. Matrices shorter than six bases are ineligible. The two RBMY1A1 matrices in this collection are both five bases wide. Each distinct word has equal weight in the summary, regardless of its frequency in the test data.
+
+- To reproduce the manuscript table, keep rows with `median_rank <= 10` in [protein_summary.tsv](../../results/human_deepm6aseq/protein_summary.tsv). Use `protein`, `median_rank`, `best_rank` and `top_ten` (out of 11). Nine entries qualify, including RBMY1J and RC3H2 at median rank 10.
+- [all_ranks.tsv](../../results/human_deepm6aseq/all_ranks.tsv) contains all 2,464 scores. `protein_rank` compares proteins for a fixed word. `word_rank_of_4096` compares words for a fixed protein.
+- [top_three.tsv](../../results/human_deepm6aseq/top_three.tsv) lists the top three matches per word. [word_leaders.tsv](../../results/human_deepm6aseq/word_leaders.tsv) also shows the three eligible RBMY entries' ranks for each word.
+
+The rankings describe sequence preferences. They cannot establish binding at the reported sites, family-level enrichment or recruitment of the methylation complex.
 
 ### CNN analysis
 

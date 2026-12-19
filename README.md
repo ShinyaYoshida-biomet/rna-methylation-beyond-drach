@@ -14,6 +14,8 @@ make verify-human
 
 The [human workflow guide](workflows/human_deepm6aseq/README.md) explains the published split, matching, saved CNN checkpoint, both ChIPMunk fits and optional retraining. The [reference results](results/human_deepm6aseq/) are small enough to review without running the workflow.
 
+The [manuscript protein screen](workflows/human_deepm6aseq/README.md#manuscript-protein-screen) extends the UGGCCA analysis to all 11 six-mers that passed the human PWM cutoff. The [protein ranking table](results/human_deepm6aseq/protein_summary.tsv) includes all 224 screened entries.
+
 ## Earlier CBIO7102 work
 
 The sections below describe the original HeLa study and supporting workflows.
